@@ -23,6 +23,12 @@ struct CarryMEokApp: App {
                 Button("Load Lyrics…") { model.chooseLyrics() }.keyboardShortcut("l", modifiers: [.command, .shift])
                 Button("Open Project…") { model.openProjectPanel() }.keyboardShortcut("o")
             }
+            CommandGroup(replacing: .undoRedo) {
+                Button(model.history.undoName.map { "Undo \($0)" } ?? "Undo") { model.undo() }
+                    .keyboardShortcut("z")
+                Button(model.history.redoName.map { "Redo \($0)" } ?? "Redo") { model.redo() }
+                    .keyboardShortcut("z", modifiers: [.command, .shift])
+            }
             CommandGroup(replacing: .saveItem) {
                 Button("Save Project") { model.saveProject() }.keyboardShortcut("s").disabled(model.project == nil)
                 Button("Save Project As…") { model.saveProject(as: true) }.keyboardShortcut("s", modifiers: [.command, .shift])

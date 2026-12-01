@@ -206,3 +206,34 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(try Exporter.loadProject(Data(old.utf8)).engine == nil)
     }
 }
+
+@Suite struct EditHistoryTests {
+    @Test func undoAndRedo() {
+        var h = EditHistory<[Int]>()
+        var v = [1]
+        h.record(v, name: "Add"); v.append(2)
+        h.record(v, name: "Add"); v.append(3)
+        #expect(h.undoName == "Add")
+        v = h.undo(v)!; #expect(v == [1, 2])
+        v = h.undo(v)!; #expect(v == [1])
+        #expect(h.undo(v) == nil)
+        v = h.redo(v)!; #expect(v == [1, 2])
+        // A new edit clears redo.
+        h.record(v, name: "Add"); v.append(9)
+        #expect(!h.canRedo)
+    }
+
+    @Test func quickEditsWithTheSameKeyUndoTogether() {
+        var h = EditHistory<String>()
+        let t0 = Date()
+        var v = ""
+        for (i, c) in "hello".enumerated() {
+            h.record(v, name: "Typing", key: "line1", now: t0.addingTimeInterval(Double(i) * 0.2))
+            v.append(c)
+        }
+        h.record(v, name: "Typing", key: "line1", now: t0.addingTimeInterval(10)) // after a pause
+        v += "!"
+        v = h.undo(v)!; #expect(v == "hello")
+        v = h.undo(v)!; #expect(v == "")
+    }
+}

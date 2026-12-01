@@ -1,0 +1,80 @@
+# carryMEok feature backlog
+
+Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, with a rough size
+(S = an afternoon, M = a few days, L = a week or more) and where each stands. Last updated 2026-12-01.
+
+| # | Feature | Size | Status |
+| --- | --- | --- | --- |
+| 1 | Undo / redo | S | Done |
+| 2 | A–B loop | S | Idea |
+| 3 | Key change and finer speed steps | S | Idea |
+| 4 | Import LRC / SRT / VTT / TTML | S–M | Idea |
+| 5 | TTML export with an Apple-style lint | S–M | Idea |
+| 6 | On-device stem separation | L | Idea |
+| 7 | Pitch guide from the lead vocal, plus UltraStar and MIDI export | M–L | Idea |
+| 8 | Record a take over the backing track | M | Idea |
+| 9 | Render a lyric / karaoke video (MP4) | M–L | Idea |
+| 10 | ASS karaoke (`\k`) export | S | Idea |
+| 11 | Full-screen sing-along mode with mirror flip and countdown | S–M | Idea |
+| 12 | Duets and overlapping lines | M | Low priority |
+| 13 | Shift a section or the whole song | S | Idea |
+| 14 | Translation lines and syllable timing | M | Low priority (syllables: ignore for now) |
+
+## Details
+
+### 1. Undo / redo (S) · Done
+⌘Z / ⇧⌘Z for every edit to the lines: typing, start/end times, moves, split, merge, insert, delete,
+tap-along (⌘T) and re-align. Quick typing in one line undoes as one step. In the lyrics hint box, ⌘Z
+undoes typing there.
+
+### 2. A–B loop (S)
+Mark a start and end point and loop that stretch while practising a hard line. Could also loop the
+selected line or verse.
+
+### 3. Key change and finer speed steps (S)
+Transpose the playback up or down in semitones to fit your range, and add more speed steps than the
+current 0.5× / 0.75× / 1×, both without changing the other (time-pitch processing).
+
+### 4. Import LRC / SRT / VTT / TTML (S–M)
+Open timed lyrics made elsewhere, check them against the audio and fix them, instead of starting from a
+transcription.
+
+### 5. TTML export with an Apple-style lint (S–M)
+Export TTML for distributors and Apple Music-style time-synced lyrics, with checks for common rejection
+reasons (line length, gaps, overlaps, section and background-vocal markup).
+
+### 6. On-device stem separation (L)
+Split a full mix into vocals and instrumental inside the app, so a backing track is always available.
+Must stay local. Avoid Meta's Demucs; consider Open-Unmix, Spleeter or an MDX / RoFormer model
+converted to Core ML.
+
+### 7. Pitch guide from the lead vocal, plus UltraStar and MIDI export (M–L)
+Track the melody of the lead vocal and show it as a pitch line to sing against; export as an UltraStar
+song file or MIDI.
+
+### 8. Record a take over the backing track (M)
+Record your voice while the backing plays and the lyrics scroll, to try a take before moving to the DAW.
+
+### 9. Render a lyric / karaoke video (MP4) (M–L)
+Export a video of the lyrics highlighting in time with the song, for lyric videos and karaoke uploads.
+
+### 10. ASS karaoke `\k` export (S)
+Advanced SubStation Alpha with per-word `\k` timing, which many karaoke players and video tools use for
+the wipe effect.
+
+### 11. Full-screen sing-along mode with mirror flip and countdown (S–M)
+A large-type view for singing from across the room, with a mirrored option for teleprompter glass and a
+countdown into each verse.
+
+### 12. Duets and overlapping lines (M) · Low priority
+Lines for different singers, including lines that overlap. Kept low because it complicates the UI a lot,
+and stacking and varying your own voice in a DAW is part of the human craft this tool is meant to support.
+Revisit if SUNO adds better controls for generating duets.
+
+### 13. Shift a section or the whole song (S)
+Move every line in a verse, or the whole song, earlier or later at once, for audio with a different
+intro length than the one transcribed.
+
+### 14. Translation lines and syllable timing (M) · Low priority
+A second line under each lyric for a translation, and timing per syllable. Syllable timing is ignored for
+now: it suits English poorly and could confuse people. Revisit for a future karaoke-tour album.

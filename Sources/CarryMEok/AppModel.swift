@@ -53,6 +53,9 @@ final class AppModel {
 
     let player = Player()
 
+    /// Undo history for the lines (⌘Z / ⇧⌘Z).
+    private(set) var history = EditHistory<[SongLine]>()
+
     var title: String {
         project?.title ?? audioURL?.deletingPathExtension().lastPathComponent ?? "CarryMEok"
     }
@@ -163,6 +166,7 @@ final class AppModel {
         do {
             let p = try Exporter.loadProject(Data(contentsOf: url))
             project = p
+            history.clear()
             projectURL = url
             hintText = p.lyricsHint
             engine = p.engine ?? .apple
@@ -248,6 +252,7 @@ final class AppModel {
                 }
                 p.backingPath = backingURL?.path
                 project = p
+                history.clear()
                 report = rep?.description ?? "No lyrics hint: lines come straight from what was heard."
                 status = .idle
                 selection = nil
@@ -273,6 +278,7 @@ final class AppModel {
             p.lines = lines
             report = rep.description
         }
+        checkpoint("Re-align")
         project = p
         isDirty = true
     }
@@ -313,12 +319,52 @@ final class AppModel {
         player.play()
     }
 
+    // MARK: Undo
+
+    /// Remember the lines as they are, before an edit. Same-key edits in quick succession
+    /// (typing in one line, repeated nudges) undo as one step.
+    func checkpoint(_ name: String, key: String? = nil) {
+        guard let lines = project?.lines else { return }
+        history.record(lines, name: name, key: key)
+    }
+
+    /// The lyrics hint box keeps its own text undo; ⌘Z there should undo typing, not line edits.
+    private var hintEditor: NSTextView? {
+        guard let tv = NSApp.keyWindow?.firstResponder as? NSTextView, !tv.isFieldEditor else { return nil }
+        return tv
+    }
+
+    func undo() {
+        if let tv = hintEditor { tv.undoManager?.undo(); return }
+        guard let lines = project?.lines, let previous = history.undo(lines) else { return }
+        project?.lines = previous
+        isDirty = true
+    }
+
+    func redo() {
+        if let tv = hintEditor { tv.undoManager?.redo(); return }
+        guard let lines = project?.lines, let next = history.redo(lines) else { return }
+        project?.lines = next
+        isDirty = true
+    }
+
     // MARK: Editing
 
-    func update(_ id: SongLine.ID, _ change: (inout SongLine) -> Void) {
+    /// Change one line, as an undoable step.
+    func update(_ id: SongLine.ID, name: String = "Edit", key: String? = nil, _ change: (inout SongLine) -> Void) {
+        guard project?.lines.contains(where: { $0.id == id }) == true else { return }
+        checkpoint(name, key: key)
+        mutate(id, change)
+    }
+
+    private func mutate(_ id: SongLine.ID, _ change: (inout SongLine) -> Void) {
         guard let i = project?.lines.firstIndex(where: { $0.id == id }) else { return }
         change(&project!.lines[i])
         isDirty = true
+    }
+
+    func editText(_ id: SongLine.ID, _ text: String) {
+        update(id, name: "Typing", key: "text:\(id)") { $0.setText(text) }
     }
 
     /// Set the selected line's start to the playhead and move to the next line. Handy for
@@ -327,30 +373,32 @@ final class AppModel {
         guard let i = selectedIndex ?? lineIndex(at: player.currentTime), let lines = project?.lines else { return }
         let t = player.currentTime
         let id = lines[i].id
-        update(id) { l in
+        checkpoint("Tap Along")
+        mutate(id) { l in
             if l.kind == .section { l.start = t; l.end = t }
             else { l.retime(start: t, end: max(l.end, t + 0.3)) }
         }
         // Keep the previous line from overlapping.
         if let prev = lines[..<i].lastIndex(where: { $0.kind != .section }), lines[prev].end > t {
-            update(lines[prev].id) { $0.retime(start: $0.start, end: max($0.start + 0.05, t - 0.02)) }
+            mutate(lines[prev].id) { $0.retime(start: $0.start, end: max($0.start + 0.05, t - 0.02)) }
         }
         if let next = lines[(i + 1)...].firstIndex(where: { $0.kind != .section }) { selection = lines[next].id }
     }
 
     func nudge(_ id: SongLine.ID, by delta: Double) {
-        update(id) { $0.shift(by: delta) }
+        update(id, name: "Move Line", key: "nudge:\(id)") { $0.shift(by: delta) }
     }
 
     func setStart(_ id: SongLine.ID, to t: Double) {
-        update(id) { l in l.retime(start: t, end: max(l.end, t + 0.1)) }
+        update(id, name: "Change Start") { l in l.retime(start: t, end: max(l.end, t + 0.1)) }
     }
 
     func setEnd(_ id: SongLine.ID, to t: Double) {
-        update(id) { l in l.retime(start: min(l.start, t - 0.1), end: t) }
+        update(id, name: "Change End") { l in l.retime(start: min(l.start, t - 0.1), end: t) }
     }
 
     func delete(_ id: SongLine.ID) {
+        checkpoint("Delete Line")
         project?.lines.removeAll { $0.id == id }
         isDirty = true
     }
@@ -360,6 +408,7 @@ final class AppModel {
         let ref = project!.lines[i]
         let t = ref.end
         let new = SongLine(kind: .lyric, text: "", start: t, end: t + 1, section: ref.section)
+        checkpoint("Insert Line")
         project!.lines.insert(new, at: i + 1)
         selection = new.id
         isDirty = true
@@ -373,6 +422,7 @@ final class AppModel {
         lines[i].end = max(lines[i].end, lines[j].end)
         if lines[i].kind == .extra, lines[j].kind == .lyric { lines[i].kind = .lyric }
         lines.remove(at: j)
+        checkpoint("Merge Lines")
         project?.lines = lines
         isDirty = true
     }
@@ -395,6 +445,7 @@ final class AppModel {
         line.end = line.words.last!.end
         lines[i] = line
         lines.insert(second, at: i + 1)
+        checkpoint("Split Line")
         project?.lines = lines
         isDirty = true
     }

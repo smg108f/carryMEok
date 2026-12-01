@@ -436,7 +436,7 @@ struct LineRow: View {
                     .buttonStyle(.borderless).help("Play from this line")
                 TimeField(value: line.start) { model.setStart(line.id, to: $0) }
                     .help("Start time. Right-click the line for more timing tools.")
-                TextField("Lyric", text: Binding(get: { line.text }, set: { v in model.update(line.id) { $0.setText(v) } }))
+                TextField("Lyric", text: Binding(get: { line.text }, set: { v in model.editText(line.id, v) }))
                     .textFieldStyle(.plain)
                     .font(.system(size: 15, weight: isCurrent ? .semibold : .regular))
                     .foregroundStyle(isCurrent ? Color.accentColor : .primary)

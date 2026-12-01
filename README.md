@@ -20,11 +20,12 @@ mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audi
    2½-minute song takes a couple of seconds.
 4. **Check it while it plays, or sing along.** The current line is shown large with each word lighting up as it's
    sung, the list follows along, and a timeline shows every line as a block over the waveform so misplaced lines
-   stand out. Mute the vocals (⌥⌘V) to sing over the backing track without the original voice, and mute the
+   stand out. Slow playback to 0.5× or 0.75× to practise a fast passage. Mute the vocals (⌥⌘V) to sing over the backing track without the original voice, and mute the
    backing (⌥⌘B) on its own. Muted tracks keep playing silently, so they stay in sync when you unmute them.
 5. **Fix what's off.** Edit any line's text, type a new start/end time, or right-click a line to start/end it at the
    playhead, nudge it, split it at the playhead, merge it with the next one, insert or delete lines.
    ⌘T sets the selected line's start to the playhead and moves to the next line, so you can tap along with the song.
+   ⌘Z / ⇧⌘Z undo and redo any of these edits.
 6. **Export.**
 
 | Export | For |
@@ -164,6 +165,10 @@ made it repeat itself; your lyrics still shape the result through alignment. Whi
   heard times; the rest are estimated from their neighbours; sung phrases not in the lyrics become extra lines.
 - `Sources/CarryCore/Exporters.swift`: the export formats.
 - `Sources/CarryMEok`: the SwiftUI app. `Sources/carryme`: the command-line tool.
+
+## Roadmap
+
+Planned and possible features are in [docs/BACKLOG.md](docs/BACKLOG.md).
 
 ## Why this exists
 
