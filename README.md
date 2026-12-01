@@ -1,6 +1,6 @@
 # carryMEok
 
-*by smg108f / völuntyr*
+*by smg108f, lead ELF (Elective Labor Force) of völuntyr*
 
 a vibe coded app/plugin that aids SUNO song makers in redeeming their machine product into a human made effort. it transcribes voice-to-text in subtitle exportable form so it presumably would be useful for covering human-made songs, making lyrical videos, preparing karaoke text for distributor upload and teleprompter pacing just as well.
 
