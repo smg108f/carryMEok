@@ -164,3 +164,12 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(line.words.map(\.text) == ["x", "y", "z", "w"])
     }
 }
+
+@Suite struct LanguageLabelTests {
+    @Test func labelsUseNativeThenEnglishName() {
+        #expect(LanguageOption.label(for: "en-US") == "English (en-US)")
+        #expect(LanguageOption.label(for: "fr-FR") == "Français (French, fr-FR)")
+        #expect(LanguageOption.label(for: "de-DE") == "Deutsch (German, de-DE)")
+        #expect(LanguageOption.label(for: "ja-JP") == "日本語 (Japanese, ja-JP)")
+    }
+}

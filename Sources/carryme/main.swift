@@ -12,6 +12,7 @@ USAGE:
   --out <dir>        write .srt .vtt .lrc .txt .md .rtf .docx and .carryme here (default: print lines only)
   --no-vocabulary    don't steer the recognizer with the lyrics' words
   --words            also print every recognized word with its time
+  --languages        list the languages on-device transcription supports on this Mac
 """
 
 var args = Array(CommandLine.arguments.dropFirst())
@@ -22,6 +23,10 @@ var args = Array(CommandLine.arguments.dropFirst())
 @MainActor func flag(_ f: String) -> Bool { if let i = args.firstIndex(of: f) { args.remove(at: i); return true }; return false }
 
 if args.isEmpty || flag("-h") || flag("--help") { print(usage); exit(0) }
+if flag("--languages") {
+    for l in await LanguageOption.available() { print(l.label, l.isInstalled ? "· installed" : "") }
+    exit(0)
+}
 let lyricsPath = take("--lyrics")
 let localeTag = take("--locale")
 let outDir = take("--out")

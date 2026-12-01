@@ -54,8 +54,8 @@ third line, new verse
 ...
 ```
 
-- The `---` front matter block is optional. `media-language` (or `language`) picks the recognition language and
-  `title` names the exports.
+- The `---` front matter block is optional. `media-language` (or `language`) picks the recognition language when
+  the Language menu is on Automatic, and `title` names the exports.
 - `[section]` lines and `# Headings` become section markers (shown in prompter scripts, left out of subtitles).
 - Blank lines separate verses.
 
@@ -66,6 +66,8 @@ not in your lyrics (e.g. an extra "rest, rest, rest"). Keep, edit or delete thos
 ## Requirements
 
 - macOS 26 or later (uses Apple's `SpeechAnalyzer`). Developed on macOS 27 with Xcode 27.
+- The Language menu lists every language Apple's on-device recognizer supports on your Mac
+  (`swift run carryme --languages` prints the same list).
 - The first time you transcribe in a language, macOS may download its speech model (the same one Dictation uses).
   After that it works offline.
 

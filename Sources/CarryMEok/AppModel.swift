@@ -29,6 +29,7 @@ final class AppModel {
     var exportOptions = ExportOptions()
     var waveform: [Float] = []
     var isDirty = false
+    var languages: [LanguageOption] = []
 
     let player = Player()
 
@@ -41,6 +42,10 @@ final class AppModel {
     /// The hint's language, shown as the placeholder for the language field.
     var detectedLocaleTag: String {
         Transcriber.locale(for: LyricsHint(parsing: hintText)).identifier(.bcp47)
+    }
+
+    func loadLanguages() async {
+        if languages.isEmpty { languages = await LanguageOption.available() }
     }
 
     // MARK: Files
@@ -211,6 +216,7 @@ final class AppModel {
                 status = .idle
                 selection = nil
                 isDirty = true
+                languages = await LanguageOption.available() // a model may have just been downloaded
             } catch {
                 status = .failed(error.localizedDescription)
             }

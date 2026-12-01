@@ -69,10 +69,7 @@ struct SetupPane: View {
             }
 
             GroupBox("Language") {
-                TextField(model.detectedLocaleTag, text: $model.localeTag)
-                    .textFieldStyle(.roundedBorder)
-                    .help("A language tag like en-US. Leave empty to use the lyrics' media-language, or your Mac's language.")
-                    .padding(4)
+                LanguagePicker(model: model).padding(4)
             }
 
             Button {
@@ -93,6 +90,37 @@ struct SetupPane: View {
                 .font(.caption).foregroundStyle(.secondary)
         }
         .padding()
+    }
+}
+
+/// Every language Apple's on-device recognizer supports here, plus "Automatic".
+struct LanguagePicker: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        let installed = model.languages.filter(\.isInstalled)
+        let downloadable = model.languages.filter { !$0.isInstalled }
+        let known = Set(model.languages.map(\.code))
+        Picker("Language", selection: $model.localeTag) {
+            Text("Automatic: \(LanguageOption.label(for: model.detectedLocaleTag))").tag("")
+            // A language from a saved project that this Mac doesn't list, so the selection stays visible.
+            if !model.localeTag.isEmpty, !known.contains(model.localeTag) {
+                Text(LanguageOption.label(for: model.localeTag)).tag(model.localeTag)
+            }
+            if !installed.isEmpty {
+                Section("On this Mac") {
+                    ForEach(installed) { Text($0.label).tag($0.code) }
+                }
+            }
+            if !downloadable.isEmpty {
+                Section("Downloads on first use") {
+                    ForEach(downloadable) { Text($0.label).tag($0.code) }
+                }
+            }
+        }
+        .labelsHidden()
+        .help("Automatic uses the lyrics' media-language, or your Mac's language. Languages not on this Mac yet are downloaded by macOS the first time you use them.")
+        .task { await model.loadLanguages() }
     }
 }
 
