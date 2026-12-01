@@ -1,0 +1,146 @@
+engine,language,code,english_name,model_download,expected_accuracy,notes,as_of
+Apple,"Deutsch (German, de-AT)",de-AT,German,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Deutsch (German, de-CH)",de-CH,German,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Deutsch (German, de-DE)",de-DE,German,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,English (en-AU),en-AU,English,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,English (en-CA),en-CA,English,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,English (en-GB),en-GB,English,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,English (en-IE),en-IE,English,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,English (en-IN),en-IN,English,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,English (en-NZ),en-NZ,English,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,English (en-SG),en-SG,English,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,English (en-US),en-US,English,by macOS on first use (if not already installed),high,tested on sung vocals: 98% of lyric words lined up,2026-12-01
+Apple,English (en-ZA),en-ZA,English,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Español (Spanish, es-CL)",es-CL,Spanish,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Español (Spanish, es-ES)",es-ES,Spanish,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Español (Spanish, es-MX)",es-MX,Spanish,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Español (Spanish, es-US)",es-US,Spanish,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Français (French, fr-BE)",fr-BE,French,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Français (French, fr-CA)",fr-CA,French,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Français (French, fr-CH)",fr-CH,French,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Français (French, fr-FR)",fr-FR,French,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Italiano (Italian, it-CH)",it-CH,Italian,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Italiano (Italian, it-IT)",it-IT,Italian,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,Multiple languages (mul-IN),mul-IN,Multiple languages,by macOS on first use (if not already installed),medium,estimate; not tested,2026-12-01
+Apple,"Português (Portuguese, pt-BR)",pt-BR,Portuguese,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"Português (Portuguese, pt-PT)",pt-PT,Portuguese,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"اردو (Urdu, ur-IN)",ur-IN,Urdu,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"کٲشُر (Kashmiri, ks-IN)",ks-IN,Kashmiri,by macOS on first use (if not already installed),medium,estimate; not tested,2026-12-01
+Apple,"नेपाली (Nepali, ne-IN)",ne-IN,Nepali,by macOS on first use (if not already installed),medium,estimate; not tested,2026-12-01
+Apple,"मराठी (Marathi, mr-IN)",mr-IN,Marathi,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"मैथिली (Maithili, mai-IN)",mai-IN,Maithili,by macOS on first use (if not already installed),medium,estimate; not tested,2026-12-01
+Apple,"हिन्दी (Hindi, hi-IN)",hi-IN,Hindi,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"বাংলা (Bangla, bn-IN)",bn-IN,Bangla,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"ਪੰਜਾਬੀ (Punjabi, pa-IN)",pa-IN,Punjabi,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"ગુજરાતી (Gujarati, gu-IN)",gu-IN,Gujarati,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"ଓଡ଼ିଆ (Odia, or-IN)",or-IN,Odia,by macOS on first use (if not already installed),medium,estimate; not tested,2026-12-01
+Apple,"தமிழ் (Tamil, ta-IN)",ta-IN,Tamil,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"తెలుగు (Telugu, te-IN)",te-IN,Telugu,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"ಕನ್ನಡ (Kannada, kn-IN)",kn-IN,Kannada,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"മലയാളം (Malayalam, ml-IN)",ml-IN,Malayalam,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"한국어 (Korean, ko-KR)",ko-KR,Korean,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"中文 (Chinese, zh-CN)",zh-CN,Chinese,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"中文 (Chinese, zh-HK)",zh-HK,Chinese,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"中文 (Chinese, zh-TW)",zh-TW,Chinese,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"日本語 (Japanese, ja-JP)",ja-JP,Japanese,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+Apple,"粤语 (Cantonese, yue-CN)",yue-CN,Cantonese,by macOS on first use (if not already installed),high,estimate; not tested,2026-12-01
+WhisperKit,Afrikaans (af),af,Afrikaans,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Azərbaycan (Azerbaijani, az)",az,Azerbaijani,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Bahasa Melayu (Malay, ms)",ms,Malay,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Basa Sunda (Sundanese, su)",su,Sundanese,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Bosanski (Bosnian, bs)",bs,Bosnian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Brezhoneg (Breton, br)",br,Breton,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Català (Catalan, ca)",ca,Catalan,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Čeština (Czech, cs)",cs,Czech,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ChiShona (Shona, sn)",sn,Shona,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Cymraeg (Welsh, cy)",cy,Welsh,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Dansk (Danish, da)",da,Danish,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Deutsch (German, de)",de,German,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Èdè Yorùbá (Yoruba, yo)",yo,Yoruba,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Eesti (Estonian, et)",et,Estonian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,English (en),en,English,"one model for all languages, on first use",high,tested on sung vocals with Small: 99% of lyric words lined up,2026-12-01
+WhisperKit,"Español (Spanish, es)",es,Spanish,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Euskara (Basque, eu)",eu,Basque,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,Filipino (tl),tl,Tagalog,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Føroyskt (Faroese, fo)",fo,Faroese,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Français (French, fr)",fr,French,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Galego (Galician, gl)",gl,Galician,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,Hausa (ha),ha,Hausa,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Hrvatski (Croatian, hr)",hr,Croatian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ʻŌlelo Hawaiʻi (Hawaiian, haw)",haw,Hawaiian,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Indonesia (Indonesian, id)",id,Indonesian,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Íslenska (Icelandic, is)",is,Icelandic,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Italiano (Italian, it)",it,Italian,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Jawa (Javanese, jw)",jw,Javanese,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Kiswahili (Swahili, sw)",sw,Swahili,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Kreyòl Ayisyen (Haitian Creole, ht)",ht,Haitian Creole,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,Latin (la),la,Latin,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Latviešu (Latvian, lv)",lv,Latvian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Lëtzebuergesch (Luxembourgish, lb)",lb,Luxembourgish,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Lietuvių (Lithuanian, lt)",lt,Lithuanian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Lingála (Lingala, ln)",ln,Lingala,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Magyar (Hungarian, hu)",hu,Hungarian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,Malagasy (mg),mg,Malagasy,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Malti (Maltese, mt)",mt,Maltese,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,Māori (mi),mi,Māori,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Nederlands (Dutch, nl)",nl,Dutch,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Norsk bokmål (Norwegian Bokmål, no)",no,Norwegian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Norsk nynorsk (Norwegian Nynorsk, nn)",nn,Norwegian Nynorsk,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"O‘zbek (Uzbek, uz)",uz,Uzbek,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,Occitan (oc),oc,Occitan,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Polski (Polish, pl)",pl,Polish,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Português (Portuguese, pt)",pt,Portuguese,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Română (Romanian, ro)",ro,Romanian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Shqip (Albanian, sq)",sq,Albanian,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Slovenčina (Slovak, sk)",sk,Slovak,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Slovenščina (Slovenian, sl)",sl,Slovenian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Soomaali (Somali, so)",so,Somali,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Suomi (Finnish, fi)",fi,Finnish,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Svenska (Swedish, sv)",sv,Swedish,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Tiếng Việt (Vietnamese, vi)",vi,Vietnamese,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Türkçe (Turkish, tr)",tr,Turkish,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Türkmen dili (Turkmen, tk)",tk,Turkmen,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Ελληνικά (Greek, el)",el,Greek,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Башҡорт (Bashkir, ba)",ba,Bashkir,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Беларуская (Belarusian, be)",be,Belarusian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Български (Bulgarian, bg)",bg,Bulgarian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Қазақ тілі (Kazakh, kk)",kk,Kazakh,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Македонски (Macedonian, mk)",mk,Macedonian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Монгол (Mongolian, mn)",mn,Mongolian,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Русский (Russian, ru)",ru,Russian,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Српски (Serbian, sr)",sr,Serbian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Татар (Tatar, tt)",tt,Tatar,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Тоҷикӣ (Tajik, tg)",tg,Tajik,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Українська (Ukrainian, uk)",uk,Ukrainian,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Ქართული (Georgian, ka)",ka,Georgian,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"Հայերեն (Armenian, hy)",hy,Armenian,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ייִדיש (Yiddish, yi)",yi,Yiddish,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"עברית (Hebrew, he)",he,Hebrew,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"اردو (Urdu, ur)",ur,Urdu,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"العربية (Arabic, ar)",ar,Arabic,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"پښتو (Pashto, ps)",ps,Pashto,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"سنڌي (Sindhi, sd)",sd,Sindhi,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"فارسی (Persian, fa)",fa,Persian,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"አማርኛ (Amharic, am)",am,Amharic,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"नेपाली (Nepali, ne)",ne,Nepali,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"मराठी (Marathi, mr)",mr,Marathi,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"संस्कृत भाषा (Sanskrit, sa)",sa,Sanskrit,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"हिन्दी (Hindi, hi)",hi,Hindi,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"অসমীয়া (Assamese, as)",as,Assamese,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"বাংলা (Bangla, bn)",bn,Bangla,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ਪੰਜਾਬੀ (Punjabi, pa)",pa,Punjabi,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ગુજરાતી (Gujarati, gu)",gu,Gujarati,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"தமிழ் (Tamil, ta)",ta,Tamil,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"తెలుగు (Telugu, te)",te,Telugu,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ಕನ್ನಡ (Kannada, kn)",kn,Kannada,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"മലയാളം (Malayalam, ml)",ml,Malayalam,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"සිංහල (Sinhala, si)",si,Sinhala,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ไทย (Thai, th)",th,Thai,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ລາວ (Lao, lo)",lo,Lao,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"བོད་སྐད་ (Tibetan, bo)",bo,Tibetan,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"မြန်မာ (Burmese, my)",my,Burmese,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"ខ្មែរ (Khmer, km)",km,Khmer,"one model for all languages, on first use",low,from published Whisper WER (large models),2026-12-01
+WhisperKit,"한국어 (Korean, ko)",ko,Korean,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"中文 (Chinese, zh)",zh,Chinese,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01
+WhisperKit,"廣東話 (Cantonese, yue)",yue,Cantonese,"one model for all languages, on first use",medium,from published Whisper WER (large models),2026-12-01
+WhisperKit,"日本語 (Japanese, ja)",ja,Japanese,"one model for all languages, on first use",high,from published Whisper WER (large models),2026-12-01

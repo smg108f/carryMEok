@@ -96,17 +96,42 @@ public enum Transcriber {
 
 /// One call that does the whole job: transcribe, then line up with the hint (if any).
 public enum Pipeline {
-    public static func run(audio: URL, hintText: String, localeOverride: String? = nil,
-                           useVocabulary: Bool = true,
+    public struct Settings: Sendable {
+        public var engine: Engine = .apple
+        /// A language tag (`en-US`, or `en` for Whisper). Empty means automatic: the lyrics'
+        /// `media-language`, else the Mac's language (Apple) or detection (Whisper).
+        public var language = ""
+        public var whisperModel = WhisperModel.named(WhisperModel.defaultVariant)
+        /// Steer Apple's recognizer with the lyrics' words. (Whisper ignores this; see below.)
+        public var useLyricsAsHint = true
+        public init() {}
+    }
+
+    public static func run(audio: URL, hintText: String, settings: Settings = .init(),
                            progress: (@Sendable (Transcriber.Progress) -> Void)? = nil) async throws -> (SongProject, Aligner.Report?) {
         let hint = LyricsHint(parsing: hintText)
-        let locale = localeOverride.flatMap { $0.isEmpty ? nil : Locale(identifier: $0) } ?? Transcriber.locale(for: hint)
-        let (words, duration) = try await Transcriber.transcribe(
-            fileAt: audio, locale: locale, vocabulary: useVocabulary ? hint.vocabulary : [], progress: progress)
+        let words: [TimedWord], duration: Double, languageUsed: String
+        switch settings.engine {
+        case .apple:
+            let locale = settings.language.isEmpty ? Transcriber.locale(for: hint) : Locale(identifier: settings.language)
+            (words, duration) = try await Transcriber.transcribe(
+                fileAt: audio, locale: locale, vocabulary: settings.useLyricsAsHint ? hint.vocabulary : [], progress: progress)
+            languageUsed = locale.identifier(.bcp47)
+        case .whisper:
+            let requested = settings.language.isEmpty ? (hint.languageTag ?? "") : settings.language
+            let code = requested.isEmpty ? nil : WhisperEngine.whisperCode(for: requested)
+            // Lyrics are not used as a Whisper prompt: in testing it made Whisper repeat itself and
+            // collapse word timings. The lyrics still steer the result through alignment.
+            let prompt: String? = nil
+            (words, duration, languageUsed) = try await WhisperEngine.transcribe(
+                fileAt: audio, model: settings.whisperModel, language: code, prompt: prompt, progress: progress)
+        }
         let title = hint.metadata["title"].flatMap { $0.isEmpty ? nil : $0 } ?? audio.deletingPathExtension().lastPathComponent
         var project = SongProject(title: title,
-                                  audioPath: audio.path, localeIdentifier: locale.identifier(.bcp47),
+                                  audioPath: audio.path, localeIdentifier: languageUsed,
                                   lyricsHint: hintText, recognized: words, duration: duration)
+        project.engine = settings.engine
+        project.whisperModel = settings.engine == .whisper ? settings.whisperModel.variant : nil
         if hint.isEmpty {
             project.lines = Aligner.linesFromTranscript(words)
             return (project, nil)

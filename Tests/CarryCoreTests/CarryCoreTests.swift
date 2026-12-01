@@ -173,3 +173,36 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(LanguageOption.label(for: "ja-JP") == "日本語 (Japanese, ja-JP)")
     }
 }
+
+@Suite struct WhisperTests {
+    @Test func languageCodesAndLabels() {
+        #expect(WhisperEngine.whisperCode(for: "en-US") == "en")
+        #expect(WhisperEngine.whisperCode(for: "fr") == "fr")
+        #expect(WhisperEngine.whisperCode(for: "xx-YY") == nil)
+        #expect(WhisperEngine.languages.contains { $0.label == "Français (French, fr)" })
+        #expect(WhisperEngine.languages.count >= 99)
+    }
+
+    @Test func nonSpeechMarkersAreDropped() {
+        for marker in ["[MUSIC]", "(music)", "[BLANK", "_AUDIO]", "<|en|>", "♪"] {
+            #expect(WhisperEngine.isNonSpeechMarker(marker))
+        }
+        #expect(!WhisperEngine.isNonSpeechMarker("problems,"))
+    }
+
+    @Test func modelsHaveADefault() {
+        #expect(WhisperModel.named("nope").variant == WhisperModel.defaultVariant)
+        #expect(WhisperModel.named("tiny").label == "Tiny · 75 MB")
+    }
+
+    @Test func projectsRecordTheEngine() throws {
+        var p = SongProject(title: "x")
+        p.engine = .whisper
+        p.whisperModel = "small"
+        let back = try Exporter.loadProject(Exporter.projectJSON(p))
+        #expect(back.engine == .whisper && back.whisperModel == "small")
+        // Projects saved before engines existed still open.
+        let old = #"{"formatVersion":1,"title":"x","localeIdentifier":"en-US","lyricsHint":"","lines":[],"recognized":[],"duration":0}"#
+        #expect(try Exporter.loadProject(Data(old.utf8)).engine == nil)
+    }
+}

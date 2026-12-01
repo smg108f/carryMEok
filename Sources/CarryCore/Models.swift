@@ -130,6 +130,10 @@ public struct SongProject: Codable, Sendable {
     /// Optional instrumental/backing track played along with the vocals. Same path rules as `audioPath`.
     public var backingPath: String?
     public var localeIdentifier: String
+    /// The recognizer used. Nil in projects saved before engines were selectable (those used Apple).
+    public var engine: Engine?
+    /// The Whisper model variant, when `engine` is `.whisper`.
+    public var whisperModel: String?
     public var lyricsHint: String
     public var lines: [SongLine]
     /// What the recognizer heard, untouched, so alignment can be re-run after editing the hint.

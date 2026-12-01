@@ -67,6 +67,11 @@ public struct LyricsHint: Sendable {
         return out
     }
 
+    /// The lyric lines as one paragraph, for priming Whisper's decoder.
+    public var promptText: String {
+        entries.compactMap { if case let .line(text, _) = $0 { text } else { nil } }.joined(separator: " ")
+    }
+
     static func sectionName(_ line: String) -> String? {
         if line.hasPrefix("["), line.hasSuffix("]"), line.count > 2 {
             return String(line.dropFirst().dropLast()).trimmingCharacters(in: .whitespaces)

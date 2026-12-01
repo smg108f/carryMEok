@@ -19,7 +19,27 @@ final class AppModel {
     var audioURL: URL?
     var backingURL: URL?
     var hintText = ""
-    var localeTag = ""
+    /// The speech engine; remembered between launches.
+    var engine: Engine = Engine(rawValue: UserDefaults.standard.string(forKey: "engine") ?? "") ?? .apple {
+        didSet { UserDefaults.standard.set(engine.rawValue, forKey: "engine") }
+    }
+    var appleLanguage = UserDefaults.standard.string(forKey: "appleLanguage") ?? "" {
+        didSet { UserDefaults.standard.set(appleLanguage, forKey: "appleLanguage") }
+    }
+    var whisperLanguage = UserDefaults.standard.string(forKey: "whisperLanguage") ?? "" {
+        didSet { UserDefaults.standard.set(whisperLanguage, forKey: "whisperLanguage") }
+    }
+    var whisperModel = UserDefaults.standard.string(forKey: "whisperModel") ?? WhisperModel.defaultVariant {
+        didSet { UserDefaults.standard.set(whisperModel, forKey: "whisperModel") }
+    }
+    /// Bumped after a Whisper model downloads so the model menu refreshes its "downloaded" marks.
+    var whisperDownloadsChanged = 0
+
+    /// The language chosen for the current engine. Empty means Automatic.
+    var localeTag: String {
+        get { engine == .apple ? appleLanguage : whisperLanguage }
+        set { if engine == .apple { appleLanguage = newValue } else { whisperLanguage = newValue } }
+    }
     var project: SongProject?
     var projectURL: URL?
     var status: Status = .idle
@@ -39,10 +59,20 @@ final class AppModel {
 
     var isWorking: Bool { if case .working = status { true } else { false } }
 
-    /// The hint's language, shown as the placeholder for the language field.
-    var detectedLocaleTag: String {
-        Transcriber.locale(for: LyricsHint(parsing: hintText)).identifier(.bcp47)
+    /// What "Automatic" means right now, e.g. `English (en-US)` or `Detect from the audio`.
+    var automaticLanguageLabel: String {
+        let hint = LyricsHint(parsing: hintText)
+        switch engine {
+        case .apple:
+            return LanguageOption.label(for: Transcriber.locale(for: hint).identifier(.bcp47))
+        case .whisper:
+            if let tag = hint.languageTag, let code = WhisperEngine.whisperCode(for: tag) { return LanguageOption.label(for: code) }
+            return "Detect from the audio"
+        }
     }
+
+    /// Languages for the current engine.
+    var currentLanguages: [LanguageOption] { engine == .apple ? languages : WhisperEngine.languages }
 
     func loadLanguages() async {
         if languages.isEmpty { languages = await LanguageOption.available() }
@@ -135,7 +165,9 @@ final class AppModel {
             project = p
             projectURL = url
             hintText = p.lyricsHint
+            engine = p.engine ?? .apple
             localeTag = p.localeIdentifier
+            if let m = p.whisperModel { whisperModel = m }
             report = nil
             isDirty = false
             if let audio = p.audioURL(relativeTo: url.deletingLastPathComponent()),
@@ -204,10 +236,14 @@ final class AppModel {
         guard let audioURL, !isWorking else { return }
         player.pause()
         status = .working("Preparing on-device speech model…", nil)
-        let hint = hintText, tag = localeTag
+        let hint = hintText
+        var settings = Pipeline.Settings()
+        settings.engine = engine
+        settings.language = localeTag
+        settings.whisperModel = WhisperModel.named(whisperModel)
         Task {
             do {
-                var (p, rep) = try await Pipeline.run(audio: audioURL, hintText: hint, localeOverride: tag) { progress in
+                var (p, rep) = try await Pipeline.run(audio: audioURL, hintText: hint, settings: settings) { progress in
                     Task { @MainActor in self.show(progress) }
                 }
                 p.backingPath = backingURL?.path
@@ -216,7 +252,8 @@ final class AppModel {
                 status = .idle
                 selection = nil
                 isDirty = true
-                languages = await LanguageOption.available() // a model may have just been downloaded
+                // A model may have just been downloaded.
+                if settings.engine == .apple { languages = await LanguageOption.available() } else { whisperDownloadsChanged += 1 }
             } catch {
                 status = .failed(error.localizedDescription)
             }
@@ -243,8 +280,10 @@ final class AppModel {
     private func show(_ progress: Transcriber.Progress) {
         guard isWorking else { return }
         switch progress {
-        case .preparingModel: status = .working("Preparing on-device speech model…", nil)
-        case .downloadingModel(let f): status = .working("Downloading Apple's speech model (one time)…", f)
+        case .preparingModel: status = .working("Preparing the speech model…", nil)
+        case .downloadingModel(let f):
+            status = .working(engine == .apple ? "Downloading Apple's speech model (one time)…"
+                                               : "Downloading the Whisper \(WhisperModel.named(whisperModel).title) model (one time)…", f)
         case .transcribing(let f): status = .working("Listening…", f)
         }
     }

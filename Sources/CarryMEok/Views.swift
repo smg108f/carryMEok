@@ -68,6 +68,10 @@ struct SetupPane: View {
                 Text("Lyrics hint")
             }
 
+            GroupBox("Engine") {
+                EnginePicker(model: model).padding(4)
+            }
+
             GroupBox("Language") {
                 LanguagePicker(model: model).padding(4)
             }
@@ -86,23 +90,48 @@ struct SetupPane: View {
             StatusView(model: model)
 
             Spacer(minLength: 0)
-            Text("Runs entirely on this Mac with Apple's on-device speech recognition. No audio is uploaded.")
+            Text("Transcription runs entirely on this Mac. No audio is uploaded.")
                 .font(.caption).foregroundStyle(.secondary)
         }
         .padding()
     }
 }
 
-/// Every language Apple's on-device recognizer supports here, plus "Automatic".
+/// Apple's built-in recognizer or WhisperKit, and for Whisper, which model size.
+struct EnginePicker: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Picker("Engine", selection: $model.engine) {
+                ForEach(Engine.allCases) { Text($0.title).tag($0) }
+            }
+            .labelsHidden()
+            .help("Both run on this Mac. Apple is fast and built in. WhisperKit runs OpenAI's Whisper model locally and downloads it once, on first use.")
+            if model.engine == .whisper {
+                let _ = model.whisperDownloadsChanged // refresh the ✓ marks after a download
+                Picker("Model", selection: $model.whisperModel) {
+                    ForEach(WhisperModel.all) { m in
+                        Text(m.label + (WhisperEngine.isDownloaded(m) ? "  ✓ downloaded" : "")).tag(m.variant)
+                    }
+                }
+                .help("Bigger models are slower and usually more accurate. A model downloads the first time you use it.")
+            }
+        }
+    }
+}
+
+/// Every language the chosen engine supports, plus "Automatic".
 struct LanguagePicker: View {
     @Bindable var model: AppModel
 
     var body: some View {
-        let installed = model.languages.filter(\.isInstalled)
-        let downloadable = model.languages.filter { !$0.isInstalled }
-        let known = Set(model.languages.map(\.code))
+        let languages = model.currentLanguages
+        let installed = model.engine == .apple ? languages.filter(\.isInstalled) : []
+        let downloadable = model.engine == .apple ? languages.filter { !$0.isInstalled } : []
+        let known = Set(languages.map(\.code))
         Picker("Language", selection: $model.localeTag) {
-            Text("Automatic: \(LanguageOption.label(for: model.detectedLocaleTag))").tag("")
+            Text("Automatic: \(model.automaticLanguageLabel)").tag("")
             // A language from a saved project that this Mac doesn't list, so the selection stays visible.
             if !model.localeTag.isEmpty, !known.contains(model.localeTag) {
                 Text(LanguageOption.label(for: model.localeTag)).tag(model.localeTag)
@@ -117,9 +146,16 @@ struct LanguagePicker: View {
                     ForEach(downloadable) { Text($0.label).tag($0.code) }
                 }
             }
+            if model.engine == .whisper {
+                Section("Whisper languages") {
+                    ForEach(languages) { Text($0.label).tag($0.code) }
+                }
+            }
         }
         .labelsHidden()
-        .help("Automatic uses the lyrics' media-language, or your Mac's language. Languages not on this Mac yet are downloaded by macOS the first time you use them.")
+        .help(model.engine == .apple
+              ? "Automatic uses the lyrics' media-language, or your Mac's language. Languages not on this Mac yet are downloaded by macOS the first time you use them."
+              : "Automatic uses the lyrics' media-language, or lets Whisper detect the language. One Whisper model covers all of these languages.")
         .task { await model.loadLanguages() }
     }
 }
