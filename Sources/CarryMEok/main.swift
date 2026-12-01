@@ -1,0 +1,51 @@
+import AppKit
+import CarryCore
+import SwiftUI
+
+struct CarryMEokApp: App {
+    @State private var model = AppModel()
+
+    init() {
+        // When launched with `swift run` there's no app bundle; make it a normal foreground app.
+        NSApplication.shared.setActivationPolicy(.regular)
+        DispatchQueue.main.async { NSApplication.shared.activate() }
+    }
+
+    var body: some Scene {
+        Window("CarryMEok", id: "main") {
+            ContentView(model: model)
+                .frame(minWidth: 900, minHeight: 600)
+                .task { model.applyLaunchArguments(CommandLine.arguments) }
+        }
+        .commands {
+            CommandGroup(replacing: .newItem) {
+                Button("Choose Audio…") { model.chooseAudio() }.keyboardShortcut("o", modifiers: [.command, .shift])
+                Button("Load Lyrics…") { model.chooseLyrics() }.keyboardShortcut("l", modifiers: [.command, .shift])
+                Button("Open Project…") { model.openProjectPanel() }.keyboardShortcut("o")
+            }
+            CommandGroup(replacing: .saveItem) {
+                Button("Save Project") { model.saveProject() }.keyboardShortcut("s").disabled(model.project == nil)
+                Button("Save Project As…") { model.saveProject(as: true) }.keyboardShortcut("s", modifiers: [.command, .shift])
+                    .disabled(model.project == nil)
+            }
+            CommandMenu("Playback") {
+                Button(model.player.isPlaying ? "Pause" : "Play") { model.player.toggle() }
+                    .keyboardShortcut(.return, modifiers: .command)
+                Button("Back 5 Seconds") { model.player.skip(-5) }.keyboardShortcut(.leftArrow, modifiers: .command)
+                Button("Forward 5 Seconds") { model.player.skip(5) }.keyboardShortcut(.rightArrow, modifiers: .command)
+                Divider()
+                Button("Start Selected Line at Playhead, Select Next") { model.stampSelected() }
+                    .keyboardShortcut("t", modifiers: .command)
+                    .disabled(model.project == nil)
+            }
+        }
+    }
+}
+
+if let i = CommandLine.arguments.firstIndex(of: "--snapshot"), i + 1 < CommandLine.arguments.count {
+    // Developer aid: render the window to a PNG without showing it, e.g. on a locked or headless Mac.
+    // CarryMEok <audio> [lyrics] --transcribe --snapshot out.png [--at seconds]
+    MainActor.assumeIsolated { Snapshot.run(output: URL(fileURLWithPath: CommandLine.arguments[i + 1])) }
+} else {
+    CarryMEokApp.main()
+}

@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+._*
+
+# SwiftPM / Xcode
+.build/
+.swiftpm/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+
+# Local output from trying the app on your own songs
+out/

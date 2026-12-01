@@ -1,0 +1,157 @@
+import Foundation
+import Testing
+@testable import CarryCore
+
+/// Fake recognizer output: each word lasts 0.4 s, starting at `start`, 0.1 s apart.
+func heard(_ text: String, from start: Double) -> [TimedWord] {
+    text.split(separator: " ").enumerated().map { i, w in
+        TimedWord(text: String(w), start: start + Double(i) * 0.5, end: start + Double(i) * 0.5 + 0.4)
+    }
+}
+
+@Suite struct LyricsHintTests {
+    @Test func parsesFrontMatterSectionsAndVerses() {
+        let hint = LyricsHint(parsing: """
+        ---
+        title: "Test Song"
+        media-language: en-GB
+        ---
+        [verse]
+        one two three
+        four five
+
+        six seven
+        [outro]
+        """)
+        #expect(hint.metadata["title"] == "Test Song")
+        #expect(hint.languageTag == "en-GB")
+        #expect(hint.entries == [
+            .section("verse"),
+            .line(text: "one two three", stanzaBreakBefore: false),
+            .line(text: "four five", stanzaBreakBefore: false),
+            .line(text: "six seven", stanzaBreakBefore: true),
+            .section("outro"),
+        ])
+    }
+
+    @Test func plainTextWithoutFrontMatter() {
+        let hint = LyricsHint(parsing: "hello there\n\n# Chorus\nla la")
+        #expect(hint.metadata.isEmpty)
+        #expect(hint.entries.count == 3)
+        #expect(hint.entries[1] == .section("Chorus"))
+    }
+}
+
+@Suite struct AlignerTests {
+    @Test func linesTakeTheTimesTheyWereSungAt() {
+        let hint = LyricsHint(parsing: "hello darkness my old friend\nI've come to talk")
+        let rec = heard("Hello darkness, my old friend.", from: 2) + heard("I've come to talk.", from: 10)
+        let (lines, report) = Aligner.align(hint: hint, recognized: rec, duration: 20)
+        #expect(lines.count == 2)
+        #expect(abs(lines[0].start - 2) < 0.001)
+        #expect(abs(lines[1].start - 10) < 0.001)
+        #expect(report.heard == report.lyricWords)
+    }
+
+    @Test func mishearingsAndSplitWordsStillLineUp() {
+        let hint = LyricsHint(parsing: "is under quick sands\nnot calm not calm")
+        let rec = heard("is under quicksands", from: 1) + heard("not come not come", from: 5)
+        let (lines, _) = Aligner.align(hint: hint, recognized: rec, duration: 10)
+        #expect(lines.map(\.text) == ["is under quick sands", "not calm not calm"])
+        #expect(abs(lines[1].start - 5) < 0.001)
+        // "quick" and "sands" share the time of "quicksands".
+        #expect(lines[0].words[2].start >= 2.0 && lines[0].words[3].end <= 2.41)
+    }
+
+    @Test func extraSungPhraseBecomesItsOwnLine() {
+        let hint = LyricsHint(parsing: "leave all the rest\nrest rest what's that")
+        let rec = heard("leave all the rest", from: 0) + heard("rest rest rest rest", from: 3) + heard("rest rest what's that", from: 6)
+        let (lines, report) = Aligner.align(hint: hint, recognized: rec, duration: 10)
+        #expect(report.extraLines == 1)
+        #expect(lines.map(\.kind) == [.lyric, .extra, .lyric])
+        #expect(abs(lines[2].start - 6) < 0.001)
+        #expect(lines[0].end < 2)
+    }
+
+    @Test func unheardLinesAreFlaggedAndOrdered() {
+        let hint = LyricsHint(parsing: "first line here\nnobody sang this one\nlast line here")
+        let rec = heard("first line here", from: 0) + heard("last line here", from: 10)
+        let (lines, report) = Aligner.align(hint: hint, recognized: rec, duration: 15)
+        #expect(lines[1].isUnheard)
+        #expect(report.unheardLines == 1)
+        #expect(lines[1].start >= lines[0].end && lines[1].end <= lines[2].start)
+    }
+
+    @Test func withoutHintLinesBreakAtSentencesAndPauses() {
+        let rec = heard("one two three.", from: 0) + heard("four five", from: 5)
+        let lines = Aligner.linesFromTranscript(rec)
+        #expect(lines.map(\.text) == ["one two three.", "four five"])
+        #expect(lines[1].stanzaBreakBefore)
+    }
+}
+
+@Suite struct ExportTests {
+    func sample() -> SongProject {
+        let hint = LyricsHint(parsing: "[chorus]\nhello there\n\ngeneral kenobi")
+        let rec = heard("hello there", from: 1) + heard("general kenobi", from: 65)
+        let (lines, _) = Aligner.align(hint: hint, recognized: rec, duration: 70)
+        return SongProject(title: "Demo", lines: lines, recognized: rec, duration: 70)
+    }
+
+    @Test func srt() {
+        let srt = Exporter.srt(sample(), .init())
+        #expect(srt.hasPrefix("1\n00:00:01,000 --> 00:00:02,"))
+        #expect(srt.contains("2\n00:01:05,000 --> "))
+        #expect(!srt.contains("chorus"))
+    }
+
+    @Test func prompterText() {
+        var o = ExportOptions()
+        #expect(Exporter.prompterText(sample(), o) == "[CHORUS]\nhello there\n\ngeneral kenobi\n")
+        o.includeSections = false
+        o.includeTimestamps = true
+        #expect(Exporter.prompterText(sample(), o) == "(0:01) hello there\n\n(1:05) general kenobi\n")
+    }
+
+    @Test func lrc() {
+        let lrc = Exporter.lrc(sample(), .init())
+        #expect(lrc.contains("[00:01.00]hello there\n"))
+        #expect(lrc.contains("[01:05.00]general kenobi\n"))
+    }
+
+    @Test func richFormatsAreProduced() throws {
+        let rtf = try Exporter.data(for: sample(), format: .prompterRTF)
+        #expect(String(decoding: rtf.prefix(5), as: UTF8.self) == "{\\rtf")
+        let docx = try Exporter.data(for: sample(), format: .prompterWord)
+        #expect(docx.prefix(2) == Data("PK".utf8)) // a zip container
+    }
+
+    @Test func projectRoundTripsWithRelativeAudioPath() throws {
+        var p = sample()
+        p.audioPath = "/songs/demo/vocals.wav"
+        let rel = p.relativized(to: URL(fileURLWithPath: "/songs/demo"))
+        #expect(rel.audioPath == "vocals.wav")
+        let back = try Exporter.loadProject(Exporter.projectJSON(rel))
+        #expect(back.lines == p.lines)
+        #expect(back.audioURL(relativeTo: URL(fileURLWithPath: "/elsewhere"))?.path == "/elsewhere/vocals.wav")
+    }
+}
+
+@Suite struct EditingTests {
+    @Test func timeFormat() {
+        #expect(TimeFormat.clock(65.326) == "1:05.33")
+        #expect(TimeFormat.parse("1:05.33") == 65.33)
+        #expect(TimeFormat.parse("12.5") == 12.5)
+        #expect(TimeFormat.parse("x") == nil)
+    }
+
+    @Test func editingTextKeepsLineTiming() {
+        var line = SongLine(text: "a b c", start: 1, end: 4,
+                            words: SongLine.spread(["a", "b", "c"], from: 1, to: 4, timing: .heard))
+        line.setText("a b c d")
+        #expect(line.words.count == 4)
+        #expect(abs(line.words.first!.start - 1) < 0.001 && abs(line.words.last!.end - 4) < 0.001)
+        line.setText("x y z w")
+        #expect(line.words.map(\.text) == ["x", "y", "z", "w"])
+    }
+}

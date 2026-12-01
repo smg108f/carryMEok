@@ -1,0 +1,322 @@
+import AppKit
+import CarryCore
+import Foundation
+import Observation
+import UniformTypeIdentifiers
+
+extension UTType {
+    static let carryMEokProject = UTType(exportedAs: "io.github.carrymeok.project", conformingTo: .json)
+}
+
+@MainActor @Observable
+final class AppModel {
+    enum Status: Equatable {
+        case idle
+        case working(String, Double?)
+        case failed(String)
+    }
+
+    var audioURL: URL?
+    var hintText = ""
+    var localeTag = ""
+    var project: SongProject?
+    var projectURL: URL?
+    var status: Status = .idle
+    var report: String?
+    var selection: SongLine.ID?
+    var followPlayback = true
+    var exportOptions = ExportOptions()
+    var waveform: [Float] = []
+    var isDirty = false
+
+    let player = Player()
+
+    var title: String {
+        project?.title ?? audioURL?.deletingPathExtension().lastPathComponent ?? "CarryMEok"
+    }
+
+    var isWorking: Bool { if case .working = status { true } else { false } }
+
+    /// The hint's language, shown as the placeholder for the language field.
+    var detectedLocaleTag: String {
+        Transcriber.locale(for: LyricsHint(parsing: hintText)).identifier(.bcp47)
+    }
+
+    // MARK: Files
+
+    /// `CarryMEok [audio] [lyrics.md] [project.carryme] [--transcribe]`: open files on launch,
+    /// handy from Terminal and for scripted testing.
+    func applyLaunchArguments(_ args: [String]) {
+        let files = args.dropFirst().filter { !$0.hasPrefix("-") }.map { URL(fileURLWithPath: $0) }
+        guard !files.isEmpty else { return }
+        open(files)
+        if args.contains("--transcribe"), audioURL != nil { transcribe() }
+    }
+
+    func chooseAudio() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.audio]
+        panel.message = "Choose a vocals track (WAV, AIFF, MP3, M4A…)"
+        if panel.runModal() == .OK, let url = panel.url { setAudio(url) }
+    }
+
+    func setAudio(_ url: URL) {
+        audioURL = url
+        do { try player.load(url) } catch { status = .failed("Couldn't open the audio: \(error.localizedDescription)") }
+        waveform = []
+        Task { waveform = await Waveform.envelope(of: url) }
+    }
+
+    func chooseLyrics() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.plainText, UTType(filenameExtension: "md") ?? .plainText, .text]
+        panel.message = "Choose a lyrics file (plain text or Markdown)"
+        if panel.runModal() == .OK, let url = panel.url { loadLyrics(url) }
+    }
+
+    func loadLyrics(_ url: URL) {
+        do { hintText = try String(contentsOf: url, encoding: .utf8) }
+        catch { status = .failed("Couldn't read the lyrics: \(error.localizedDescription)") }
+    }
+
+    /// Handle files dropped on the window: audio, lyrics, or a saved project.
+    func open(_ urls: [URL]) {
+        for url in urls {
+            let type = UTType(filenameExtension: url.pathExtension)
+            if url.pathExtension == "carryme" { openProject(url) }
+            else if type?.conforms(to: .audio) == true { setAudio(url) }
+            else if type?.conforms(to: .text) == true || url.pathExtension == "md" { loadLyrics(url) }
+        }
+    }
+
+    func openProjectPanel() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.carryMEokProject, .json]
+        if panel.runModal() == .OK, let url = panel.url { openProject(url) }
+    }
+
+    func openProject(_ url: URL) {
+        do {
+            let p = try Exporter.loadProject(Data(contentsOf: url))
+            project = p
+            projectURL = url
+            hintText = p.lyricsHint
+            localeTag = p.localeIdentifier
+            report = nil
+            isDirty = false
+            if let audio = p.audioURL(relativeTo: url.deletingLastPathComponent()),
+               FileManager.default.fileExists(atPath: audio.path) {
+                setAudio(audio)
+            } else {
+                status = .failed("Opened the project, but couldn't find its audio file. Choose it again with “Choose Audio…”.")
+            }
+        } catch {
+            status = .failed("Couldn't open the project: \(error.localizedDescription)")
+        }
+    }
+
+    func saveProject(as saveAs: Bool = false) {
+        guard var p = project else { return }
+        var url = projectURL
+        if saveAs || url == nil {
+            let panel = NSSavePanel()
+            panel.allowedContentTypes = [.carryMEokProject]
+            panel.nameFieldStringValue = p.title + ".carryme"
+            if let audioURL { panel.directoryURL = audioURL.deletingLastPathComponent() }
+            guard panel.runModal() == .OK, let chosen = panel.url else { return }
+            url = chosen
+        }
+        guard let url else { return }
+        p.lyricsHint = hintText
+        if let audioURL { p.audioPath = audioURL.path }
+        p = p.relativized(to: url.deletingLastPathComponent())
+        do {
+            try Exporter.projectJSON(p).write(to: url, options: .atomic)
+            projectURL = url
+            isDirty = false
+        } catch {
+            status = .failed("Couldn't save: \(error.localizedDescription)")
+        }
+    }
+
+    func export(_ format: ExportFormat) {
+        guard let project else { return }
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = project.title + "." + format.fileExtension
+        if let t = UTType(filenameExtension: format.fileExtension) { panel.allowedContentTypes = [t] }
+        if let dir = projectURL?.deletingLastPathComponent() ?? audioURL?.deletingLastPathComponent() { panel.directoryURL = dir }
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        var toWrite = project
+        toWrite.lyricsHint = hintText
+        if format == .project {
+            if let audioURL { toWrite.audioPath = audioURL.path }
+            toWrite = toWrite.relativized(to: url.deletingLastPathComponent())
+        }
+        do {
+            try Exporter.data(for: toWrite, format: format, options: exportOptions).write(to: url, options: .atomic)
+            NSWorkspace.shared.activateFileViewerSelecting([url])
+        } catch {
+            status = .failed("Couldn't export: \(error.localizedDescription)")
+        }
+    }
+
+    // MARK: Transcription
+
+    func transcribe() {
+        guard let audioURL, !isWorking else { return }
+        player.pause()
+        status = .working("Preparing on-device speech model…", nil)
+        let hint = hintText, tag = localeTag
+        Task {
+            do {
+                let (p, rep) = try await Pipeline.run(audio: audioURL, hintText: hint, localeOverride: tag) { progress in
+                    Task { @MainActor in self.show(progress) }
+                }
+                project = p
+                report = rep?.description ?? "No lyrics hint: lines come straight from what was heard."
+                status = .idle
+                selection = nil
+                isDirty = true
+            } catch {
+                status = .failed(error.localizedDescription)
+            }
+        }
+    }
+
+    /// Line up the stored transcript with an edited hint, without listening to the audio again.
+    func realign() {
+        guard var p = project, !p.recognized.isEmpty else { return }
+        let hint = LyricsHint(parsing: hintText)
+        p.lyricsHint = hintText
+        if hint.isEmpty {
+            p.lines = Aligner.linesFromTranscript(p.recognized)
+            report = "No lyrics hint: lines come straight from what was heard."
+        } else {
+            let (lines, rep) = Aligner.align(hint: hint, recognized: p.recognized, duration: p.duration)
+            p.lines = lines
+            report = rep.description
+        }
+        project = p
+        isDirty = true
+    }
+
+    private func show(_ progress: Transcriber.Progress) {
+        guard isWorking else { return }
+        switch progress {
+        case .preparingModel: status = .working("Preparing on-device speech model…", nil)
+        case .downloadingModel(let f): status = .working("Downloading Apple's speech model (one time)…", f)
+        case .transcribing(let f): status = .working("Listening…", f)
+        }
+    }
+
+    // MARK: Playback helpers
+
+    /// Index into `project.lines` of the line being sung at time `t`.
+    func lineIndex(at t: Double) -> Int? {
+        guard let lines = project?.lines else { return nil }
+        var found: Int?
+        for (i, l) in lines.enumerated() where l.kind != .section {
+            if l.start <= t + 0.01 { found = i } else { break }
+        }
+        // Don't keep a line lit through a long instrumental gap.
+        if let f = found, t > lines[f].end + 2.5 { return nil }
+        return found
+    }
+
+    var selectedIndex: Int? {
+        guard let selection else { return nil }
+        return project?.lines.firstIndex { $0.id == selection }
+    }
+
+    func play(line id: SongLine.ID) {
+        guard let line = project?.lines.first(where: { $0.id == id }) else { return }
+        player.seek(to: max(line.start - 0.25, 0))
+        player.play()
+    }
+
+    // MARK: Editing
+
+    func update(_ id: SongLine.ID, _ change: (inout SongLine) -> Void) {
+        guard let i = project?.lines.firstIndex(where: { $0.id == id }) else { return }
+        change(&project!.lines[i])
+        isDirty = true
+    }
+
+    /// Set the selected line's start to the playhead and move to the next line. Handy for
+    /// tapping along while the song plays.
+    func stampSelected() {
+        guard let i = selectedIndex ?? lineIndex(at: player.currentTime), let lines = project?.lines else { return }
+        let t = player.currentTime
+        let id = lines[i].id
+        update(id) { l in
+            if l.kind == .section { l.start = t; l.end = t }
+            else { l.retime(start: t, end: max(l.end, t + 0.3)) }
+        }
+        // Keep the previous line from overlapping.
+        if let prev = lines[..<i].lastIndex(where: { $0.kind != .section }), lines[prev].end > t {
+            update(lines[prev].id) { $0.retime(start: $0.start, end: max($0.start + 0.05, t - 0.02)) }
+        }
+        if let next = lines[(i + 1)...].firstIndex(where: { $0.kind != .section }) { selection = lines[next].id }
+    }
+
+    func nudge(_ id: SongLine.ID, by delta: Double) {
+        update(id) { $0.shift(by: delta) }
+    }
+
+    func setStart(_ id: SongLine.ID, to t: Double) {
+        update(id) { l in l.retime(start: t, end: max(l.end, t + 0.1)) }
+    }
+
+    func setEnd(_ id: SongLine.ID, to t: Double) {
+        update(id) { l in l.retime(start: min(l.start, t - 0.1), end: t) }
+    }
+
+    func delete(_ id: SongLine.ID) {
+        project?.lines.removeAll { $0.id == id }
+        isDirty = true
+    }
+
+    func insertLine(after id: SongLine.ID) {
+        guard let i = project?.lines.firstIndex(where: { $0.id == id }) else { return }
+        let ref = project!.lines[i]
+        let t = ref.end
+        let new = SongLine(kind: .lyric, text: "", start: t, end: t + 1, section: ref.section)
+        project!.lines.insert(new, at: i + 1)
+        selection = new.id
+        isDirty = true
+    }
+
+    func mergeWithNext(_ id: SongLine.ID) {
+        guard var lines = project?.lines, let i = lines.firstIndex(where: { $0.id == id }),
+              let j = lines[(i + 1)...].firstIndex(where: { $0.kind != .section }) else { return }
+        lines[i].text += " " + lines[j].text
+        lines[i].words += lines[j].words
+        lines[i].end = max(lines[i].end, lines[j].end)
+        if lines[i].kind == .extra, lines[j].kind == .lyric { lines[i].kind = .lyric }
+        lines.remove(at: j)
+        project?.lines = lines
+        isDirty = true
+    }
+
+    /// Split a line so the words sung after the playhead become a new line.
+    func splitAtPlayhead(_ id: SongLine.ID) {
+        guard var lines = project?.lines, let i = lines.firstIndex(where: { $0.id == id }) else { return }
+        let t = player.currentTime
+        var line = lines[i]
+        let cut = line.words.firstIndex { $0.start >= t } ?? max(line.words.count / 2, 1)
+        guard cut > 0, cut < line.words.count else { return }
+        var second = line
+        second.id = UUID()
+        second.words = Array(line.words[cut...])
+        second.text = second.words.map(\.text).joined(separator: " ")
+        second.start = second.words.first!.start
+        second.stanzaBreakBefore = false
+        line.words = Array(line.words[..<cut])
+        line.text = line.words.map(\.text).joined(separator: " ")
+        line.end = line.words.last!.end
+        lines[i] = line
+        lines.insert(second, at: i + 1)
+        project?.lines = lines
+        isDirty = true
+    }
+}
