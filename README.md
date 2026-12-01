@@ -1,19 +1,21 @@
 # carryMEok
-an app for transcribing lyrics for singing.
 
-CarryMEok is a macOS app that listens to a vocal track, works out when each lyric line is sung,
-and exports the lyrics for a teleprompter (made with the **Elgato Prompter** in mind) or as
-subtitles/karaoke files. Everything runs **on your Mac**, with either Apple's built-in on-device speech
-recognition or a local Whisper model (via WhisperKit). No audio or lyrics are uploaded anywhere.
+*by smg108f / völuntyr*
 
-## What it does
+a vibe coded app/plugin that aids SUNO song makers in redeeming their machine product into a human made effort. it transcribes voice-to-text in subtitle exportable form so it presumably would be useful for covering human-made songs, making lyrical videos, preparing karaoke text for distributor upload and teleprompter pacing just as well.
+
+CarryMEok is a macOS app. It listens to a vocal track, works out when each lyric line is sung, lets you check and
+fix the timing while the song plays, and exports the lyrics for a teleprompter (made with the **Elgato Prompter** in
+mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audio or lyrics are uploaded anywhere.
+
+## Features
 
 1. **Pick a vocals track.** WAV, AIFF, MP3, M4A… An isolated lead vocal works best, but a full mix works too.
    Optionally pick a **backing track** (the instrumental) too, which plays along with the vocals in sync.
 2. **Optionally add the lyrics** you already have. They steer the result: you get *your* wording and line breaks,
    timed to the recording. Without lyrics, lines come straight from what was heard.
-3. **Pick an engine and transcribe.** See [Engines](#engines). With Apple's engine a 2½-minute song takes a couple of
-   seconds.
+3. **Pick an engine and transcribe.** See [Engines and languages](#engines-and-languages). With Apple's engine a
+   2½-minute song takes a couple of seconds.
 4. **Check it while it plays, or sing along.** The current line is shown large with each word lighting up as it's
    sung, the list follows along, and a timeline shows every line as a block over the waveform so misplaced lines
    stand out. Mute the vocals (⌥⌘V) to sing over the backing track without the original voice, and mute the
@@ -37,67 +39,13 @@ imports Markdown, text, Word, OpenDocument and HTML files, plus RTF on Mac, and 
 your voice ("Voice Sync"). CarryMEok's prompter exports keep verses as paragraphs and can include each line's start
 time, so you can match the scroll speed to the song. Use the `.srt`/`.lrc` exports when you need exact timing.
 
-## Engines
-
-Both engines run entirely on your Mac. Pick one in the **Engine** menu; the **Language** menu then lists that
-engine's languages. The full list, with an expected-accuracy rating for each, is in
-[`docs/localization-support.csv`](docs/localization-support.csv) (as of 2026-12-01; regenerate it with
-`swift run carryme --languages-csv`).
-
-| | Apple (built in) | WhisperKit |
-| --- | --- | --- |
-| What it is | macOS's `SpeechAnalyzer` | OpenAI's open Whisper model, run locally by [WhisperKit](https://github.com/argmaxinc/WhisperKit) (MIT) |
-| Languages | 45 language/region variants | about 100 languages, plus auto-detect |
-| Download | none for languages already on the Mac; macOS fetches others on first use | the model you pick, once, on first use (75 MB to 1.6 GB), kept in `~/Library/Application Support/CarryMEok/Whisper` |
-| Speed (2½-min song, M-series Mac) | ~2 s | ~20–30 s with Base or Small, slower the first time a model loads |
-| Lead vocal test | 98% of lyric words lined up | 99–100% (Small), 79–97% (Base), 98% (Large v3 Turbo compressed) |
-| Full mix test | 96% | 98% (Small) |
-| Backing vocal test | 27% | 4% (Small) |
-
-Whisper model sizes: Tiny (75 MB), Base (145 MB), Small (480 MB, the default), Large v3 Turbo compressed (630 MB),
-Large v3 Turbo (1.6 GB). The model files come from Argmax's
-[whisperkit-coreml](https://huggingface.co/argmaxinc/whisperkit-coreml) repository on Hugging Face; only the model is
-downloaded, never your audio.
-
-Notes from testing on sung vocals: Whisper is decoded over the whole file rather than in voice-detected chunks,
-because chunking dropped whole verses as "[MUSIC]". The lyrics are not passed to Whisper as a prompt, because that
-made it repeat itself; your lyrics still shape the result through alignment. Whisper results can vary between runs
-(it retries hard passages with some randomness); if a stretch comes out wrong, transcribe again or use a larger model.
-
-## Lyrics format
-
-Plain text or Markdown. CarryMEok understands:
-
-```markdown
----
-title: My Song
-media-language: en-US
----
-[verse]
-first line
-second line
-
-third line, new verse
-[chorus]
-...
-```
-
-- The `---` front matter block is optional. `media-language` (or `language`) picks the recognition language when
-  the Language menu is on Automatic, and `title` names the exports.
-- `[section]` lines and `# Headings` become section markers (shown in prompter scripts, left out of subtitles).
-- Blank lines separate verses.
-
-Line flags in the app: ✓ heard, ⚠︎ under half the words heard clearly, **?** not heard in this track (its time is a
-guess, common with backing vocals that only sing some lines; you can leave these out of exports), **+** sung but
-not in your lyrics (e.g. an extra "rest, rest, rest"). Keep, edit or delete those.
-
-## Requirements
+## Setup
 
 - macOS 26 or later. Developed on macOS 27 with Xcode 27 on Apple silicon.
 - An internet connection only for the first use of a language (Apple) or model (Whisper); after that it works
   offline.
 
-## Build and run
+### Build and run
 
 ```sh
 scripts/build-app.sh            # builds build/CarryMEok.app
@@ -129,6 +77,80 @@ If the repo lives on a drive that isn't Mac-formatted (exFAT etc.), macOS create
 signing of the test bundle. Build somewhere else: `swift test --scratch-path ~/Library/Caches/carryMEok-build`.
 `scripts/build-app.sh` already cleans these up for the app.
 
+## Usage tips
+
+- **Stems or the full mix.** CarryMEok works with a fully mixed song, but you may get better results from a
+  separated lead vocal. Stem separation (in SUNO, in a DAW, or online) is never perfect, since it is trying to
+  unmix a finished song, so try both if one comes out rough. Backing vocals on their own usually only cover some
+  lines; time the song from the lead vocal or the full mix instead.
+- **Sing along.** Load the instrumental as the backing track and mute the vocals (⌥⌘V) to sing over the music
+  without the original voice.
+- **Give it your lyrics.** Recognition only hears sounds, and sung words are easy to mishear. Homophones, proper
+  nouns spelled differently from how they sound, and words respelled to steer how SUNO sings them (like "totes"
+  vs. "tots") all come out the way *you* wrote them when you add a lyrics hint. Without one, lines come straight from
+  what was heard.
+- **Fix the rest by hand.** Right-click a line for timing tools, or select a line and press ⌘T on the beat to set
+  its start while the song plays.
+
+### Lyrics hint format
+
+Plain text or Markdown. CarryMEok understands:
+
+```markdown
+---
+title: My Song
+media-language: en-US
+---
+[verse]
+first line
+second line
+
+third line, new verse
+[chorus]
+...
+```
+
+- The `---` front matter block is optional. `media-language` (or `language`) picks the recognition language when
+  the Language menu is on Automatic, and `title` names the exports.
+- `[section]` lines and `# Headings` become section markers (shown in prompter scripts, left out of subtitles).
+- Blank lines separate verses.
+
+Line flags in the app: ✓ heard, ⚠︎ under half the words heard clearly, **?** not heard in this track (its time is a
+guess, common with backing vocals that only sing some lines; you can leave these out of exports), **+** sung but
+not in your lyrics (e.g. an extra "rest, rest, rest"). Keep, edit or delete those.
+
+## Engines and languages
+
+Both engines run entirely on your Mac. Pick one in the **Engine** menu; the **Language** menu then lists that
+engine's languages. The full list, with an expected-accuracy rating for each, is in
+[`docs/localization-support.csv`](docs/localization-support.csv) (as of 2026-12-01; regenerate it with
+`swift run carryme --languages-csv`).
+
+| | Apple (built in) | WhisperKit |
+| --- | --- | --- |
+| What it is | macOS's `SpeechAnalyzer` | OpenAI's open Whisper model, run locally by [WhisperKit](https://github.com/argmaxinc/WhisperKit) (MIT) |
+| Languages | 45 language/region variants | about 100 languages, plus auto-detect |
+| Download | none for languages already on the Mac; macOS fetches others on first use | the model you pick, once, on first use (75 MB to 1.6 GB), kept in `~/Library/Application Support/CarryMEok/Whisper` |
+| Speed (2½-min song, M-series Mac) | ~2 s | ~20–30 s with Base or Small, slower the first time a model loads |
+| Lead vocal test | 98% of lyric words lined up | 99–100% (Small), 79–97% (Base), 98% (Large v3 Turbo compressed) |
+| Full mix test | 96% | 98% (Small) |
+| Backing vocal test | 27% | 4% (Small) |
+
+Whisper model sizes: Tiny (75 MB), Base (145 MB), Small (480 MB, the default), Large v3 Turbo compressed (630 MB),
+Large v3 Turbo (1.6 GB). The model files come from Argmax's
+[whisperkit-coreml](https://huggingface.co/argmaxinc/whisperkit-coreml) repository on Hugging Face; only the model is
+downloaded, never your audio.
+
+Notes from testing on sung vocals: Whisper is decoded over the whole file rather than in voice-detected chunks,
+because chunking dropped whole verses as "[MUSIC]". The lyrics are not passed to Whisper as a prompt, because that
+made it repeat itself; your lyrics still shape the result through alignment. Whisper results can vary between runs
+(it retries hard passages with some randomness); if a stretch comes out wrong, transcribe again or use a larger model.
+
+### Test files
+
+`test/` has a song to try it with: `0 Lead Vocals.wav`, `1 Backing Vocals.wav`, the full mix
+`playing with problems.mp3`, and its lyrics in `lyrics.md`. Results per engine are in the table above.
+
 ## How it works
 
 - `Sources/CarryCore/Transcriber.swift`: runs `SpeechAnalyzer` + `SpeechTranscriber` on the file and keeps every
@@ -141,7 +163,8 @@ signing of the test bundle. Build somewhere else: `swift test --scratch-path ~/L
 - `Sources/CarryCore/Exporters.swift`: the export formats.
 - `Sources/CarryMEok`: the SwiftUI app. `Sources/carryme`: the command-line tool.
 
-## Test files
+## Why this exists
 
-`test/` has a song to try it with: `0 Lead Vocals.wav`, `1 Backing Vocals.wav`, the full mix
-`playing with problems.mp3`, and its lyrics in `lyrics.md`. Results per engine are in the [Engines](#engines) table.
+The longer story, in the author's own words, is in [ORIGINS.md](ORIGINS.md). The short version: no cash grab here,
+just a tool that may or may not be helpful. If it helps you, a comment is appreciated, and if you're feeling
+generous you can [buy the author a coffee](https://buymeacoffee.com/smg108f).
