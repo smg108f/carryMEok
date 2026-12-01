@@ -34,6 +34,13 @@ struct CarryMEokApp: App {
                 Button("Back 5 Seconds") { model.player.skip(-5) }.keyboardShortcut(.leftArrow, modifiers: .command)
                 Button("Forward 5 Seconds") { model.player.skip(5) }.keyboardShortcut(.rightArrow, modifiers: .command)
                 Divider()
+                Toggle("Mute Vocals", isOn: Bindable(model.player).vocalsMuted)
+                    .keyboardShortcut("v", modifiers: [.command, .option])
+                Toggle("Mute Backing Track", isOn: Bindable(model.player).backingMuted)
+                    .keyboardShortcut("b", modifiers: [.command, .option])
+                    .disabled(!model.player.hasBacking)
+                Button("Choose Backing Track…") { model.chooseBacking() }
+                Divider()
                 Button("Start Selected Line at Playhead, Select Next") { model.stampSelected() }
                     .keyboardShortcut("t", modifiers: .command)
                     .disabled(model.project == nil)

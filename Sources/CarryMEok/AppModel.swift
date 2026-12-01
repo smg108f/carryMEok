@@ -17,6 +17,7 @@ final class AppModel {
     }
 
     var audioURL: URL?
+    var backingURL: URL?
     var hintText = ""
     var localeTag = ""
     var project: SongProject?
@@ -44,10 +45,15 @@ final class AppModel {
 
     // MARK: Files
 
-    /// `CarryMEok [audio] [lyrics.md] [project.carryme] [--transcribe]`: open files on launch,
-    /// handy from Terminal and for scripted testing.
+    /// `CarryMEok [audio] [lyrics.md] [project.carryme] [--backing track] [--transcribe]`: open files
+    /// on launch, handy from Terminal and for scripted testing.
     func applyLaunchArguments(_ args: [String]) {
-        let files = args.dropFirst().filter { !$0.hasPrefix("-") }.map { URL(fileURLWithPath: $0) }
+        var rest = Array(args.dropFirst())
+        if let i = rest.firstIndex(of: "--backing"), i + 1 < rest.count {
+            setBacking(URL(fileURLWithPath: rest[i + 1]))
+            rest.removeSubrange(i...(i + 1))
+        }
+        let files = rest.filter { !$0.hasPrefix("-") }.map { URL(fileURLWithPath: $0) }
         guard !files.isEmpty else { return }
         open(files)
         if args.contains("--transcribe"), audioURL != nil { transcribe() }
@@ -67,6 +73,24 @@ final class AppModel {
         Task { waveform = await Waveform.envelope(of: url) }
     }
 
+    func chooseBacking() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.audio]
+        panel.message = "Choose a backing track (the instrumental) to play along with the vocals"
+        if let audioURL { panel.directoryURL = audioURL.deletingLastPathComponent() }
+        if panel.runModal() == .OK, let url = panel.url { setBacking(url) }
+    }
+
+    func setBacking(_ url: URL?) {
+        do {
+            if let url { try player.loadBacking(url) } else { player.unloadBacking() }
+            backingURL = url
+            project?.backingPath = url?.path
+        } catch {
+            status = .failed("Couldn't open the backing track: \(error.localizedDescription)")
+        }
+    }
+
     func chooseLyrics() {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.plainText, UTType(filenameExtension: "md") ?? .plainText, .text]
@@ -79,12 +103,17 @@ final class AppModel {
         catch { status = .failed("Couldn't read the lyrics: \(error.localizedDescription)") }
     }
 
-    /// Handle files dropped on the window: audio, lyrics, or a saved project.
+    /// Handle files dropped on the window: audio, lyrics, or a saved project. When two audio files
+    /// are dropped together, the first is the vocals and the second the backing track.
     func open(_ urls: [URL]) {
+        var audioInThisDrop = 0
         for url in urls {
             let type = UTType(filenameExtension: url.pathExtension)
             if url.pathExtension == "carryme" { openProject(url) }
-            else if type?.conforms(to: .audio) == true { setAudio(url) }
+            else if type?.conforms(to: .audio) == true {
+                if audioInThisDrop == 0 { setAudio(url) } else { setBacking(url) }
+                audioInThisDrop += 1
+            }
             else if type?.conforms(to: .text) == true || url.pathExtension == "md" { loadLyrics(url) }
         }
     }
@@ -110,6 +139,8 @@ final class AppModel {
             } else {
                 status = .failed("Opened the project, but couldn't find its audio file. Choose it again with “Choose Audio…”.")
             }
+            let backing = p.backingURL(relativeTo: url.deletingLastPathComponent())
+            setBacking(backing.flatMap { FileManager.default.fileExists(atPath: $0.path) ? $0 : nil })
         } catch {
             status = .failed("Couldn't open the project: \(error.localizedDescription)")
         }
@@ -129,6 +160,7 @@ final class AppModel {
         guard let url else { return }
         p.lyricsHint = hintText
         if let audioURL { p.audioPath = audioURL.path }
+        p.backingPath = backingURL?.path
         p = p.relativized(to: url.deletingLastPathComponent())
         do {
             try Exporter.projectJSON(p).write(to: url, options: .atomic)
@@ -150,6 +182,7 @@ final class AppModel {
         toWrite.lyricsHint = hintText
         if format == .project {
             if let audioURL { toWrite.audioPath = audioURL.path }
+            toWrite.backingPath = backingURL?.path
             toWrite = toWrite.relativized(to: url.deletingLastPathComponent())
         }
         do {
@@ -169,9 +202,10 @@ final class AppModel {
         let hint = hintText, tag = localeTag
         Task {
             do {
-                let (p, rep) = try await Pipeline.run(audio: audioURL, hintText: hint, localeOverride: tag) { progress in
+                var (p, rep) = try await Pipeline.run(audio: audioURL, hintText: hint, localeOverride: tag) { progress in
                     Task { @MainActor in self.show(progress) }
                 }
+                p.backingPath = backingURL?.path
                 project = p
                 report = rep?.description ?? "No lyrics hint: lines come straight from what was heard."
                 status = .idle

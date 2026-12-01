@@ -9,11 +9,14 @@ recognition. No audio or lyrics are uploaded anywhere.
 ## What it does
 
 1. **Pick a vocals track.** WAV, AIFF, MP3, M4A… An isolated lead vocal works best, but a full mix works too.
+   Optionally pick a **backing track** (the instrumental) too, which plays along with the vocals in sync.
 2. **Optionally add the lyrics** you already have. They steer the result: you get *your* wording and line breaks,
    timed to the recording. Without lyrics, lines come straight from what was heard.
 3. **Transcribe.** A 2½-minute song takes a couple of seconds.
-4. **Check it while it plays.** The current line is shown large with each word lighting up as it's sung, the list
-   follows along, and a timeline shows every line as a block over the waveform so misplaced lines stand out.
+4. **Check it while it plays, or sing along.** The current line is shown large with each word lighting up as it's
+   sung, the list follows along, and a timeline shows every line as a block over the waveform so misplaced lines
+   stand out. Mute the vocals (⌥⌘V) to sing over the backing track without the original voice, and mute the
+   backing (⌥⌘B) on its own. Muted tracks keep playing silently, so they stay in sync when you unmute them.
 5. **Fix what's off.** Edit any line's text, type a new start/end time, or right-click a line to start/end it at the
    playhead, nudge it, split it at the playhead, merge it with the next one, insert or delete lines.
    ⌘T sets the selected line's start to the playhead and moves to the next line, so you can tap along with the song.

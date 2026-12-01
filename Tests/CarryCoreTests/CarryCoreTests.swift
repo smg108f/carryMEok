@@ -129,11 +129,20 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
     @Test func projectRoundTripsWithRelativeAudioPath() throws {
         var p = sample()
         p.audioPath = "/songs/demo/vocals.wav"
+        p.backingPath = "/songs/demo/stems/instrumental.wav"
         let rel = p.relativized(to: URL(fileURLWithPath: "/songs/demo"))
         #expect(rel.audioPath == "vocals.wav")
+        #expect(rel.backingPath == "stems/instrumental.wav")
         let back = try Exporter.loadProject(Exporter.projectJSON(rel))
         #expect(back.lines == p.lines)
         #expect(back.audioURL(relativeTo: URL(fileURLWithPath: "/elsewhere"))?.path == "/elsewhere/vocals.wav")
+        #expect(back.backingURL(relativeTo: URL(fileURLWithPath: "/elsewhere"))?.path == "/elsewhere/stems/instrumental.wav")
+    }
+
+    @Test func olderProjectsWithoutBackingStillOpen() throws {
+        let json = String(decoding: try Exporter.projectJSON(sample()), as: UTF8.self)
+        #expect(!json.contains("backingPath"))
+        #expect(try Exporter.loadProject(Data(json.utf8)).backingPath == nil)
     }
 }
 

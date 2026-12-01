@@ -127,6 +127,8 @@ public struct SongProject: Codable, Sendable {
     public var title: String
     /// Path to the audio. Relative to the project file when saved next to it.
     public var audioPath: String?
+    /// Optional instrumental/backing track played along with the vocals. Same path rules as `audioPath`.
+    public var backingPath: String?
     public var localeIdentifier: String
     public var lyricsHint: String
     public var lines: [SongLine]
@@ -173,18 +175,27 @@ extension SongProject {
     /// A copy whose audio path is relative to `directory` when the audio lives under it,
     /// so a project folder can be moved or shared without exposing full paths.
     public func relativized(to directory: URL) -> SongProject {
-        guard let path = audioPath, path.hasPrefix("/") else { return self }
         var copy = self
         let base = directory.standardizedFileURL.path
-        let full = URL(fileURLWithPath: path).standardizedFileURL.path
         let prefix = base.hasSuffix("/") ? base : base + "/"
-        if full.hasPrefix(prefix) { copy.audioPath = String(full.dropFirst(prefix.count)) }
+        func rel(_ path: String?) -> String? {
+            guard let path, path.hasPrefix("/") else { return path }
+            let full = URL(fileURLWithPath: path).standardizedFileURL.path
+            return full.hasPrefix(prefix) ? String(full.dropFirst(prefix.count)) : path
+        }
+        copy.audioPath = rel(audioPath)
+        copy.backingPath = rel(backingPath)
         return copy
     }
 
     /// The audio file, resolving a relative path against the project file's folder.
-    public func audioURL(relativeTo directory: URL?) -> URL? {
-        guard let path = audioPath, !path.isEmpty else { return nil }
+    public func audioURL(relativeTo directory: URL?) -> URL? { Self.resolve(audioPath, directory) }
+
+    /// The backing track, resolving a relative path against the project file's folder.
+    public func backingURL(relativeTo directory: URL?) -> URL? { Self.resolve(backingPath, directory) }
+
+    static func resolve(_ path: String?, _ directory: URL?) -> URL? {
+        guard let path, !path.isEmpty else { return nil }
         if path.hasPrefix("/") { return URL(fileURLWithPath: path) }
         return directory.map { $0.appendingPathComponent(path) }
     }

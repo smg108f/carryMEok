@@ -7,7 +7,7 @@ struct ContentView: View {
 
     var body: some View {
         NavigationSplitView {
-            SetupPane(model: model)
+            SetupPane(model: model, player: model.player)
                 .navigationSplitViewColumnWidth(min: 280, ideal: 330, max: 480)
         } detail: {
             EditorPane(model: model)
@@ -24,17 +24,19 @@ struct ContentView: View {
 
 struct SetupPane: View {
     @Bindable var model: AppModel
+    @Bindable var player: Player
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            GroupBox("Vocals") {
-                HStack {
-                    Image(systemName: "waveform").foregroundStyle(.secondary)
-                    Text(model.audioURL?.lastPathComponent ?? "No audio chosen")
-                        .lineLimit(1).truncationMode(.middle)
-                        .foregroundStyle(model.audioURL == nil ? .secondary : .primary)
-                    Spacer()
-                    Button("Choose…") { model.chooseAudio() }
+            GroupBox("Audio") {
+                VStack(spacing: 6) {
+                    TrackRow(icon: "music.mic", label: "Vocals", url: model.audioURL,
+                             placeholder: "No vocals chosen", muted: $player.vocalsMuted,
+                             choose: model.chooseAudio, clear: nil)
+                    Divider()
+                    TrackRow(icon: "pianokeys", label: "Backing", url: model.backingURL,
+                             placeholder: "Optional backing track", muted: $player.backingMuted,
+                             choose: model.chooseBacking, clear: { model.setBacking(nil) })
                 }
                 .padding(4)
             }
@@ -91,6 +93,44 @@ struct SetupPane: View {
                 .font(.caption).foregroundStyle(.secondary)
         }
         .padding()
+    }
+}
+
+/// One audio track: its file, a mute toggle, and buttons to choose or remove it.
+struct TrackRow: View {
+    let icon: String
+    let label: String
+    let url: URL?
+    let placeholder: String
+    @Binding var muted: Bool
+    let choose: () -> Void
+    let clear: (() -> Void)?
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Image(systemName: icon).foregroundStyle(.secondary).frame(width: 18)
+                .help(label)
+            VStack(alignment: .leading, spacing: 0) {
+                Text(label).font(.caption).foregroundStyle(.secondary)
+                Text(url?.lastPathComponent ?? placeholder)
+                    .lineLimit(1).truncationMode(.middle)
+                    .foregroundStyle(url == nil ? .tertiary : .primary)
+            }
+            Spacer(minLength: 4)
+            Button { muted.toggle() } label: {
+                Image(systemName: muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
+                    .foregroundStyle(muted ? Color.red : Color.secondary)
+                    .frame(width: 20)
+            }
+            .buttonStyle(.borderless)
+            .disabled(url == nil)
+            .help(muted ? "Unmute \(label.lowercased())" : "Mute \(label.lowercased()) (it keeps playing silently, in sync)")
+            if let clear, url != nil {
+                Button(action: clear) { Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary) }
+                    .buttonStyle(.borderless).help("Remove the \(label.lowercased()) track")
+            }
+            Button("Choose…", action: choose)
+        }
     }
 }
 
@@ -213,6 +253,14 @@ struct TransportBar: View {
                 Text("0.5×").tag(Float(0.5)); Text("0.75×").tag(Float(0.75)); Text("1×").tag(Float(1))
             }
             .labelsHidden().frame(width: 70).help("Playback speed")
+            Toggle(isOn: $player.vocalsMuted) { Image(systemName: player.vocalsMuted ? "mic.slash.fill" : "mic.fill") }
+                .toggleStyle(.button)
+                .help(player.vocalsMuted ? "Unmute vocals (⌥⌘V)" : "Mute vocals to sing along (⌥⌘V)")
+            if player.hasBacking {
+                Toggle(isOn: $player.backingMuted) { Image(systemName: player.backingMuted ? "speaker.slash.fill" : "pianokeys") }
+                    .toggleStyle(.button)
+                    .help(player.backingMuted ? "Unmute backing track (⌥⌘B)" : "Mute backing track (⌥⌘B)")
+            }
             Toggle("Follow", isOn: Bindable(model).followPlayback).toggleStyle(.checkbox)
                 .help("Scroll the list to the line being sung")
         }

@@ -23,6 +23,18 @@ enum Snapshot {
                 try? await Task.sleep(for: .milliseconds(200))
             }
             model.player.seek(to: at)
+            if let i = args.firstIndex(of: "--play-seconds"), let secs = Double(args[i + 1]) {
+                // Play muted vocals over the backing for a while, seeking once midway, then report sync.
+                model.player.vocalsMuted = true
+                model.player.play()
+                try? await Task.sleep(for: .seconds(secs / 2))
+                print("while playing:", model.player.trackPositions)
+                model.player.seek(to: at + 20)
+                try? await Task.sleep(for: .seconds(secs / 2))
+                print("while playing after seek:", model.player.trackPositions)
+                model.player.pause()
+                print("positions after play+seek:", model.player.trackPositions, "playhead:", model.player.currentTime)
+            }
             if let i = model.lineIndex(at: at) { model.selection = model.project?.lines[i].id }
             try? await Task.sleep(for: .milliseconds(800))
             guard let view = window.contentView, let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { exit(1) }

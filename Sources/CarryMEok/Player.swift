@@ -2,68 +2,131 @@ import AVFoundation
 import Foundation
 import Observation
 
-/// Plays the audio and publishes the playhead about 30 times a second for highlighting.
+/// Plays the vocals and an optional backing track in sync, and publishes the playhead about
+/// 30 times a second for highlighting. Muting turns a track's volume down but keeps it running,
+/// so it stays in sync when unmuted.
 @MainActor @Observable
 final class Player {
     private(set) var currentTime: Double = 0
     private(set) var duration: Double = 0
     private(set) var isPlaying = false
     private(set) var isLoaded = false
-    var rate: Float = 1 { didSet { audio?.rate = rate } }
+    private(set) var hasBacking = false
+    var rate: Float = 1 { didSet { forEach { $0.rate = rate } } }
+    var vocalsMuted = false { didSet { vocals?.volume = vocalsMuted ? 0 : 1 } }
+    var backingMuted = false { didSet { backing?.volume = backingMuted ? 0 : 1 } }
 
-    @ObservationIgnored private var audio: AVAudioPlayer?
+    @ObservationIgnored private var vocals: AVAudioPlayer?
+    @ObservationIgnored private var backing: AVAudioPlayer?
     @ObservationIgnored private var timer: Timer?
 
-    func load(_ url: URL) throws {
-        stop()
+    private func forEach(_ body: (AVAudioPlayer) -> Void) {
+        if let vocals { body(vocals) }
+        if let backing { body(backing) }
+    }
+
+    private func makePlayer(_ url: URL, muted: Bool) throws -> AVAudioPlayer {
         let p = try AVAudioPlayer(contentsOf: url)
         p.enableRate = true
         p.rate = rate
+        p.volume = muted ? 0 : 1
         p.prepareToPlay()
-        audio = p
-        duration = p.duration
-        currentTime = 0
-        isLoaded = true
+        return p
+    }
+
+    /// Load the vocals track (the one the lyrics are timed against).
+    func load(_ url: URL) throws {
+        let p = try makePlayer(url, muted: vocalsMuted)
+        stop()
+        vocals = p
+        didChangeTracks(resumeAt: 0, play: false)
+    }
+
+    /// Load a backing (instrumental) track to play along with the vocals.
+    func loadBacking(_ url: URL) throws {
+        let p = try makePlayer(url, muted: backingMuted)
+        let t = currentTime, wasPlaying = isPlaying
+        stop()
+        backing = p
+        didChangeTracks(resumeAt: t, play: wasPlaying)
+    }
+
+    func unloadBacking() {
+        let t = currentTime, wasPlaying = isPlaying
+        stop()
+        backing = nil
+        didChangeTracks(resumeAt: t, play: wasPlaying)
     }
 
     func unload() {
         stop()
-        audio = nil
-        isLoaded = false
-        duration = 0
-        currentTime = 0
+        vocals = nil
+        backing = nil
+        didChangeTracks(resumeAt: 0, play: false)
+    }
+
+    private func didChangeTracks(resumeAt t: Double, play shouldPlay: Bool) {
+        hasBacking = backing != nil
+        isLoaded = vocals != nil || backing != nil
+        duration = max(vocals?.duration ?? 0, backing?.duration ?? 0)
+        seek(to: t)
+        if shouldPlay { play() }
     }
 
     func toggle() { isPlaying ? pause() : play() }
 
     func play() {
-        guard let audio else { return }
-        if audio.currentTime >= audio.duration - 0.05 { audio.currentTime = 0 }
-        audio.play()
+        guard isLoaded else { return }
+        if currentTime >= duration - 0.05 { currentTime = 0 }
+        startAll(at: currentTime)
         isPlaying = true
         startTimer()
     }
 
     func pause() {
-        audio?.pause()
-        isPlaying = false
         tick()
+        forEach { $0.pause() }
+        isPlaying = false
         timer?.invalidate(); timer = nil
     }
 
     func stop() {
-        audio?.stop()
+        forEach { $0.stop() }
         isPlaying = false
         timer?.invalidate(); timer = nil
     }
 
     func seek(to t: Double) {
-        guard let audio else { return }
-        audio.currentTime = min(max(t, 0), audio.duration)
-        currentTime = audio.currentTime
+        let clamped = min(max(t, 0), duration)
+        currentTime = clamped
+        if isPlaying {
+            forEach { $0.pause() }
+            startAll(at: clamped)
+        } else {
+            forEach { $0.currentTime = min(clamped, $0.duration) }
+        }
     }
 
     func skip(_ delta: Double) { seek(to: currentTime + delta) }
+
+    /// Start every track that has audio at `t` on the same tick of the output clock.
+    private func startAll(at t: Double) {
+        let players = [vocals, backing].compactMap { $0 }
+        guard let clock = players.first?.deviceCurrentTime else { return }
+        let when = clock + 0.03
+        for p in players {
+            p.currentTime = min(t, p.duration)
+            if t < p.duration - 0.01 { p.play(atTime: when) }
+        }
+    }
+
+    /// Current position of each loaded track, for checking they stay together.
+    var trackPositions: [String: Double] {
+        var out: [String: Double] = [:]
+        if let vocals { out["vocals"] = vocals.currentTime }
+        if let backing { out["backing"] = backing.currentTime }
+        return out
+    }
 
     private func startTimer() {
         timer?.invalidate()
@@ -75,9 +138,12 @@ final class Player {
     }
 
     private func tick() {
-        guard let audio else { return }
-        currentTime = audio.currentTime
-        if isPlaying, !audio.isPlaying {
+        // Follow whichever track is still running (the backing may be longer than the vocals).
+        let running = [vocals, backing].compactMap { $0 }.filter(\.isPlaying)
+        if let lead = running.max(by: { $0.currentTime < $1.currentTime }) {
+            currentTime = lead.currentTime
+        } else if isPlaying {
+            currentTime = duration
             isPlaying = false
             timer?.invalidate(); timer = nil
         }
