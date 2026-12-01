@@ -1,3 +1,5 @@
+![carryMEok banner: a cartoon singer with an "ok" pill on her tongue](docs/banner.jpg)
+
 # carryMEok
 
 *by smg108f, lead ELF (Elective Labor Force) of völuntyr*
