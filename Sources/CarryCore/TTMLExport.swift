@@ -207,12 +207,25 @@ extension Exporter {
         Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
         Style: Lyric,Helvetica Neue,72,&H0000C8FF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,4,2,2,80,80,170,1
         Style: Second,Helvetica Neue,52,&H00E0E0E0,&H00E0E0E0,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,3,2,2,80,80,90,1
+        Style: Countdown,Helvetica Neue,60,&H00A15EFF,&H00A15EFF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,2,80,80,270,1
 
         [Events]
         Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
         """
-        for l in cues(project, o) {
+        let lines = cues(project, o)
+        if o.countdown {
+            // The dots go out one per second: "● ● ●", "● ●", "●", then the line comes in.
+            for s in Countdown.entries(lines) {
+                for n in stride(from: Countdown.dotCount, through: 1, by: -1) {
+                    let from = s - Double(n), to = s - Double(n - 1)
+                    guard to > 0 else { continue }
+                    let dots = Array(repeating: "●", count: n).joined(separator: " ")
+                    x += "Dialogue: 0,\(assClock(from)),\(assClock(to)),Countdown,,0,0,0,,\(dots)\n"
+                }
+            }
+        }
+        for l in lines {
             let second = l.secondary?.trimmingCharacters(in: .whitespaces).nilIfEmpty
             let start = assClock(l.start), end = assClock(l.end)
             if o.secondLines == .only, let second {

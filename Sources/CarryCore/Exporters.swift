@@ -54,6 +54,8 @@ public struct ExportOptions: Sendable {
     public var videoShape: VideoShape = .landscape
     /// What to do with second lines (transliterations or translations).
     public var secondLines: SecondLineExport = .below
+    /// In ASS, show 3-2-1 dots before a line that follows a long instrumental gap.
+    public var countdown = true
     public init() {}
 }
 

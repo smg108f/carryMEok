@@ -26,7 +26,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 19 | Windows support | L | Idea |
 | 20 | Linux support | L | Idea |
 | 21 | CD+G karaoke export | S–M | Low priority, ignore |
-| 22 | 3-2-1 countdown dots after instrumental gaps | S | Idea |
+| 22 | 3-2-1 countdown dots after instrumental gaps | S | Done |
 
 ## Details
 
@@ -218,8 +218,9 @@ or similar), and nothing from Meta.
 CD+Graphics, the format of karaoke discs and the machines that play them. Nobody, including the author, is
 making CD+G discs anymore. Karaoke-tour album videos will come from the lyric video timeline export (#9).
 
-### 22. 3-2-1 countdown dots after instrumental gaps (S) · Idea
-When the next line follows a long instrumental gap (an intro, a solo, a break), show three dots that go
-out one by one as the entry gets close, so the singer knows exactly when to come back in. Common in
-karaoke. Only for gaps longer than a few seconds, so short pauses stay clean. It could also be added to
-the ASS export.
+### 22. 3-2-1 countdown dots after instrumental gaps (S) · Done
+When the next line follows an instrumental gap of 5 seconds or more (an intro, a solo, a break), three
+pink dots appear in the lyric display and go out one per second, and the line comes in as the last
+one goes out. Shorter pauses get no dots. The timing comes from each line's start time, so it follows
+the speed and key controls and the A–B loop. The ASS export includes the dots too (a Countdown style
+above the lyric); turn them off in the export options.

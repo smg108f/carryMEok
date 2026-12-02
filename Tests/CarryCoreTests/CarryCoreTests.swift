@@ -624,3 +624,41 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(KeyDetector.range(of: [Double.nan, Double.infinity]) == nil)
     }
 }
+
+@Suite struct CountdownTests {
+    let lines: [SongLine] = [
+        SongLine(kind: .section, text: "intro"),
+        SongLine(text: "first", start: 12, end: 14),   // 12 s intro: countdown
+        SongLine(text: "second", start: 15, end: 17),  // 1 s pause: none
+        SongLine(kind: .section, text: "solo"),
+        SongLine(text: "third", start: 30, end: 32),   // 13 s solo: countdown
+        SongLine(text: "fourth", start: 36, end: 38),  // 4 s pause: none
+    ]
+
+    @Test func onlyLongGapsCount() {
+        #expect(Countdown.entries(lines) == [12, 30])
+    }
+
+    @Test func dotsGoOutOneBySecond() {
+        #expect(Countdown.dots(lines, at: 8.9) == nil)
+        #expect(Countdown.dots(lines, at: 9) == 3)
+        #expect(Countdown.dots(lines, at: 10.5) == 2)
+        #expect(Countdown.dots(lines, at: 11.9) == 1)
+        #expect(Countdown.dots(lines, at: 12) == nil)
+        #expect(Countdown.dots(lines, at: 27.5) == 3)
+        #expect(Countdown.dots(lines, at: 34) == nil)
+        #expect(Countdown.dots(lines, at: .nan) == nil)
+        #expect(Countdown.dots([], at: 1) == nil)
+    }
+
+    @Test func assHasTheDotsAndCanLeaveThemOut() {
+        let p = SongProject(title: "t", lines: lines)
+        let a = Exporter.ass(p, .init())
+        #expect(a.contains("Style: Countdown"))
+        #expect(a.contains("Dialogue: 0,0:00:09.00,0:00:10.00,Countdown,,0,0,0,,● ● ●"))
+        #expect(a.contains("Dialogue: 0,0:00:11.00,0:00:12.00,Countdown,,0,0,0,,●"))
+        #expect(a.contains("0:00:27.00,0:00:28.00,Countdown"))
+        var o = ExportOptions(); o.countdown = false
+        #expect(!Exporter.ass(p, o).contains(",Countdown,"))
+    }
+}

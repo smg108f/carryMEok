@@ -330,7 +330,9 @@ struct KaraokeView: View {
         let mode = model.lineDisplay
         VStack(spacing: 6) {
             Text(prev.map { shown($0, mode) } ?? " ").font(.title3).foregroundStyle(.tertiary).lineLimit(1)
-            if let idx {
+            if let dots = Countdown.dots(lines, at: t) {
+                CountdownDots(count: dots)
+            } else if let idx {
                 let line = lines[idx]
                 let second = line.secondary.flatMap { $0.isEmpty ? nil : $0 }
                 if mode == .second, let second {
@@ -396,6 +398,25 @@ struct KaraokeView: View {
             if i + 1 < line.words.count { result += AttributedString(" ") }
         }
         return Text(result)
+    }
+}
+
+/// Three dots that go out one by one in the last seconds before a line that follows a long
+/// instrumental gap.
+struct CountdownDots: View {
+    let count: Int
+    var body: some View {
+        HStack(spacing: 18) {
+            ForEach(0..<Countdown.dotCount, id: \.self) { i in
+                Circle()
+                    .fill(i < count ? Brand.pink : Color.primary.opacity(0.12))
+                    .frame(width: 22, height: 22)
+            }
+        }
+        .frame(height: 40)
+        .animation(.easeOut(duration: 0.2), value: count)
+        .accessibilityLabel("\(count)")
+        .help("Get ready: the next line comes in when the last dot goes out")
     }
 }
 
@@ -677,6 +698,7 @@ struct Toolbar: ToolbarContent {
                     Toggle("Show start times in scripts", isOn: $model.exportOptions.includeTimestamps)
                     Toggle("Leave out lines not heard", isOn: $model.exportOptions.skipUnheardLines)
                     Toggle("Word times in LRC", isOn: $model.exportOptions.lrcWordTimes)
+                    Toggle("3-2-1 dots before lines after a long gap (ASS)", isOn: $model.exportOptions.countdown)
                     Picker("Second Lines", selection: $model.exportOptions.secondLines) {
                         ForEach(SecondLineExport.allCases) { Text($0.title).tag($0) }
                     }
