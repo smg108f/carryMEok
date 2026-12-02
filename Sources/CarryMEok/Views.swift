@@ -17,6 +17,61 @@ struct ContentView: View {
         .dropDestination(for: URL.self) { urls, _ in
             model.open(urls); return true
         }
+        .sheet(item: $model.lyricsCheck) { sheet in
+            LyricsCheckView(model: model, sheet: sheet)
+        }
+    }
+}
+
+/// The distributor check: likely rejection reasons, each linked to its line.
+struct LyricsCheckView: View {
+    let model: AppModel
+    let sheet: AppModel.LyricsCheckSheet
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Check for Apple Music and distributors").font(.title3.bold())
+            if sheet.issues.isEmpty {
+                Label("Nothing found. These lyrics look ready to submit.", systemImage: "checkmark.circle")
+                    .foregroundStyle(.green)
+            } else {
+                let warnings = sheet.issues.filter { $0.severity == .warning }.count
+                Text(warnings > 0
+                     ? "\(warnings) thing\(warnings == 1 ? "" : "s") could get the lyrics sent back, plus \(sheet.issues.count - warnings) to consider. Click one to go to its line."
+                     : "Nothing likely to be rejected, but \(sheet.issues.count) thing\(sheet.issues.count == 1 ? "" : "s") to consider. Click one to go to its line.")
+                    .foregroundStyle(.secondary)
+                List(sheet.issues) { issue in
+                    Button {
+                        if let id = issue.lineID { model.select(lineID: id); dismiss() }
+                    } label: {
+                        Label {
+                            Text(issue.message).fixedSize(horizontal: false, vertical: true)
+                        } icon: {
+                            Image(systemName: issue.severity == .warning ? "exclamationmark.triangle.fill" : "info.circle")
+                                .foregroundStyle(issue.severity == .warning ? .orange : .secondary)
+                        }
+                    }
+                    .buttonStyle(.plain)
+                }
+                .frame(minHeight: 260)
+            }
+            HStack {
+                Spacer()
+                if sheet.forExport {
+                    Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+                    Button("Export Anyway…") {
+                        dismiss()
+                        DispatchQueue.main.async { model.export(.ttml, checked: true) }
+                    }
+                    .keyboardShortcut(.defaultAction)
+                } else {
+                    Button("Done") { dismiss() }.keyboardShortcut(.defaultAction)
+                }
+            }
+        }
+        .padding(20)
+        .frame(width: 560)
     }
 }
 
@@ -607,7 +662,11 @@ struct Toolbar: ToolbarContent {
                     }
                 }
                 Section("Timed") {
-                    ForEach([ExportFormat.srt, .vtt, .lrc]) { f in Button(f.title) { model.export(f) } }
+                    ForEach([ExportFormat.srt, .vtt, .lrc, .ass]) { f in Button(f.title) { model.export(f) } }
+                }
+                Section("Apple Music and Distributors") {
+                    Button(ExportFormat.ttml.title) { model.export(.ttml) }
+                    Button("Check Lyrics for Distributors…") { model.checkLyrics() }
                 }
                 Section("Options") {
                     Toggle("Include [section] headings", isOn: $model.exportOptions.includeSections)

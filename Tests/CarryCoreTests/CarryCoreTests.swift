@@ -467,3 +467,64 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(r.shifted(by: -2).description == "D3 to G4")
     }
 }
+
+@Suite struct TTMLAndASSTests {
+    func song() -> SongProject {
+        let hint = LyricsHint(parsing: "[verse]\nhello there friend\nhow are you\n\n[chorus]\nsing it loud")
+        let rec = heard("hello there friend", from: 1) + heard("how are you", from: 4) + heard("sing it loud", from: 12)
+        let (lines, _) = Aligner.align(hint: hint, recognized: rec, duration: 20)
+        return SongProject(title: "Demo & Co", lines: lines, recognized: rec, duration: 20)
+    }
+
+    @Test func ttmlRoundTripsWithSongPartsAndWords() {
+        let x = Exporter.ttml(song(), .init())
+        #expect(x.contains(#"itunes:timing="Word""#) && x.contains(#"itunes:songPart="Verse""#) && x.contains(#"itunes:songPart="Chorus""#))
+        #expect(x.contains("Demo &amp; Co"))
+        let back = Importer.ttml(Data(x.utf8))
+        #expect(back.title == "Demo & Co")
+        #expect(back.lines.filter { $0.kind == .lyric }.map(\.text) == ["hello there friend", "how are you", "sing it loud"])
+        #expect(back.lines.filter { $0.kind == .section }.map(\.text) == ["verse", "chorus"])
+        #expect(back.lines.first { $0.kind == .lyric }?.words.map(\.start) == [1, 1.5, 2])
+    }
+
+    @Test func ttmlSecondLinesAsTransliterationOrTranslation() {
+        var p = song()
+        p.localeIdentifier = "ar-SA"
+        let i = p.lines.firstIndex { $0.kind == .lyric }!
+        p.lines[i].text = "مرحبا يا صديقي"
+        p.lines[i].secondary = "marhaba ya sadiqi"
+        let x = Exporter.ttml(p, .init())
+        #expect(x.contains(#"<transliteration xml:lang="ar-Latn">"#) && x.contains(#"<text for="L1">marhaba ya sadiqi</text>"#))
+        var q = song()
+        q.lines[i].secondary = "hola amigo"
+        #expect(Exporter.ttml(q, .init()).contains("<translation "))
+        var off = ExportOptions(); off.secondLines = .off
+        #expect(!Exporter.ttml(q, off).contains("iTunesMetadata"))
+        #expect(Exporter.songPart("pre-chorus") == "PreChorus" && Exporter.songPart("Verse 2") == "Verse")
+    }
+
+    @Test func checksFindLikelyRejections() {
+        var p = song()
+        let ids = p.lines.indices.filter { p.lines[$0].kind == .lyric }
+        p.lines[ids[0]].text = "hello there friend (x2)"
+        p.lines[ids[1]].start = 1.5  // overlaps the line before
+        p.lines[ids[2]].text = "SING IT LOUD,"
+        let messages = LyricsCheck.run(p).map(\.message).joined(separator: "\n")
+        #expect(messages.contains("repeat marker"))
+        #expect(messages.contains("overlap"))
+        #expect(messages.contains("all capitals") && messages.contains("line-ending punctuation"))
+        #expect(LyricsCheck.run(song()).filter { $0.severity == .warning }.isEmpty)
+    }
+
+    @Test func assKaraokeTiming() {
+        var p = song()
+        let i = p.lines.firstIndex { $0.kind == .lyric }!
+        p.lines[i].secondary = "hola amigo"
+        let a = Exporter.ass(p, .init())
+        #expect(a.contains("[V4+ Styles]") && a.contains("Style: Second,"))
+        // Words at 1.0, 1.5, 2.0 (0.4 s each): each fills until the next starts.
+        #expect(a.contains("Dialogue: 0,0:00:01.00,0:00:02.80,Lyric,,0,0,0,,{\\kf50}hello {\\kf50}there {\\kf40}friend"))
+        #expect(a.contains("Second,,0,0,0,,hola amigo"))
+        #expect(Exporter.assText("a {b}") == "a (b)")
+    }
+}

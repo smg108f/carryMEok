@@ -1,4 +1,5 @@
 import AppKit
+import CarryCore
 import SwiftUI
 
 /// Renders the main window offscreen to a PNG once transcription finishes. Used for testing
@@ -16,7 +17,12 @@ enum Snapshot {
         let size = NSSize(width: 1200, height: 800)
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: size),
                               styleMask: [.titled, .resizable], backing: .buffered, defer: false)
-        if args.contains("--key-panel") {
+        if args.contains("--check-sheet") {
+            // Render the distributor check instead of the window, once the lines exist.
+            window.contentView = NSHostingView(rootView: CheckSnapshot(model: model)
+                .background(Color(nsColor: .windowBackgroundColor)))
+            window.setContentSize(NSSize(width: 560, height: 520))
+        } else if args.contains("--key-panel") {
             // Render the key popover's contents instead of the window.
             window.contentView = NSHostingView(rootView: KeyPanel(model: model, player: model.player).padding().frame(width: 360)
                 .background(Color(nsColor: .windowBackgroundColor)))
@@ -59,4 +65,13 @@ enum Snapshot {
     }
 
     private static func isFailed(_ m: AppModel) -> Bool { if case .failed = m.status { true } else { false } }
+}
+
+private struct CheckSnapshot: View {
+    let model: AppModel
+    var body: some View {
+        if let p = model.project {
+            LyricsCheckView(model: model, sheet: .init(issues: LyricsCheck.run(p, options: model.exportOptions), forExport: true))
+        } else { Text("…") }
+    }
 }

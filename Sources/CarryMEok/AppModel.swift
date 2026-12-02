@@ -280,8 +280,33 @@ final class AppModel {
         }
     }
 
-    func export(_ format: ExportFormat) {
+    /// Issues found by the distributor check, shown in a sheet before a TTML export (or on request).
+    var lyricsCheck: LyricsCheckSheet?
+
+    struct LyricsCheckSheet: Identifiable {
+        let id = UUID()
+        var issues: [LyricsCheck.Issue]
+        /// True when the sheet was opened by exporting TTML, so it offers to export anyway.
+        var forExport: Bool
+    }
+
+    /// Check the lines for common distributor rejection reasons.
+    func checkLyrics(forExport: Bool = false) {
         guard let project else { return }
+        let issues = LyricsCheck.run(project, options: exportOptions)
+        if forExport, issues.isEmpty { return export(.ttml, checked: true) }
+        lyricsCheck = LyricsCheckSheet(issues: issues, forExport: forExport)
+    }
+
+    func select(lineID: UUID) {
+        guard let line = project?.lines.first(where: { $0.id == lineID }) else { return }
+        selection = lineID
+        player.seek(to: max(line.start - 0.25, 0))
+    }
+
+    func export(_ format: ExportFormat, checked: Bool = false) {
+        guard let project else { return }
+        if format == .ttml, !checked { return checkLyrics(forExport: true) }
         let panel = NSSavePanel()
         panel.nameFieldStringValue = project.title + "." + format.fileExtension
         if let t = UTType(filenameExtension: format.fileExtension) { panel.allowedContentTypes = [t] }

@@ -39,6 +39,8 @@ mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audi
 | Plain text `.txt`, Rich Text `.rtf`, Word `.docx`, Markdown `.md` | Elgato Prompter scripts (optionally with `[SECTION]` headings, `(m:ss)` start times and second lines) |
 | SubRip `.srt`, WebVTT `.vtt` | Subtitles for video editors and players |
 | `.lrc` (optionally with per-word times) | Karaoke and music players |
+| Advanced SubStation Alpha `.ass` (per-word `\kf` fill) | Karaoke videos and players (Aegisub, VLC, mpv, FFmpeg burn-in) |
+| TTML `.ttml` (word-timed, song parts, second lines) | Apple Music and lyric distributors. A check lists likely rejection reasons first |
 | `.carryme` | The project itself (JSON), to come back and keep editing |
 
 Already have timed lyrics from somewhere else? **Import** LRC, SRT, WebVTT or TTML (File > Import Timed Lyrics…,
@@ -194,7 +196,7 @@ made it repeat itself; your lyrics still shape the result through alignment. Whi
   heard times; the rest are estimated from their neighbours; sung phrases not in the lyrics become extra lines.
 - `Sources/CarryCore/SecondLines.swift`: pairing second lines by rows, by time, or by audio (romanized
   recognized words), and right-to-left detection.
-- `Sources/CarryCore/Exporters.swift`: the export formats.
+- `Sources/CarryCore/Exporters.swift`, `TTMLExport.swift`: the export formats, the ASS karaoke writer and the distributor check.
 - `Sources/CarryMEok`: the SwiftUI app. `Sources/carryme`: the command-line tool.
 
 ## Roadmap

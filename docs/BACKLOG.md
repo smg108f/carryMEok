@@ -9,12 +9,12 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 2 | A–B loop | S | Done |
 | 3 | Key change, key detection and finer speed steps | S | Done |
 | 4 | Import LRC / SRT / VTT / TTML | S–M | Done |
-| 5 | TTML export with an Apple-style lint | S–M | Idea |
+| 5 | TTML export with an Apple-style lint | S–M | Done |
 | 6 | On-device stem separation | L | Out of scope (possible separate app) |
 | 7 | Pitch guide from the lead vocal, plus UltraStar and MIDI export | M–L | Low priority, ignore |
 | 8 | Record a take over the backing track | M | Low priority, ignore (standalone app) |
 | 9 | Render a lyric / karaoke video (MP4) | M–L | Idea |
-| 10 | ASS karaoke (`\k`) export | S | Idea |
+| 10 | ASS karaoke (`\k`) export | S | Done |
 | 11 | Full-screen sing-along mode with mirror flip and countdown | S–M | Idea |
 | 12 | Duets and overlapping lines | M | Low priority |
 | 13 | Shift a section or the whole song | S | Low priority, ignore |
@@ -23,6 +23,8 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 16 | Track the vocal's musical notes (a reference for a pitch meter) | M | Low priority, ignore |
 | 17 | Chord detection | M | Low priority, ignore (belongs in a stem separator) |
 | 18 | DAW plugin version of carryMEok | L | Assess later, after the remaining features |
+| 19 | Windows support | L | Idea |
+| 20 | Linux support | L | Idea |
 
 ## Details
 
@@ -60,9 +62,17 @@ transcription. File > Import Timed Lyrics… (⇧⌘I), Load > Timed Lyrics, or 
 word timings from enhanced LRC, WebVTT karaoke tags and TTML spans, and TTML song parts as sections.
 Importing over existing lines can be undone.
 
-### 5. TTML export with an Apple-style lint (S–M)
-Export TTML for distributors and Apple Music-style time-synced lyrics, with checks for common rejection
-reasons (line length, gaps, overlaps, section and background-vocal markup).
+### 5. TTML export with an Apple-style lint (S–M) · Done
+Export > Apple Music / Distributors – TTML. Song parts become `itunes:songPart` divs, each line a `<p>` with
+an `itunes:key`, and each word a timed `<span>` when word times are known (`itunes:timing="Word"`, else
+"Line"). Second lines go in Apple's `iTunesMetadata` block: as a transliteration (`xx-Latn`) when the
+original is non-Latin and the second lines are Latin, otherwise as a translation.
+
+Before saving, a check lists likely rejection reasons: empty, overlapping or very short lines, lines over
+70 characters, repeat markers ("x2"), section labels sung as lines, lines that weren't heard (guessed
+timing), extra sung lines, all capitals, line-ending punctuation, and long gaps with no lyrics. Click an
+issue to jump to its line, or export anyway. Background vocals aren't marked separately (carryMEok has no
+background-vocal lines).
 
 ### 6. On-device stem separation (L) · Out of scope
 Split a full mix into vocals and instrumental inside the app, so a backing track is always available.
@@ -102,9 +112,10 @@ path into recording yourself is better served by a DAW plugin version (#18).
 ### 9. Render a lyric / karaoke video (MP4) (M–L)
 Export a video of the lyrics highlighting in time with the song, for lyric videos and karaoke uploads.
 
-### 10. ASS karaoke `\k` export (S)
-Advanced SubStation Alpha with per-word `\k` timing, which many karaoke players and video tools use for
-the wipe effect.
+### 10. ASS karaoke `\k` export (S) · Done
+Advanced SubStation Alpha with per-word `\kf` timing, so each word fills in as it is sung, for karaoke
+players and video tools (Aegisub, VLC, mpv, FFmpeg burn-in). Word-level, not syllable-level (see #14).
+Second lines show under each lyric in a smaller style, or replace it, following the export option.
 
 ### 11. Full-screen sing-along mode with mirror flip and countdown (S–M)
 A large-type view for singing from across the room, with a mirrored option for teleprompter glass and a
@@ -173,3 +184,13 @@ a stem separator (see #6), not in this app.
 Once the remaining proposed features are worked through, assess whether carryMEok can become a DAW plugin
 (e.g. AU / VST3), so the timed lyrics scroll in the same place you record, with an easier move from
 practising to recording yourself. Recording, comping and vocal stacks stay with the DAW (see #8).
+
+### 19. Windows support (L)
+Run carryMEok on Windows. The app is SwiftUI with Apple's speech recognizer, so this means a port: a
+cross-platform UI and a local recognizer such as whisper.cpp in place of Apple Speech and WhisperKit, so
+transcription still never leaves the computer. The core (alignment, import, export, second lines, key
+detection) is plain Swift and could be shared or translated.
+
+### 20. Linux support (L)
+The same port as #19 for Linux, with the same constraint: transcription stays on the computer (whisper.cpp
+or similar), and nothing from Meta.
