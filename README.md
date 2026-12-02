@@ -162,8 +162,10 @@ not in your lyrics (e.g. an extra "rest, rest, rest"). Keep, edit or delete thos
 
 Both engines run entirely on your Mac. Pick one in the **Engine** menu; the **Language** menu then lists that
 engine's languages. The full list, with an expected-accuracy rating for each, is in
-[`docs/localization-support.csv`](docs/localization-support.csv) (as of 2026-12-01; regenerate it with
-`swift run carryme --languages-csv`).
+[`docs/localization-support.csv`](docs/localization-support.csv) (as of 2026-12-02; regenerate it with
+`swift run carryme --languages-csv`). For planning second lines, it also says whether Google Translate offers
+each language (with Google's codes), and lists the 142 languages Google Translate offers that neither engine can
+transcribe yet. That column is reference only; carryMEok never sends anything to Google.
 
 | | Apple (built in) | WhisperKit |
 | --- | --- | --- |
