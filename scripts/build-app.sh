@@ -12,6 +12,7 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # formatted drives create, which would otherwise break code signing.
 cp -X "$BIN" "$APP/Contents/MacOS/CarryMEok"
 cp -X Resources/Info.plist "$APP/Contents/Info.plist"
+cp -X docs/logo-text.png "$APP/Contents/Resources/logo-text.png"
 dot_clean -m "$APP" 2>/dev/null || true
 find "$APP" -name '._*' -delete
 # Ad-hoc sign so macOS will run it locally.

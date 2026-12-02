@@ -83,6 +83,7 @@ struct SetupPane: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
+            LogoView()
             GroupBox("Audio") {
                 VStack(spacing: 6) {
                     TrackRow(icon: "music.mic", label: "Vocals", url: model.audioURL,
@@ -882,5 +883,33 @@ struct LoopButton: View {
         .help(player.loop == nil
               ? "Loop the selected line (⌘L). Or right-click lines to loop several, shift-drag on the timeline, or set A and B at the playhead (⌃⌘A, ⌃⌘B)."
               : "Stop looping (⌘L)")
+    }
+}
+
+/// The carryMEok text logo, small, above the audio controls.
+struct LogoView: View {
+    @Environment(\.colorScheme) private var scheme
+
+    /// From the app bundle, or from the repo's docs folder when run with `swift run`.
+    static let image: NSImage? = {
+        if let url = Bundle.main.url(forResource: "logo-text", withExtension: "png"), let img = NSImage(contentsOf: url) { return img }
+        let repo = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        return NSImage(contentsOf: repo.appendingPathComponent("docs/logo-text.png"))
+    }()
+
+    var body: some View {
+        if let img = Self.image {
+            let logo = Image(nsImage: img).resizable().interpolation(.high).aspectRatio(contentMode: .fit).frame(height: 32)
+            Group {
+                if scheme == .dark {
+                    // The logo's dark outline would vanish on a dark background; a soft light glow keeps its shape.
+                    logo.shadow(color: .white.opacity(0.55), radius: 0.8).shadow(color: .white.opacity(0.35), radius: 2)
+                } else {
+                    logo
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityLabel("carryMEok")
+        }
     }
 }

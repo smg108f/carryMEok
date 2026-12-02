@@ -17,6 +17,7 @@ enum Snapshot {
         let size = NSSize(width: 1200, height: 800)
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: size),
                               styleMask: [.titled, .resizable], backing: .buffered, defer: false)
+        if args.contains("--dark") { window.appearance = NSAppearance(named: .darkAqua) }
         if args.contains("--check-sheet") {
             // Render the distributor check instead of the window, once the lines exist.
             window.contentView = NSHostingView(rootView: CheckSnapshot(model: model)
