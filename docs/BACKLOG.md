@@ -13,7 +13,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 6 | On-device stem separation | L | Out of scope (possible separate app) |
 | 7 | Pitch guide from the lead vocal, plus UltraStar and MIDI export | M–L | Low priority, ignore |
 | 8 | Record a take over the backing track | M | Low priority, ignore (standalone app) |
-| 9 | Render a lyric / karaoke video (MP4) | M–L | Idea |
+| 9 | Lyric video timeline for DaVinci Resolve / Final Cut (FCPXML) | M | Done |
 | 10 | ASS karaoke (`\k`) export | S | Done |
 | 11 | Full-screen sing-along mode with mirror flip and countdown | S–M | Idea |
 | 12 | Duets and overlapping lines | M | Low priority |
@@ -109,8 +109,20 @@ background, but a field recorder will sound better: phone mics are usually poor 
 "enhancement" model. Comping and vocal stacks would clutter the app and blur what carryMEok is for. An easier
 path into recording yourself is better served by a DAW plugin version (#18).
 
-### 9. Render a lyric / karaoke video (MP4) (M–L)
-Export a video of the lyrics highlighting in time with the song, for lyric videos and karaoke uploads.
+### 9. Lyric video timeline for DaVinci Resolve / Final Cut (FCPXML) (M) · Done
+Replaces the original idea of rendering a finished MP4. SUNO already makes short lyric clips (vertical,
+around 30 seconds, with some animation), so another canned render adds little. Instead, carryMEok hands you
+a timeline to build your own video on, to encourage putting real thought into what goes behind the lyrics.
+
+Export > Lyric Video Timeline writes an FCPXML 1.9 file that DaVinci Resolve (File > Import > Timeline) and
+Final Cut Pro open as a ready-made timeline:
+- the vocals (and backing track) on the audio tracks, linked to the files where they are;
+- an editable title for every lyric line, on screen while it is sung, with second lines on their own track;
+- markers at each section (Verse, Chorus…);
+- an empty first video track, "Your footage here".
+
+Landscape 16:9 or vertical 9:16, at 30 fps. It's plain XML written by carryMEok: no Blackmagic or Apple SDK,
+so it stays open source. Titles come in as the editor's standard text titles, to restyle there.
 
 ### 10. ASS karaoke `\k` export (S) · Done
 Advanced SubStation Alpha with per-word `\kf` timing, so each word fills in as it is sung, for karaoke

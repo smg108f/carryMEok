@@ -2,7 +2,7 @@ import AppKit
 import Foundation
 
 public enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
-    case prompterText, prompterRTF, prompterWord, markdown, srt, vtt, lrc, ttml, ass, project
+    case prompterText, prompterRTF, prompterWord, markdown, srt, vtt, lrc, ttml, ass, fcpxml, project
 
     public var id: String { rawValue }
 
@@ -17,6 +17,7 @@ public enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
         case .lrc: "Karaoke Lyrics (.lrc)"
         case .ttml: "Apple Music / Distributors – TTML (.ttml)"
         case .ass: "Karaoke Subtitles – ASS (.ass)"
+        case .fcpxml: "Lyric Video Timeline for DaVinci Resolve / Final Cut (.fcpxml)"
         case .project: "CarryMEok Project (.carryme)"
         }
     }
@@ -32,6 +33,7 @@ public enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
         case .lrc: "lrc"
         case .ttml: "ttml"
         case .ass: "ass"
+        case .fcpxml: "fcpxml"
         case .project: "carryme"
         }
     }
@@ -48,6 +50,8 @@ public struct ExportOptions: Sendable {
     public var lrcWordTimes = false
     /// Font size for RTF/Word prompter scripts.
     public var fontSize: CGFloat = 36
+    /// Frame shape of the lyric video timeline (FCPXML).
+    public var videoShape: VideoShape = .landscape
     /// What to do with second lines (transliterations or translations).
     public var secondLines: SecondLineExport = .below
     public init() {}
@@ -100,6 +104,9 @@ public enum Exporter {
         case .lrc: return Data(lrc(project, options).utf8)
         case .ttml: return Data(ttml(project, options).utf8)
         case .ass: return Data(ass(project, options).utf8)
+        case .fcpxml:
+            return Data(fcpxml(project, options, audio: project.audioURL(relativeTo: nil),
+                               backing: project.backingURL(relativeTo: nil)).utf8)
         case .project: return try projectJSON(project)
         }
     }

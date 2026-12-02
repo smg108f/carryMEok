@@ -41,6 +41,7 @@ mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audi
 | `.lrc` (optionally with per-word times) | Karaoke and music players |
 | Advanced SubStation Alpha `.ass` (per-word `\kf` fill) | Karaoke videos and players (Aegisub, VLC, mpv, FFmpeg burn-in) |
 | TTML `.ttml` (word-timed, song parts, second lines) | Apple Music and lyric distributors. A check lists likely rejection reasons first |
+| Lyric video timeline `.fcpxml` (landscape or vertical) | DaVinci Resolve (File > Import > Timeline) and Final Cut Pro: the song, a title per line, section markers and an empty track for your footage |
 | `.carryme` | The project itself (JSON), to come back and keep editing |
 
 Already have timed lyrics from somewhere else? **Import** LRC, SRT, WebVTT or TTML (File > Import Timed Lyrics…,

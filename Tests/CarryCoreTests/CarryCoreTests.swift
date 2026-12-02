@@ -528,3 +528,37 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(Exporter.assText("a {b}") == "a (b)")
     }
 }
+
+@Suite struct LyricVideoTests {
+    @Test func fcpxmlTimeline() throws {
+        let hint = LyricsHint(parsing: "[verse]\nhello there friend\nhow are you\n\n[chorus]\nsing it loud")
+        let rec = heard("hello there friend", from: 1) + heard("how are you", from: 4) + heard("sing it loud", from: 12)
+        var (lines, _) = Aligner.align(hint: hint, recognized: rec, duration: 20)
+        let i = lines.firstIndex { $0.kind == .lyric }!
+        lines[i].secondary = "hola amigo"
+        let p = SongProject(title: "Demo <1>", lines: lines, recognized: rec, duration: 20)
+        let x = Exporter.fcpxml(p, .init(), audio: nil, backing: nil)
+
+        final class Counter: NSObject, XMLParserDelegate {
+            var counts: [String: Int] = [:]
+            var lanes: [String] = []
+            func parser(_ parser: XMLParser, didStartElement name: String, namespaceURI: String?, qualifiedName: String?,
+                        attributes a: [String: String] = [:]) {
+                counts[name, default: 0] += 1
+                if name == "title" { lanes.append(a["lane"] ?? "") }
+            }
+        }
+        let parser = XMLParser(data: Data(x.utf8))
+        let c = Counter()
+        parser.delegate = c
+        #expect(parser.parse())
+        #expect(c.counts["title"] == 4)          // three lines plus one second line
+        #expect(c.lanes.filter { $0 == "2" }.count == 1)
+        #expect(c.counts["gap"] == 1 && c.counts["marker"] == 2)
+        #expect(x.contains(#"name="Demo &lt;1&gt; – Lyric Video""#))
+        // Times are whole frames at 30 fps: "hello there friend" starts at 1 s = frame 30.
+        #expect(x.contains(#"offset="3000/3000s" name="hello there friend""#))
+        var vertical = ExportOptions(); vertical.videoShape = .vertical
+        #expect(Exporter.fcpxml(p, vertical, audio: nil, backing: nil).contains(#"width="1080" height="1920""#))
+    }
+}

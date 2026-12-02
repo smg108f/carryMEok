@@ -314,6 +314,11 @@ final class AppModel {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         var toWrite = project
         toWrite.lyricsHint = hintText
+        if format == .fcpxml {
+            // The timeline points at the audio files where they are now.
+            toWrite.audioPath = audioURL?.path
+            toWrite.backingPath = backingURL?.path
+        }
         if format == .project {
             if let audioURL { toWrite.audioPath = audioURL.path }
             toWrite.backingPath = backingURL?.path

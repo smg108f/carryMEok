@@ -664,6 +664,9 @@ struct Toolbar: ToolbarContent {
                 Section("Timed") {
                     ForEach([ExportFormat.srt, .vtt, .lrc, .ass]) { f in Button(f.title) { model.export(f) } }
                 }
+                Section("Video") {
+                    Button("Lyric Video Timeline for DaVinci Resolve / Final Cut (.fcpxml)") { model.export(.fcpxml) }
+                }
                 Section("Apple Music and Distributors") {
                     Button(ExportFormat.ttml.title) { model.export(.ttml) }
                     Button("Check Lyrics for Distributors…") { model.checkLyrics() }
@@ -675,6 +678,9 @@ struct Toolbar: ToolbarContent {
                     Toggle("Word times in LRC", isOn: $model.exportOptions.lrcWordTimes)
                     Picker("Second Lines", selection: $model.exportOptions.secondLines) {
                         ForEach(SecondLineExport.allCases) { Text($0.title).tag($0) }
+                    }
+                    Picker("Lyric Video Shape", selection: $model.exportOptions.videoShape) {
+                        ForEach(VideoShape.allCases) { Text($0.title).tag($0) }
                     }
                 }
             } label: {
