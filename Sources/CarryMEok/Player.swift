@@ -12,7 +12,25 @@ final class Player {
     private(set) var isPlaying = false
     private(set) var isLoaded = false
     private(set) var hasBacking = false
-    var rate: Float = 1 { didSet { forEach { $0.rate = rate } } }
+    /// Playback speed, 0.5× to 2×, in 0.05 steps. The pitch stays the same.
+    var rate: Float = 1 {
+        didSet {
+            let clamped = min(max((rate * 20).rounded() / 20, Self.rateRange.lowerBound), Self.rateRange.upperBound)
+            if clamped != rate { rate = clamped; return }
+            forEach { $0.rate = rate }
+        }
+    }
+    static let rateRange: ClosedRange<Float> = 0.5...2
+    static let ratePresets: [Float] = [0.5, 0.75, 0.9, 1, 1.1, 1.25, 1.5, 2]
+    func changeRate(by steps: Int) { rate += Float(steps) * 0.05 }
+
+    /// e.g. `0.95×`, `1×`, `1.25×`.
+    static func rateLabel(_ r: Float) -> String {
+        var s = String(format: "%.2f", r)
+        while s.hasSuffix("0") { s.removeLast() }
+        if s.hasSuffix(".") { s.removeLast() }
+        return s + "×"
+    }
     var vocalsMuted = false { didSet { vocals?.volume = vocalsMuted ? 0 : 1 } }
     var backingMuted = false { didSet { backing?.volume = backingMuted ? 0 : 1 } }
 

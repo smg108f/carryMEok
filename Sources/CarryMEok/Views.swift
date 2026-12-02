@@ -361,10 +361,7 @@ struct TransportBar: View {
             Slider(value: Binding(get: { player.currentTime }, set: { player.seek(to: $0) }),
                    in: 0...max(player.duration, 0.1))
             Text(TimeFormat.clock(player.duration)).monospacedDigit().foregroundStyle(.secondary)
-            Picker("Speed", selection: $player.rate) {
-                Text("0.5×").tag(Float(0.5)); Text("0.75×").tag(Float(0.75)); Text("1×").tag(Float(1))
-            }
-            .labelsHidden().frame(width: 70).help("Playback speed")
+            SpeedControl(player: player)
             Toggle(isOn: $player.vocalsMuted) { Image(systemName: player.vocalsMuted ? "mic.slash.fill" : "mic.fill") }
                 .toggleStyle(.button)
                 .help(player.vocalsMuted ? "Unmute vocals (⌥⌘V)" : "Mute vocals to sing along (⌥⌘V)")
@@ -654,5 +651,33 @@ extension View {
         let rtl = TextDirection.isRightToLeft(text)
         return multilineTextAlignment(rtl ? .trailing : .leading)
             .frame(maxWidth: .infinity, alignment: rtl ? .trailing : .leading)
+    }
+}
+
+/// Playback speed from 0.5× to 2× in 0.05 steps, with presets. Pitch is unchanged.
+struct SpeedControl: View {
+    @Bindable var player: Player
+
+    var body: some View {
+        HStack(spacing: 2) {
+            Button { player.changeRate(by: -1) } label: { Image(systemName: "tortoise") }
+                .buttonStyle(.borderless)
+                .disabled(player.rate <= Player.rateRange.lowerBound)
+                .help("Slower by 0.05× (⌥⌘-)")
+            Menu(Player.rateLabel(player.rate)) {
+                ForEach(Player.ratePresets, id: \.self) { r in
+                    Button(Player.rateLabel(r) + (r == 1 ? " (normal)" : "")) { player.rate = r }
+                }
+            }
+            .menuStyle(.borderlessButton)
+            .fixedSize()
+            .frame(minWidth: 52)
+            .monospacedDigit()
+            .help("Playback speed. The pitch stays the same. ⌥⌘0 resets to 1×.")
+            Button { player.changeRate(by: 1) } label: { Image(systemName: "hare") }
+                .buttonStyle(.borderless)
+                .disabled(player.rate >= Player.rateRange.upperBound)
+                .help("Faster by 0.05× (⌥⌘=)")
+        }
     }
 }

@@ -7,7 +7,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | --- | --- | --- | --- |
 | 1 | Undo / redo | S | Done |
 | 2 | A–B loop | S | Idea |
-| 3 | Key change and finer speed steps | S | Idea |
+| 3 | Key change and finer speed steps | S | Speed: Done. Key change: Idea |
 | 4 | Import LRC / SRT / VTT / TTML | S–M | Done |
 | 5 | TTML export with an Apple-style lint | S–M | Idea |
 | 6 | On-device stem separation | L | Out of scope (possible separate app) |
@@ -31,9 +31,13 @@ undoes typing there.
 Mark a start and end point and loop that stretch while practising a hard line. Could also loop the
 selected line or verse.
 
-### 3. Key change and finer speed steps (S)
-Transpose the playback up or down in semitones to fit your range, and add more speed steps than the
-current 0.5× / 0.75× / 1×, both without changing the other (time-pitch processing).
+### 3. Key change and finer speed steps (S) · Speed done
+**Speed: Done.** 0.5× to 2× in 0.05 steps, slower or faster, with the pitch unchanged. Tortoise and hare
+buttons step it, the menu between them has presets, and ⌥⌘- / ⌥⌘= / ⌥⌘0 work from the keyboard. Faster
+playback helps when reworking a slow song (country or folk) into a faster genre.
+
+**Key change: Idea.** Transpose playback up or down in semitones to fit your range, without changing the
+speed.
 
 ### 4. Import LRC / SRT / VTT / TTML (S–M) · Done
 Open timed lyrics made elsewhere, check them against the audio and fix them, instead of starting from a
