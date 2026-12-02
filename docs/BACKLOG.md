@@ -19,6 +19,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 12 | Duets and overlapping lines | M | Low priority |
 | 13 | Shift a section or the whole song | S | Low priority, ignore |
 | 14 | Second lines (transliteration or translation) and syllable timing | M | Second lines: Done. Syllables: low priority, ignore for now |
+| 15 | Improve A–B loop UI/UX | S–M | Low priority |
 
 ## Details
 
@@ -122,3 +123,7 @@ transliterations help them sing lyrics in scripts they don't read fluently.)
 
 **Syllable timing: low priority, ignore for now.** It suits English poorly and could confuse people.
 Revisit for a future karaoke-tour album.
+
+### 15. Improve A–B loop UI/UX (S–M) · Low priority
+The A–B loop (#2) works but feels a little weird to use. There's no clear idea yet of what would make it
+better, so it stays as it is until real use suggests something. Kept low because the feature is there and works.
