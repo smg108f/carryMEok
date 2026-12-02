@@ -17,6 +17,12 @@ public struct LanguageOption: Identifiable, Hashable, Sendable {
         self.isInstalled = isInstalled
     }
 
+    public init(code: String, label: String, isInstalled: Bool = false) {
+        self.code = code
+        self.label = label
+        self.isInstalled = isInstalled
+    }
+
     /// The language's own name, then its English name when that differs, then the tag:
     /// `English (en-US)`, `Français (French, fr-FR)`, `日本語 (Japanese, ja-JP)`.
     public static func label(for code: String) -> String {

@@ -708,3 +708,57 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         try? fm.removeItem(at: root)
     }
 }
+
+@Suite struct OmnilingualTests {
+    /// A tiny SentencePiece file: <s> <pad> </s> <unk> " " h i.
+    func vocabulary() throws -> SentencePiece {
+        func piece(_ s: String, type: UInt8) -> [UInt8] {
+            let t = Array(s.utf8)
+            let body: [UInt8] = [0x0A, UInt8(t.count)] + t + [0x18, type]
+            return [0x0A, UInt8(body.count)] + body
+        }
+        var bytes: [UInt8] = []
+        for (s, type) in [("<s>", 3), ("<pad>", 3), ("</s>", 3), ("<unk>", 2), (" ", 1), ("h", 1), ("i", 1)] as [(String, UInt8)] {
+            bytes += piece(s, type: type)
+        }
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try Data(bytes).write(to: url)
+        defer { try? FileManager.default.removeItem(at: url) }
+        return try SentencePiece(contentsOf: url)
+    }
+
+    @Test func ctcFramesBecomeTimedWords() throws {
+        let v = try vocabulary()
+        #expect(v.pieces.count == 7 && v.pieces[5].text == "h")
+        // Frames (20 ms each): blank, h, h, i, blank, space, h, blank, i, i
+        let ids = [1, 5, 5, 6, 1, 4, 5, 1, 6, 6]
+        let words = OmnilingualEngine.decode(ids.map { ($0, 0.9) }, vocabulary: v, offset: 10)
+        #expect(words.map(\.text) == ["hi", "hi"])
+        #expect(abs(words[0].start - 10.02) < 1e-9 && abs(words[0].end - 10.08) < 1e-9)
+        #expect(abs(words[1].start - 10.12) < 1e-9 && abs(words[1].end - 10.20) < 1e-9)
+    }
+
+    @Test func repeatedLettersNeedABlankBetween() throws {
+        let v = try vocabulary()
+        // "hh" only when a blank separates the two h's.
+        #expect(OmnilingualEngine.decode([5, 1, 5].map { ($0, 1) }, vocabulary: v, offset: 0).map(\.text) == ["hh"])
+        #expect(OmnilingualEngine.decode([5, 5, 5].map { ($0, 1) }, vocabulary: v, offset: 0).map(\.text) == ["h"])
+    }
+
+    @Test func windowsCutAtQuietMoments() {
+        // 25 s of tone with a silent gap at 9 s: the first cut lands in the gap.
+        var x = (0..<400_000).map { Float(sin(Double($0) * 0.05)) }
+        for i in 144_000..<145_000 { x[i] = 0 }
+        let cuts = OmnilingualEngine.cutPoints(x)
+        #expect(cuts.last == x.count)
+        #expect((144_000...145_000).contains(cuts[0]))
+        #expect(zip([0] + cuts, cuts).allSatisfy { $1 - $0 <= OmnilingualEngine.window && $1 > $0 })
+    }
+
+    @Test func languageTagsAndList() {
+        #expect(OmnilingualEngine.tag(for: "eng_Latn") == "en-Latn")
+        #expect(OmnilingualEngine.tag(for: "quz_Latn") == "quz-Latn")
+        #expect(OmnilingualEngine.languages.count == OmnilingualLanguageList.ids.count)
+        #expect(OmnilingualEngine.languages.contains { $0.code == "zu-Latn" })
+    }
+}

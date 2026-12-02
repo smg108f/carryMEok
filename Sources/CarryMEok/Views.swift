@@ -170,7 +170,7 @@ struct EnginePicker: View {
                 ForEach(Engine.allCases) { Text($0.title).tag($0) }
             }
             .labelsHidden()
-            .help("Both run on this Mac. Apple is fast and built in. WhisperKit runs OpenAI's Whisper model locally and downloads it once, on first use.")
+            .help("All run on this Mac. Apple is fast and built in. WhisperKit runs OpenAI's Whisper model locally; Omnilingual ASR runs Meta's open model for about 1,600 languages. Each downloads its model once, on first use.")
             if model.engine == .whisper {
                 let _ = model.whisperDownloadsChanged // refresh the ✓ marks after a download
                 Picker("Model", selection: $model.whisperModel) {
@@ -179,6 +179,13 @@ struct EnginePicker: View {
                     }
                 }
                 .help("Bigger models are slower and usually more accurate. A model downloads the first time you use it.")
+            }
+            if model.engine == .omnilingual {
+                let _ = model.whisperDownloadsChanged
+                Text("Model: \(OmnilingualEngine.modelTitle) · \(OmnilingualEngine.approximateSize)"
+                     + (OmnilingualEngine.isDownloaded ? "  ✓ downloaded" : ", downloads on first use"))
+                    .font(.caption).foregroundStyle(.secondary)
+                    .help("Meta's CTC 300M model, which times each word from its own frames. Larger Omnilingual models (1B to 7B) have no Core ML version yet.")
             }
         }
     }
@@ -209,6 +216,11 @@ struct LanguagePicker: View {
                     ForEach(downloadable) { Text($0.label).tag($0.code) }
                 }
             }
+            if model.engine == .omnilingual {
+                Section("Omnilingual languages (\(languages.count))") {
+                    ForEach(languages) { Text($0.label).tag($0.code) }
+                }
+            }
             if model.engine == .whisper {
                 Section("Whisper languages") {
                     ForEach(languages) { Text($0.label).tag($0.code) }
@@ -216,10 +228,18 @@ struct LanguagePicker: View {
             }
         }
         .labelsHidden()
-        .help(model.engine == .apple
-              ? "Automatic uses the lyrics' media-language, or your Mac's language. Languages not on this Mac yet are downloaded by macOS the first time you use them."
-              : "Automatic uses the lyrics' media-language, or lets Whisper detect the language. One Whisper model covers all of these languages.")
+        .help(languageHelp)
         .task { await model.loadLanguages() }
+    }
+}
+
+extension LanguagePicker {
+    var languageHelp: String {
+        switch model.engine {
+        case .apple: "Automatic uses the lyrics' media-language, or your Mac's language. Languages not on this Mac yet are downloaded by macOS the first time you use them."
+        case .whisper: "Automatic uses the lyrics' media-language, or lets Whisper detect the language. One Whisper model covers all of these languages."
+        case .omnilingual: "Omnilingual hears every listed language without being told which; the choice only labels the project and its exports. One model covers them all."
+        }
     }
 }
 

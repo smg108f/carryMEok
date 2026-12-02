@@ -9,6 +9,9 @@ public enum Engine: String, Codable, CaseIterable, Identifiable, Sendable {
     /// OpenAI's Whisper model run locally through Argmax's WhisperKit (MIT). The model is downloaded
     /// once, on first use; audio is never uploaded.
     case whisper
+    /// Meta's Omnilingual ASR (Apache 2.0), about 1,600 languages, run locally with Core ML. The
+    /// model is downloaded once, on first use; audio is never uploaded.
+    case omnilingual
 
     public var id: String { rawValue }
 
@@ -16,6 +19,7 @@ public enum Engine: String, Codable, CaseIterable, Identifiable, Sendable {
         switch self {
         case .apple: "Apple (built in)"
         case .whisper: "WhisperKit"
+        case .omnilingual: "Omnilingual ASR (Meta)"
         }
     }
 }
@@ -63,7 +67,7 @@ public enum WhisperEngine {
         UserDefaults.standard.string(forKey: storageKey).flatMap { $0.isEmpty ? nil : URL(fileURLWithPath: $0, isDirectory: true) }
     }
 
-    /// Where downloaded Whisper models are kept.
+    /// Where downloaded Whisper (and Omnilingual) models are kept.
     public static var storage: URL { customStorage ?? defaultStorage }
 
     /// False when the chosen models folder is missing, usually because its drive is unplugged.
@@ -78,7 +82,7 @@ public enum WhisperEngine {
         public var errorDescription: String? {
             switch self {
             case .unavailable(let url):
-                "The Whisper models folder isn’t available (\(url.path)). If it’s on an external drive, plug the drive in, or choose another folder in Settings."
+                "The speech models folder isn’t available (\(url.path)). If it’s on an external drive, plug the drive in, or choose another folder in Settings."
             }
         }
     }
@@ -106,11 +110,11 @@ public enum WhisperEngine {
         try FileManager.default.removeItem(at: localFolder(for: model))
     }
 
-    /// Move downloaded models (and their tokenizers) from one models folder to another, keeping
+    /// Move downloaded models (Whisper with its tokenizers, and Omnilingual) from one models folder to another, keeping
     /// anything already at the destination. Slow across drives: it copies, then deletes.
     public static func moveModels(from old: URL, to new: URL) throws {
         let fm = FileManager.default
-        for group in ["models/\(modelRepo)", "models/openai"] {
+        for group in ["models/\(modelRepo)", "models/openai", "models/omnilingual"] {
             let source = old.appendingPathComponent(group, isDirectory: true)
             let target = new.appendingPathComponent(group, isDirectory: true)
             guard let items = try? fm.contentsOfDirectory(at: source, includingPropertiesForKeys: nil) else { continue }

@@ -80,10 +80,10 @@ struct Swatch: View {
 
 struct ModelsSection: View {
     @AppStorage(WhisperEngine.storageKey) var customPath = ""
-    @State private var models: [(model: WhisperModel, folder: URL, bytes: Int64)] = []
+    @State private var models: [StoredModel] = []
     @State private var moving = false
     @State private var errorText: String?
-    @State private var confirmDelete: WhisperModel?
+    @State private var confirmDelete: StoredModel?
 
     var body: some View {
         Section {
@@ -110,13 +110,13 @@ struct ModelsSection: View {
                 Text(errorText).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
             }
         } header: {
-            Text("Whisper models")
+            Text("Speech models (Whisper and Omnilingual)")
         } footer: {
             Text("""
                 An external drive is fine, but use fast storage: a model is read in full each time you transcribe, \
                 so a fast SSD (USB-C or Thunderbolt) loads it in seconds, while a hard drive, USB stick or network \
-                folder can add a minute or more. If the drive is unplugged, the Apple engine still works; Whisper \
-                waits until the drive is back or you choose another folder.
+                folder can add a minute or more. If the drive is unplugged, the Apple engine still works; Whisper and Omnilingual \
+                wait until the drive is back or you choose another folder.
                 """)
             .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
@@ -127,15 +127,15 @@ struct ModelsSection: View {
                                                       : "Can't see the models folder right now.")
                     .foregroundStyle(.secondary)
             }
-            ForEach(models, id: \.model.id) { m in
+            ForEach(models) { m in
                 HStack {
-                    Text(m.model.title)
+                    Text(m.title)
                     Spacer()
                     Text(ByteCountFormatter.string(fromByteCount: m.bytes, countStyle: .file))
                         .monospacedDigit().foregroundStyle(.secondary)
                     Button { reveal(m.folder) } label: { Image(systemName: "folder") }
                         .buttonStyle(.borderless).help("Show in Finder")
-                    Button(role: .destructive) { confirmDelete = m.model } label: { Image(systemName: "trash") }
+                    Button(role: .destructive) { confirmDelete = m } label: { Image(systemName: "trash") }
                         .buttonStyle(.borderless).help("Delete this model")
                 }
             }
@@ -145,7 +145,7 @@ struct ModelsSection: View {
             get: { confirmDelete != nil }, set: { if !$0 { confirmDelete = nil } }
         ), presenting: confirmDelete) { model in
             Button("Delete", role: .destructive) {
-                do { try WhisperEngine.delete(model) } catch { errorText = error.localizedDescription }
+                do { try FileManager.default.removeItem(at: model.folder) } catch { errorText = error.localizedDescription }
                 Task { await refresh() }
             }
         } message: { _ in
@@ -153,9 +153,23 @@ struct ModelsSection: View {
         }
     }
 
+    struct StoredModel: Identifiable, Sendable {
+        let id: String
+        let title: String
+        let folder: URL
+        let bytes: Int64
+    }
+
     func refresh() async {
-        let found = await Task.detached(priority: .utility) {
-            WhisperEngine.downloadedModels().map { ($0.model, $0.folder, WhisperEngine.size(of: $0.folder)) }
+        let found = await Task.detached(priority: .utility) { () -> [StoredModel] in
+            var all = WhisperEngine.downloadedModels().map {
+                StoredModel(id: $0.model.id, title: "Whisper \($0.model.title)", folder: $0.folder, bytes: WhisperEngine.size(of: $0.folder))
+            }
+            if WhisperEngine.isStorageAvailable, OmnilingualEngine.isDownloaded {
+                let f = OmnilingualEngine.folder
+                all.append(StoredModel(id: "omnilingual", title: "Omnilingual ASR \(OmnilingualEngine.modelTitle)", folder: f, bytes: WhisperEngine.size(of: f)))
+            }
+            return all
         }.value
         models = found
     }
@@ -171,7 +185,7 @@ struct ModelsSection: View {
         panel.canChooseFiles = false
         panel.canCreateDirectories = true
         panel.prompt = "Use This Folder"
-        panel.message = "Choose where carryMEok keeps Whisper models. A fast SSD is best."
+        panel.message = "Choose where carryMEok keeps Whisper and Omnilingual models. A fast SSD is best."
         guard panel.runModal() == .OK, let url = panel.url else { return }
         change(to: url)
     }
@@ -182,10 +196,11 @@ struct ModelsSection: View {
         let old = WhisperEngine.storage
         let target = new ?? WhisperEngine.defaultStorage
         guard target.standardizedFileURL != old.standardizedFileURL else { return }
-        let existing = WhisperEngine.downloadedModels()
+        var existing = WhisperEngine.downloadedModels().map(\.folder)
+        if WhisperEngine.isStorageAvailable, OmnilingualEngine.isDownloaded { existing.append(OmnilingualEngine.folder) }
         var move = false
         if !existing.isEmpty {
-            let bytes = existing.reduce(Int64(0)) { $0 + WhisperEngine.size(of: $1.folder) }
+            let bytes = existing.reduce(Int64(0)) { $0 + WhisperEngine.size(of: $1) }
             let alert = NSAlert()
             alert.messageText = "Move your downloaded models to the new folder?"
             alert.informativeText = "\(existing.count) model\(existing.count == 1 ? "" : "s"), \(ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)). If you don't move them, they stay where they are and download again into the new folder when needed."

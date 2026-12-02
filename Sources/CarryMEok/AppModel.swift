@@ -35,6 +35,9 @@ final class AppModel {
     var whisperLanguage = UserDefaults.standard.string(forKey: "whisperLanguage") ?? "" {
         didSet { UserDefaults.standard.set(whisperLanguage, forKey: "whisperLanguage") }
     }
+    var omnilingualLanguage = UserDefaults.standard.string(forKey: "omnilingualLanguage") ?? "" {
+        didSet { UserDefaults.standard.set(omnilingualLanguage, forKey: "omnilingualLanguage") }
+    }
     var whisperModel = UserDefaults.standard.string(forKey: "whisperModel") ?? WhisperModel.defaultVariant {
         didSet { UserDefaults.standard.set(whisperModel, forKey: "whisperModel") }
     }
@@ -43,8 +46,20 @@ final class AppModel {
 
     /// The language chosen for the current engine. Empty means Automatic.
     var localeTag: String {
-        get { engine == .apple ? appleLanguage : whisperLanguage }
-        set { if engine == .apple { appleLanguage = newValue } else { whisperLanguage = newValue } }
+        get {
+            switch engine {
+            case .apple: appleLanguage
+            case .whisper: whisperLanguage
+            case .omnilingual: omnilingualLanguage
+            }
+        }
+        set {
+            switch engine {
+            case .apple: appleLanguage = newValue
+            case .whisper: whisperLanguage = newValue
+            case .omnilingual: omnilingualLanguage = newValue
+            }
+        }
     }
     var project: SongProject?
     var projectURL: URL?
@@ -77,11 +92,20 @@ final class AppModel {
         case .whisper:
             if let tag = hint.languageTag, let code = WhisperEngine.whisperCode(for: tag) { return LanguageOption.label(for: code) }
             return "Detect from the audio"
+        case .omnilingual:
+            if let tag = hint.languageTag { return LanguageOption.label(for: tag) }
+            return "Any (it hears every language)"
         }
     }
 
     /// Languages for the current engine.
-    var currentLanguages: [LanguageOption] { engine == .apple ? languages : WhisperEngine.languages }
+    var currentLanguages: [LanguageOption] {
+        switch engine {
+        case .apple: languages
+        case .whisper: WhisperEngine.languages
+        case .omnilingual: OmnilingualEngine.languages
+        }
+    }
 
     func loadLanguages() async {
         if languages.isEmpty { languages = await LanguageOption.available() }
@@ -388,8 +412,11 @@ final class AppModel {
         switch progress {
         case .preparingModel: status = .working("Preparing the speech model…", nil)
         case .downloadingModel(let f):
-            status = .working(engine == .apple ? "Downloading Apple's speech model (one time)…"
-                                               : "Downloading the Whisper \(WhisperModel.named(whisperModel).title) model (one time)…", f)
+            switch engine {
+            case .apple: status = .working("Downloading Apple's speech model (one time)…", f)
+            case .whisper: status = .working("Downloading the Whisper \(WhisperModel.named(whisperModel).title) model (one time)…", f)
+            case .omnilingual: status = .working("Downloading the Omnilingual ASR model, \(OmnilingualEngine.approximateSize) (one time)…", f)
+            }
         case .transcribing(let f): status = .working("Listening…", f)
         }
     }

@@ -10,7 +10,7 @@ USAGE:
   --lyrics <file>    lyrics hint (plain text or Markdown; [section] markers and --- front matter OK)
   --locale <tag>     language, e.g. en-US (default: the hint's media-language, else the Mac's)
   --out <dir>        write .srt .vtt .lrc .txt .md .rtf .docx and .carryme here (default: print lines only)
-  --engine <name>    apple (default) or whisper
+  --engine <name>    apple (default), whisper or omnilingual
   --model <variant>  Whisper model: tiny, base, small (default), large-v3-v20240930_626MB, large-v3-v20240930_turbo
   --no-vocabulary    don't steer the recognizer with the lyrics' words
   --words            also print every recognized word with its time
@@ -62,7 +62,7 @@ let hintText = try lyricsPath.map { try String(contentsOfFile: $0, encoding: .ut
 
 let started = Date()
 var settings = Pipeline.Settings()
-guard let engine = Engine(rawValue: engineName) else { print("unknown engine \(engineName); use apple or whisper"); exit(64) }
+guard let engine = Engine(rawValue: engineName) else { print("unknown engine \(engineName); use apple, whisper or omnilingual"); exit(64) }
 settings.engine = engine
 settings.language = localeTag ?? ""
 settings.whisperModel = WhisperModel.named(modelName)

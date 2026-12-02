@@ -135,8 +135,8 @@ public enum KeyDetector {
 
     // MARK: Audio
 
-    /// The file as mono samples at 11,025 Hz.
-    static func loadMono(_ url: URL) throws -> [Float] {
+    /// The file as mono samples, at 11,025 Hz unless asked otherwise.
+    static func loadMono(_ url: URL, sampleRate: Double = KeyDetector.sampleRate) throws -> [Float] {
         let file = try AVAudioFile(forReading: url)
         let target = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: sampleRate, channels: 1, interleaved: false)!
         guard let converter = AVAudioConverter(from: file.processingFormat, to: target) else { return [] }

@@ -160,29 +160,40 @@ not in your lyrics (e.g. an extra "rest, rest, rest"). Keep, edit or delete thos
 
 ## Engines and languages
 
-Both engines run entirely on your Mac. Pick one in the **Engine** menu; the **Language** menu then lists that
+All three engines run entirely on your Mac. Pick one in the **Engine** menu; the **Language** menu then lists that
 engine's languages. The full list, with an expected-accuracy rating for each, is in
 [`docs/localization-support.csv`](docs/localization-support.csv) (as of 2026-12-02; regenerate it with
 `swift run carryme --languages-csv`). For planning second lines, it also says whether Google Translate offers
-each language (with Google's codes), and lists the 142 languages Google Translate offers that neither engine can
-transcribe yet. For those, two more columns say whether Meta's open speech models cover them (Omnilingual ASR,
-Apache 2.0: 108 of 142; MMS, non-commercial: 93). All of these columns are reference only: carryMEok never sends
-anything to Google and doesn't use Meta models.
+each language (with Google's codes), and lists the 34 languages Google Translate offers that no engine can
+transcribe yet, with whether Meta's non-commercial MMS model covers them. Those columns are reference only:
+carryMEok never sends anything to Google.
 
-| | Apple (built in) | WhisperKit |
-| --- | --- | --- |
-| What it is | macOS's `SpeechAnalyzer` | OpenAI's open Whisper model, run locally by [WhisperKit](https://github.com/argmaxinc/WhisperKit) (MIT) |
-| Languages | 45 language/region variants | about 100 languages, plus auto-detect |
-| Download | none for languages already on the Mac; macOS fetches others on first use | the model you pick, once, on first use (75 MB to 1.6 GB), kept in `~/Library/Application Support/CarryMEok/Whisper`, or a folder you choose in Settings |
-| Speed (2½-min song, M-series Mac) | ~2 s | ~20–30 s with Base or Small, slower the first time a model loads |
-| Lead vocal test | 98% of lyric words lined up | 99–100% (Small), 79–97% (Base), 98% (Large v3 Turbo compressed) |
-| Full mix test | 96% | 98% (Small) |
-| Backing vocal test | 27% | 4% (Small) |
+| | Apple (built in) | WhisperKit | Omnilingual ASR |
+| --- | --- | --- | --- |
+| What it is | macOS's `SpeechAnalyzer` | OpenAI's open Whisper model, run locally by [WhisperKit](https://github.com/argmaxinc/WhisperKit) (MIT) | Meta's open [Omnilingual ASR](https://github.com/facebookresearch/omnilingual-asr) CTC 300M model (Apache 2.0), run with Core ML |
+| Languages | 45 language/region variants | about 100 languages, plus auto-detect | about 1,600 languages; it needs no language setting |
+| Download | none for languages already on the Mac; macOS fetches others on first use | the model you pick, once, on first use (75 MB to 1.6 GB) | one model, once, on first use (330 MB) |
+| Speed (2½-min song, M-series Mac) | ~2 s | ~20–30 s with Base or Small, slower the first time a model loads | ~9 s |
+| Lead vocal test | 98% of lyric words lined up | 99–100% (Small), 79–97% (Base), 98% (Large v3 Turbo compressed) | 90%; line starts within 0.15 s of Whisper's (median) |
+| Full mix test | 96% | 98% (Small) | 85% |
+| Backing vocal test | 27% | 4% (Small) | 22% |
+
+Whisper and Omnilingual models are kept in `~/Library/Application Support/CarryMEok/Whisper`, or a folder you
+choose in **Settings** (⌘,), which also lists each downloaded model with its size and a Delete button.
 
 Whisper model sizes: Tiny (75 MB), Base (145 MB), Small (480 MB, the default), Large v3 Turbo compressed (630 MB),
 Large v3 Turbo (1.6 GB). The model files come from Argmax's
 [whisperkit-coreml](https://huggingface.co/argmaxinc/whisperkit-coreml) repository on Hugging Face; only the model is
 downloaded, never your audio.
+
+Omnilingual ASR is the engine for languages the others don't cover, from Cebuano and Zulu to Quechua and Tok Pisin.
+carryMEok runs its CTC 300M model, the smallest one, using the Core ML conversion
+[aufklarer/Omnilingual-ASR-CTC-300M-CoreML-INT8-10s](https://huggingface.co/aufklarer/Omnilingual-ASR-CTC-300M-CoreML-INT8-10s)
+(Apache 2.0, 8-bit weights). A CTC model scores every 20 ms of audio, so word times come from the model itself.
+It writes lowercase words without punctuation; with your lyrics that doesn't matter, because your wording wins.
+The audio is read in windows of up to 10 seconds, cut at the quietest moment so words aren't split. Its accuracy
+ratings in the CSV come from Meta's published error rates for its much larger 7B model, so treat them as a
+ceiling; singing has only been tested in English. Larger Omnilingual models (1B to 7B) have no Core ML version yet.
 
 Notes from testing on sung vocals: Whisper is decoded over the whole file rather than in voice-detected chunks,
 because chunking dropped whole verses as "[MUSIC]". The lyrics are not passed to Whisper as a prompt, because that
@@ -199,7 +210,9 @@ made it repeat itself; your lyrics still shape the result through alignment. Whi
 - `Sources/CarryCore/Transcriber.swift`: runs `SpeechAnalyzer` + `SpeechTranscriber` on the file and keeps every
   word with its audio time range. The lyrics' words are passed as contextual hints.
 - `Sources/CarryCore/WhisperEngine.swift`: the WhisperKit engine: model download, transcription with word
-  timestamps.
+  timestamps, and the models folder.
+- `Sources/CarryCore/OmnilingualEngine.swift`: the Omnilingual ASR engine: Core ML inference in 10-second
+  windows and greedy CTC decoding into timed words.
 - `Sources/CarryCore/Aligner.swift`: lines up the heard words with the lyric words (a fuzzy, word-level
   Needleman–Wunsch alignment that also handles "quick sands" vs "quicksands"). Lyric words that line up take the
   heard times; the rest are estimated from their neighbours; sung phrases not in the lyrics become extra lines.
@@ -207,6 +220,19 @@ made it repeat itself; your lyrics still shape the result through alignment. Whi
   recognized words), and right-to-left detection.
 - `Sources/CarryCore/Exporters.swift`, `TTMLExport.swift`: the export formats, the ASS karaoke writer and the distributor check.
 - `Sources/CarryMEok`: the SwiftUI app. `Sources/carryme`: the command-line tool.
+
+## Third-party models and libraries
+
+Nothing below is bundled with the app; models download on first use.
+
+| What | From | License |
+| --- | --- | --- |
+| WhisperKit (Swift library) | Argmax | MIT |
+| Whisper models (Core ML) | OpenAI, converted by Argmax | MIT |
+| Omnilingual ASR CTC 300M | Meta (FAIR) | Apache 2.0 |
+| Its Core ML conversion | aufklarer on Hugging Face | Apache 2.0 |
+| Omnilingual language list and error rates (in the CSV) | Meta's omnilingual-asr repository | Apache 2.0 |
+| MMS language list (in the CSV, reference only) | Meta | the model itself is CC-BY-NC 4.0 and is not used |
 
 ## Roadmap
 

@@ -125,6 +125,11 @@ public enum Pipeline {
             let prompt: String? = nil
             (words, duration, languageUsed) = try await WhisperEngine.transcribe(
                 fileAt: audio, model: settings.whisperModel, language: code, prompt: prompt, progress: progress)
+        case .omnilingual:
+            // The CTC model needs no language; the choice (or the lyrics' language) only labels the project.
+            let requested = settings.language.isEmpty ? (hint.languageTag ?? "") : settings.language
+            (words, duration) = try await OmnilingualEngine.transcribe(fileAt: audio, progress: progress)
+            languageUsed = requested.isEmpty ? "und" : requested
         }
         let title = hint.metadata["title"].flatMap { $0.isEmpty ? nil : $0 } ?? audio.deletingPathExtension().lastPathComponent
         var project = SongProject(title: title,

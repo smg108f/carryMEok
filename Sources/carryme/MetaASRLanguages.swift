@@ -1,7 +1,7 @@
-/// Which of the languages Google Translate offers, but neither engine transcribes, Meta's open speech
-/// models cover, keyed by Google code. Values are the models' own language ids; empty means not covered.
-///
-/// Reference only, for docs/localization-support.csv: carryMEok does not use Meta models.
+/// Which of the languages Google Translate offers, but neither Apple nor Whisper transcribes, Meta's
+/// open speech models cover, keyed by Google code. Values are the models' own language ids; empty
+/// means not covered. Used by docs/localization-support.csv: Omnilingual ASR is a carryMEok engine,
+/// MMS is listed for reference only.
 /// - Omnilingual ASR (Apache 2.0), from `supported_langs` in its GitHub repo, as of 2026-12-02.
 /// - MMS (CC-BY-NC 4.0, non-commercial), ASR column of Meta's MMS language coverage table.
 enum MetaASR {
