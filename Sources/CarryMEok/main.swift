@@ -12,7 +12,7 @@ struct CarryMEokApp: App {
     }
 
     var body: some Scene {
-        Window("CarryMEok", id: "main") {
+        Window("carryMEok", id: "main") {
             ContentView(model: model)
                 .frame(minWidth: 900, minHeight: 600)
                 .task { model.applyLaunchArguments(CommandLine.arguments) }
@@ -71,6 +71,7 @@ struct CarryMEokApp: App {
                     .disabled(model.project == nil)
             }
         }
+        Settings { SettingsView() }
     }
 }
 

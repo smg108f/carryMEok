@@ -662,3 +662,49 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(!Exporter.ass(p, o).contains(",Countdown,"))
     }
 }
+
+@Suite struct ColorContrastTests {
+    @Test func readableColorsMeetTheMinimum() {
+        for c: UInt32 in [0xFF5EA1, 0xFFFF00, 0x23ABA7, 0x000080, 0x9A6BE0, 0xFFFFFF, 0x000000] {
+            #expect(ColorContrast.ratio(ColorContrast.readable(c, on: 0xFFFFFF), 0xFFFFFF) >= 4.5)
+            #expect(ColorContrast.ratio(ColorContrast.readable(c, on: 0x1E1E1E), 0x1E1E1E) >= 4.5)
+        }
+        // Already readable: left alone.
+        #expect(ColorContrast.readable(0x7A45C8, on: 0xFFFFFF) == 0x7A45C8)
+    }
+
+    @Test func parsesHex() {
+        #expect(ColorContrast.parse("#23ABA7") == 0x23ABA7)
+        #expect(ColorContrast.parse("nope") == nil)
+        #expect(ColorContrast.hexString(0x23ABA7) == "#23ABA7")
+    }
+}
+
+@Suite(.serialized) struct ModelStorageTests {
+    @Test func missingCustomFolderIsUnavailableAndNeverCreated() async throws {
+        let gone = URL(fileURLWithPath: "/Volumes/carrymeok-test-unplugged-\(UUID().uuidString)/Models")
+        UserDefaults.standard.set(gone.path, forKey: WhisperEngine.storageKey)
+        defer { UserDefaults.standard.removeObject(forKey: WhisperEngine.storageKey) }
+        #expect(!WhisperEngine.isStorageAvailable)
+        #expect(WhisperEngine.downloadedModels().isEmpty)
+        await #expect(throws: WhisperEngine.StorageError.self) {
+            _ = try await WhisperEngine.transcribe(fileAt: URL(fileURLWithPath: "/nonexistent.wav"), model: WhisperModel.named("tiny"), language: "en")
+        }
+        #expect(!FileManager.default.fileExists(atPath: gone.deletingLastPathComponent().path))
+    }
+
+    @Test func movesModelsBetweenFolders() throws {
+        let fm = FileManager.default
+        let root = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        let a = root.appendingPathComponent("a"), b = root.appendingPathComponent("b")
+        let model = a.appendingPathComponent("models/\(WhisperEngine.modelRepo)/openai_whisper-tiny/x.mlmodelc")
+        let tok = a.appendingPathComponent("models/openai/whisper-tiny")
+        try fm.createDirectory(at: model, withIntermediateDirectories: true)
+        try fm.createDirectory(at: tok, withIntermediateDirectories: true)
+        try WhisperEngine.moveModels(from: a, to: b)
+        #expect(fm.fileExists(atPath: b.appendingPathComponent("models/\(WhisperEngine.modelRepo)/openai_whisper-tiny/x.mlmodelc").path))
+        #expect(fm.fileExists(atPath: b.appendingPathComponent("models/openai/whisper-tiny").path))
+        #expect(!fm.fileExists(atPath: model.path))
+        try? fm.removeItem(at: root)
+    }
+}

@@ -1,11 +1,11 @@
 #!/bin/sh
-# Build CarryMEok.app into ./build. Usage: scripts/build-app.sh [debug|release]
+# Build carryMEok.app into ./build. Usage: scripts/build-app.sh [debug|release]
 set -eu
 CONFIG="${1:-release}"
 cd "$(dirname "$0")/.."
 swift build -c "$CONFIG" --product CarryMEok
 BIN="$(swift build -c "$CONFIG" --show-bin-path)/CarryMEok"
-APP="build/CarryMEok.app"
+APP="build/carryMEok.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 # -X skips extended attributes; dot_clean removes AppleDouble "._" files that non-Mac

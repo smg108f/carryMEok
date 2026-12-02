@@ -195,7 +195,7 @@ extension Exporter {
     public static func ass(_ project: SongProject, _ o: ExportOptions) -> String {
         var x = """
         [Script Info]
-        ; Made with CarryMEok
+        ; Made with carryMEok
         Title: \(project.title)
         ScriptType: v4.00+
         PlayResX: 1920

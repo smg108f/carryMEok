@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 struct ContentView: View {
     @Bindable var model: AppModel
+    @AppStorage(Brand.accentKey) var accentHex = ""
 
     var body: some View {
         NavigationSplitView {
@@ -12,7 +13,7 @@ struct ContentView: View {
         } detail: {
             EditorPane(model: model)
         }
-        .tint(Brand.purple)
+        .tint(Brand.accent(accentHex))
         .navigationTitle(model.title + (model.isDirty ? " — Edited" : ""))
         .toolbar { Toolbar(model: model) }
         .dropDestination(for: URL.self) { urls, _ in
@@ -466,6 +467,7 @@ struct TransportBar: View {
 
 /// Waveform with a block per line, so misplaced lines stand out. Click or drag to seek.
 struct TimelineView: View {
+    @AppStorage(Brand.accentKey) var accentHex = ""
     let model: AppModel
     let player: Player
 
@@ -487,7 +489,7 @@ struct TimelineView: View {
                 for line in model.project?.lines ?? [] where line.kind != .section {
                     let x0 = CGFloat(line.start / dur) * size.width
                     let x1 = CGFloat(line.end / dur) * size.width
-                    let color: Color = line.kind == .extra ? Brand.teal : (line.isUnheard ? .orange : Brand.purple)
+                    let color: Color = line.kind == .extra ? Brand.teal : (line.isUnheard ? .orange : Brand.accent(accentHex))
                     let rect = CGRect(x: x0, y: size.height * 0.75, width: max(x1 - x0, 2), height: size.height * 0.2)
                     ctx.fill(Path(roundedRect: rect, cornerRadius: 2),
                              with: .color(color.opacity(line.id == model.selection ? 1 : 0.6)))
@@ -677,6 +679,8 @@ struct Toolbar: ToolbarContent {
 
     var body: some ToolbarContent {
         ToolbarItemGroup {
+            SettingsLink { Label("Settings", systemImage: "gearshape") }
+                .help("Settings: accent color, where models are kept (⌘,)")
             Menu {
                 Section("Elgato Prompter") {
                     ForEach([ExportFormat.prompterText, .prompterRTF, .prompterWord, .markdown]) { f in
@@ -964,9 +968,23 @@ enum Brand {
     /// Pink (#FF5EA1) for the line being sung. Light mode uses the same hue, deepened to
     /// #E60060 so it reads on white (4.6:1; #FF5EA1 itself is only 2.9:1 there).
     static let pink = adaptive(light: 0xE60060, dark: 0xFF5EA1)
-    /// The logo's "ok" purple (#C7A1F4) family, the app accent. Light #7A45C8, dark #9A6BE0, so white
-    /// text on a selection still reads.
-    static let purple = adaptive(light: 0x7A45C8, dark: 0x9A6BE0)
+    /// The settings key for a custom accent color ("#RRGGBB"); empty for the brand purple.
+    static let accentKey = "accentColor"
+
+    /// The logo's "ok" purple (#C7A1F4) family, the default accent. Light #7A45C8, dark #9A6BE0, so
+    /// white text on a selection still reads.
+    static let brandPurple = adaptive(light: 0x7A45C8, dark: 0x9A6BE0)
+    static let brandPurpleHex: UInt32 = 0x9A6BE0
+
+    /// The app accent: the brand purple, or the color picked in Settings.
+    static var purple: Color { accent(UserDefaults.standard.string(forKey: accentKey) ?? "") }
+
+    /// A picked color, adjusted per appearance so it reads on the window background: deepened a
+    /// little in light mode, lightened a little in dark mode, only as far as needed.
+    static func accent(_ hex: String) -> Color {
+        guard let c = ColorContrast.parse(hex) else { return brandPurple }
+        return adaptive(light: ColorContrast.readable(c, on: 0xFFFFFF), dark: ColorContrast.readable(c, on: 0x1E1E1E))
+    }
     /// The Transcribe button's teal, also used for extra sung lines.
     static let teal = Color(red: 0x23 / 255, green: 0xAB / 255, blue: 0xA7 / 255)
 

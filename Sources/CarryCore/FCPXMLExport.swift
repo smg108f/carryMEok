@@ -35,7 +35,7 @@ extension Exporter {
         }
         x += #"    <effect id="t1" name="Basic Title" uid=".../Titles.localized/Bumper:Opener.localized/Basic Title.localized/Basic Title.moti"/>"# + "\n"
         x += "  </resources>\n  <library>\n"
-        x += #"    <event name="CarryMEok">"# + "\n"
+        x += #"    <event name="carryMEok">"# + "\n"
         x += #"      <project name="\#(xml(project.title)) – Lyric Video">"# + "\n"
         x += #"        <sequence format="r1" duration="\#(time(total))" tcStart="0s" tcFormat="NDF" audioLayout="stereo" audioRate="48k">"# + "\n"
         x += "          <spine>\n"

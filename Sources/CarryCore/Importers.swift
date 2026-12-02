@@ -8,7 +8,7 @@ public enum Importer {
 
         public var errorDescription: String? {
             switch self {
-            case .unsupported(let ext): "CarryMEok can't import “.\(ext)” files. Use LRC, SRT, VTT or TTML."
+            case .unsupported(let ext): "carryMEok can’t import “.\(ext)” files. Use LRC, SRT, VTT or TTML."
             case .empty: "No timed lines were found in that file."
             }
         }

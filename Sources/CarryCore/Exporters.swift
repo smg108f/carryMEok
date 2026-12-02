@@ -18,7 +18,7 @@ public enum ExportFormat: String, CaseIterable, Identifiable, Sendable {
         case .ttml: "Apple Music / Distributors – TTML (.ttml)"
         case .ass: "Karaoke Subtitles – ASS (.ass)"
         case .fcpxml: "Lyric Video Timeline for DaVinci Resolve / Final Cut (.fcpxml)"
-        case .project: "CarryMEok Project (.carryme)"
+        case .project: "carryMEok Project (.carryme)"
         }
     }
 
@@ -241,7 +241,7 @@ public enum Exporter {
     public static func lrc(_ project: SongProject, _ o: ExportOptions) -> String {
         var out = "[ti:\(project.title)]\n"
         if project.duration > 0 { out += "[length:\(shortClock(project.duration))]\n" }
-        out += "[re:CarryMEok]\n"
+        out += "[re:carryMEok]\n"
         let cues = cues(project, o)
         for (i, line) in cues.enumerated() {
             let r = rows(line, o)

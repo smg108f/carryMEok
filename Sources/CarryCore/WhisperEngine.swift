@@ -49,10 +49,77 @@ public struct WhisperModel: Identifiable, Hashable, Sendable {
 public enum WhisperEngine {
     public static let modelRepo = "argmaxinc/whisperkit-coreml"
 
-    /// Where downloaded Whisper models are kept: `~/Library/Application Support/CarryMEok/Whisper`.
-    public static var storage: URL {
+    /// The settings key for a models folder the person chose (a path), e.g. on an external drive.
+    public static let storageKey = "whisperModelsFolder"
+
+    /// The standard place: `~/Library/Application Support/CarryMEok/Whisper`.
+    public static var defaultStorage: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base.appendingPathComponent("CarryMEok/Whisper", isDirectory: true)
+    }
+
+    /// The folder the person chose in Settings, if any.
+    public static var customStorage: URL? {
+        UserDefaults.standard.string(forKey: storageKey).flatMap { $0.isEmpty ? nil : URL(fileURLWithPath: $0, isDirectory: true) }
+    }
+
+    /// Where downloaded Whisper models are kept.
+    public static var storage: URL { customStorage ?? defaultStorage }
+
+    /// False when the chosen models folder is missing, usually because its drive is unplugged.
+    public static var isStorageAvailable: Bool {
+        guard let custom = customStorage else { return true }
+        var isDir: ObjCBool = false
+        return FileManager.default.fileExists(atPath: custom.path, isDirectory: &isDir) && isDir.boolValue
+    }
+
+    public enum StorageError: LocalizedError {
+        case unavailable(URL)
+        public var errorDescription: String? {
+            switch self {
+            case .unavailable(let url):
+                "The Whisper models folder isn’t available (\(url.path)). If it’s on an external drive, plug the drive in, or choose another folder in Settings."
+            }
+        }
+    }
+
+    /// Downloaded models and their folders.
+    public static func downloadedModels() -> [(model: WhisperModel, folder: URL)] {
+        guard isStorageAvailable else { return [] }
+        return WhisperModel.all.filter(isDownloaded).map { ($0, localFolder(for: $0)) }
+    }
+
+    /// Bytes a folder takes on disk.
+    public static func size(of folder: URL) -> Int64 {
+        let keys: [URLResourceKey] = [.totalFileAllocatedSizeKey, .fileAllocatedSizeKey]
+        guard let e = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: keys) else { return 0 }
+        var total: Int64 = 0
+        for case let url as URL in e {
+            let v = try? url.resourceValues(forKeys: Set(keys))
+            total += Int64(v?.totalFileAllocatedSize ?? v?.fileAllocatedSize ?? 0)
+        }
+        return total
+    }
+
+    /// Delete a downloaded model. It downloads again the next time it's used.
+    public static func delete(_ model: WhisperModel) throws {
+        try FileManager.default.removeItem(at: localFolder(for: model))
+    }
+
+    /// Move downloaded models (and their tokenizers) from one models folder to another, keeping
+    /// anything already at the destination. Slow across drives: it copies, then deletes.
+    public static func moveModels(from old: URL, to new: URL) throws {
+        let fm = FileManager.default
+        for group in ["models/\(modelRepo)", "models/openai"] {
+            let source = old.appendingPathComponent(group, isDirectory: true)
+            let target = new.appendingPathComponent(group, isDirectory: true)
+            guard let items = try? fm.contentsOfDirectory(at: source, includingPropertiesForKeys: nil) else { continue }
+            try fm.createDirectory(at: target, withIntermediateDirectories: true)
+            for item in items where !item.lastPathComponent.hasPrefix(".") {
+                let dest = target.appendingPathComponent(item.lastPathComponent)
+                if fm.fileExists(atPath: dest.path) { try fm.removeItem(at: item) } else { try fm.moveItem(at: item, to: dest) }
+            }
+        }
     }
 
     static func localFolder(for model: WhisperModel) -> URL {
@@ -92,6 +159,8 @@ public enum WhisperEngine {
     ///   - prompt: text to prime the decoder with, e.g. the lyrics. Optional.
     public static func transcribe(fileAt url: URL, model: WhisperModel, language: String?, prompt: String? = nil,
                                   progress: (@Sendable (Transcriber.Progress) -> Void)? = nil) async throws -> (words: [TimedWord], duration: Double, language: String) {
+        // Never create folders on a drive that isn't there: that would quietly fill /Volumes.
+        guard isStorageAvailable else { throw StorageError.unavailable(storage) }
         try FileManager.default.createDirectory(at: storage, withIntermediateDirectories: true)
 
         progress?(.preparingModel)

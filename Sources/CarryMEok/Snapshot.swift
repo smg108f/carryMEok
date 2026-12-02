@@ -23,6 +23,9 @@ enum Snapshot {
             window.contentView = NSHostingView(rootView: CheckSnapshot(model: model)
                 .background(Color(nsColor: .windowBackgroundColor)))
             window.setContentSize(NSSize(width: 560, height: 520))
+        } else if args.contains("--settings") {
+            window.contentView = NSHostingView(rootView: SettingsView().background(Color(nsColor: .windowBackgroundColor)))
+            window.setContentSize(NSSize(width: 560, height: 820))
         } else if args.contains("--key-panel") {
             // Render the key popover's contents instead of the window.
             window.contentView = NSHostingView(rootView: KeyPanel(model: model, player: model.player).padding().frame(width: 360)

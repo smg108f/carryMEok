@@ -63,7 +63,7 @@ final class AppModel {
     private(set) var history = EditHistory<[SongLine]>()
 
     var title: String {
-        project?.title ?? audioURL?.deletingPathExtension().lastPathComponent ?? "CarryMEok"
+        project?.title ?? audioURL?.deletingPathExtension().lastPathComponent ?? "carryMEok"
     }
 
     var isWorking: Bool { if case .working = status { true } else { false } }

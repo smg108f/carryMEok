@@ -10,7 +10,7 @@
 
 a vibe coded app/plugin that aids SUNO song makers in redeeming their machine product into a human made effort. it transcribes voice-to-text in subtitle exportable form so it presumably would be useful for covering human-made songs, making lyrical videos, preparing karaoke text for distributor upload and teleprompter pacing just as well.
 
-CarryMEok is a macOS app. It listens to a vocal track, works out when each lyric line is sung, lets you check and
+carryMEok is a macOS app. It listens to a vocal track, works out when each lyric line is sung, lets you check and
 fix the timing while the song plays, and exports the lyrics for a teleprompter (made with the **Elgato Prompter** in
 mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audio or lyrics are uploaded anywhere.
 
@@ -74,7 +74,7 @@ read fluently, or a translation.
 
 The Prompter scrolls a script; it doesn't play timed subtitles. Elgato's Virtual Prompter (in Elgato Studio)
 imports Markdown, text, Word, OpenDocument and HTML files, plus RTF on Mac, and can scroll at a set speed or follow
-your voice ("Voice Sync"). CarryMEok's prompter exports keep verses as paragraphs and can include each line's start
+your voice ("Voice Sync"). carryMEok's prompter exports keep verses as paragraphs and can include each line's start
 time, so you can match the scroll speed to the song. Use the `.srt`/`.lrc` exports when you need exact timing.
 
 ## Setup
@@ -86,14 +86,14 @@ time, so you can match the scroll speed to the song. Use the `.srt`/`.lrc` expor
 ### Build and run
 
 ```sh
-scripts/build-app.sh            # builds build/CarryMEok.app
-open build/CarryMEok.app
+scripts/build-app.sh            # builds build/carryMEok.app
+open build/carryMEok.app
 ```
 
 Or open `Package.swift` in Xcode and run the `CarryMEok` scheme, or `swift run CarryMEok`.
 
 You can also pass files when launching, e.g.
-`build/CarryMEok.app/Contents/MacOS/CarryMEok vocals.wav lyrics.md --transcribe`, or drop audio, lyrics or a
+`build/carryMEok.app/Contents/MacOS/CarryMEok vocals.wav lyrics.md --transcribe`, or drop audio, lyrics or a
 `.carryme` project onto the window.
 
 ### Command-line tool
@@ -118,7 +118,7 @@ signing of the test bundle. Build somewhere else: `swift test --scratch-path ~/L
 
 ## Usage tips
 
-- **Stems or the full mix.** CarryMEok works with a fully mixed song, but you may get better results from a
+- **Stems or the full mix.** carryMEok works with a fully mixed song, but you may get better results from a
   separated lead vocal. Stem separation (in SUNO, in a DAW, or online) is never perfect, since it is trying to
   unmix a finished song, so try both if one comes out rough. Backing vocals on their own usually only cover some
   lines; time the song from the lead vocal or the full mix instead.
@@ -133,7 +133,7 @@ signing of the test bundle. Build somewhere else: `swift test --scratch-path ~/L
 
 ### Lyrics hint format
 
-Plain text or Markdown. CarryMEok understands:
+Plain text or Markdown. carryMEok understands:
 
 ```markdown
 ---
@@ -173,7 +173,7 @@ anything to Google and doesn't use Meta models.
 | --- | --- | --- |
 | What it is | macOS's `SpeechAnalyzer` | OpenAI's open Whisper model, run locally by [WhisperKit](https://github.com/argmaxinc/WhisperKit) (MIT) |
 | Languages | 45 language/region variants | about 100 languages, plus auto-detect |
-| Download | none for languages already on the Mac; macOS fetches others on first use | the model you pick, once, on first use (75 MB to 1.6 GB), kept in `~/Library/Application Support/CarryMEok/Whisper` |
+| Download | none for languages already on the Mac; macOS fetches others on first use | the model you pick, once, on first use (75 MB to 1.6 GB), kept in `~/Library/Application Support/CarryMEok/Whisper`, or a folder you choose in Settings |
 | Speed (2½-min song, M-series Mac) | ~2 s | ~20–30 s with Base or Small, slower the first time a model loads |
 | Lead vocal test | 98% of lyric words lined up | 99–100% (Small), 79–97% (Base), 98% (Large v3 Turbo compressed) |
 | Full mix test | 96% | 98% (Small) |
