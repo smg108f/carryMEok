@@ -1,6 +1,7 @@
 import AppKit
 import CarryCore
 import SwiftUI
+import WebKit
 
 /// Renders the main window offscreen to a PNG once transcription finishes. Used for testing
 /// and README screenshots; not part of normal use.
@@ -10,8 +11,14 @@ enum Snapshot {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         let args = CommandLine.arguments
+        if let i = args.firstIndex(of: "--help-page") {
+            helpPage(args[i + 1], output: output)
+            app.run()
+            return
+        }
         let model = AppModel()
-        model.applyLaunchArguments(args.filter { $0 != output.path })
+        let secondPath = args.firstIndex(of: "--second").map { args[$0 + 1] }
+        model.applyLaunchArguments(args.filter { $0 != output.path && $0 != secondPath })
         let at = args.firstIndex(of: "--at").flatMap { Double(args[$0 + 1]) } ?? 30
 
         let size = NSSize(width: 1200, height: 800)
@@ -32,12 +39,18 @@ enum Snapshot {
                 .background(Color(nsColor: .windowBackgroundColor)))
             window.setContentSize(NSSize(width: 360, height: 420))
         } else {
-            window.contentView = NSHostingView(rootView: ContentView(model: model).frame(width: size.width, height: size.height))
+            // An opaque window background: offscreen, unpainted areas would otherwise come out black.
+            window.contentView = NSHostingView(rootView: ContentView(model: model).frame(width: size.width, height: size.height)
+                .background(Color(nsColor: .windowBackgroundColor)))
         }
 
         Task {
             while model.isWorking || model.isAnalyzingKey || (model.project == nil && model.audioURL != nil && !isFailed(model)) {
                 try? await Task.sleep(for: .milliseconds(200))
+            }
+            if let i = args.firstIndex(of: "--second"), let text = try? String(contentsOfFile: args[i + 1], encoding: .utf8) {
+                model.secondText = text
+                model.pairSecondLinesByRows()
             }
             model.player.seek(to: at)
             if let i = args.firstIndex(of: "--loop"), let a = Double(args[i + 1]), let b = Double(args[i + 2]) {
@@ -66,6 +79,26 @@ enum Snapshot {
             exit(0)
         }
         app.run()
+    }
+
+    /// Render one Help tutorial (e.g. `human-washing-ai.md`) with WebKit's own snapshot.
+    static func helpPage(_ file: String, output: URL) {
+        let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 900, height: 1800))
+        if CommandLine.arguments.contains("--dark") { web.appearance = NSAppearance(named: .darkAqua) }
+        let window = NSWindow(contentRect: web.frame, styleMask: [.titled], backing: .buffered, defer: false)
+        window.contentView = web
+        let folder = HelpModel.folder
+        let markdown = (try? String(contentsOf: folder.appendingPathComponent(file), encoding: .utf8)) ?? "# Missing"
+        web.loadHTMLString(HelpPage.page(MarkdownHTML.render(markdown)), baseURL: folder.appendingPathComponent(file))
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            let image = try? await web.takeSnapshot(configuration: nil)
+            if let tiff = image?.tiffRepresentation, let rep = NSBitmapImageRep(data: tiff) {
+                try? rep.representation(using: .png, properties: [:])?.write(to: output)
+                print("wrote \(output.path)")
+            }
+            exit(0)
+        }
     }
 
     private static func isFailed(_ m: AppModel) -> Bool { if case .failed = m.status { true } else { false } }

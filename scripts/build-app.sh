@@ -13,6 +13,10 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp -X "$BIN" "$APP/Contents/MacOS/CarryMEok"
 cp -X Resources/Info.plist "$APP/Contents/Info.plist"
 cp -X docs/logo-text.png "$APP/Contents/Resources/logo-text.png"
+# The tutorials, shown offline in the Help window.
+mkdir -p "$APP/Contents/Resources/Help/img"
+cp -X docs/tutorials/*.md "$APP/Contents/Resources/Help/"
+cp -X docs/tutorials/img/*.png "$APP/Contents/Resources/Help/img/"
 # The brand accent color (the logo's "ok" purple), compiled from the asset catalog when Xcode's
 # actool is available. Without it the app falls back to the system accent.
 if xcrun --find actool >/dev/null 2>&1; then

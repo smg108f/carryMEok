@@ -18,6 +18,7 @@ struct CarryMEokApp: App {
                 .task { model.applyLaunchArguments(CommandLine.arguments) }
         }
         .commands {
+            HelpCommands()
             CommandGroup(replacing: .newItem) {
                 Button("Choose Audio…") { model.chooseAudio() }.keyboardShortcut("o", modifiers: [.command, .shift])
                 Button("Load Lyrics…") { model.chooseLyrics() }.keyboardShortcut("l", modifiers: [.command, .shift])
@@ -72,6 +73,8 @@ struct CarryMEokApp: App {
             }
         }
         Settings { SettingsView() }
+        Window("carryMEok Help", id: "help") { HelpView() }
+            .defaultSize(width: 1000, height: 760)
     }
 }
 

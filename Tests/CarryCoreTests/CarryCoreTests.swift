@@ -325,6 +325,16 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(TextDirection.isNonLatin("こんにちは") && !TextDirection.isNonLatin("Ça va, señor"))
     }
 
+    @Test func sungExtrasDontShiftThePairing() {
+        var lines = song()
+        // An ad lib that isn't in the lyrics, between the verses, carrying the verse break.
+        lines.insert(SongLine(kind: .extra, text: "rest rest", start: 4.5, end: 5.5, stanzaBreakBefore: true), at: 3)
+        lines[4].stanzaBreakBefore = false
+        let (paired, exact) = SecondLines.pairByStructure(lines, with: "habibi ya\nya nour el ain\n\nana hena\n")
+        #expect(exact)
+        #expect(paired.map(\.secondary) == [nil, "habibi ya", "ya nour el ain", nil, "ana hena"])
+    }
+
     @Test func pairsRowByRowWhenVersesMatch() {
         let (lines, exact) = SecondLines.pairByStructure(song(), with: "[verse]\nhabibi ya\nya nour el ain\n\nana hena\n")
         #expect(exact)
@@ -760,5 +770,57 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(OmnilingualEngine.tag(for: "quz_Latn") == "quz-Latn")
         #expect(OmnilingualEngine.languages.count == OmnilingualLanguageList.ids.count)
         #expect(OmnilingualEngine.languages.contains { $0.code == "zu-Latn" })
+    }
+}
+
+@Suite struct MarkdownHTMLTests {
+    @Test func rendersTheTutorialSubset() {
+        let md = """
+            <!-- DRAFT: a note for the author -->
+            # Title
+
+            Some **bold**, *italic* and `code <x>`, with a [link](other.md).
+
+            ![A picture](img/a.png)
+
+            - one
+            - two that
+              wraps
+
+            1. first
+            2. second
+
+            > quoted
+            > words
+
+            | A | B |
+            | --- | --- |
+            | 1 | 2 |
+            """
+        let html = MarkdownHTML.render(md)
+        #expect(!html.contains("DRAFT"))
+        #expect(html.contains(#"<h1 id="title">Title</h1>"#))
+        #expect(html.contains("<strong>bold</strong>") && html.contains("<em>italic</em>"))
+        #expect(html.contains("<code>code &lt;x&gt;</code>"))
+        #expect(html.contains(#"<a href="other.md">link</a>"#))
+        #expect(html.contains(#"<figure><img src="img/a.png" alt="A picture"></figure>"#))
+        #expect(html.contains("<ul><li>one</li><li>two that wraps</li></ul>"))
+        #expect(html.contains("<ol><li>first</li><li>second</li></ol>"))
+        #expect(html.contains("<blockquote><p>quoted words</p></blockquote>"))
+        #expect(html.contains("<tr><th>A</th><th>B</th></tr><tr><td>1</td><td>2</td></tr>"))
+        #expect(!html.contains("---"))
+    }
+
+    @Test func theTutorialsRender() throws {
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../docs/tutorials")
+        for name in ["interface-walkthrough.md", "much-ado-about-localization.md", "human-washing-ai.md"] {
+            let html = MarkdownHTML.render(try String(contentsOf: folder.appendingPathComponent(name), encoding: .utf8))
+            #expect(html.hasPrefix("<h1"))
+            #expect(!html.contains("**") && !html.contains("]("))
+            // Every image it shows is in the repo.
+            for m in html.matches(of: /src="([^"]+)"/) {
+                #expect(FileManager.default.fileExists(atPath: folder.appendingPathComponent(String(m.1)).path))
+            }
+        }
     }
 }

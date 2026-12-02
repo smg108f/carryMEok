@@ -36,7 +36,16 @@ public enum SecondLines {
     ///
     /// Returns the lines with `secondary` filled in, and whether every verse paired line for line.
     public static func pairByStructure(_ lines: [SongLine], with text: String) -> (lines: [SongLine], exact: Bool) {
-        let primaryVerses = verses(of: lines.indices.filter { lines[$0].kind != .section }.map { ($0, lines[$0].stanzaBreakBefore) })
+        // Only lines from the lyrics take part: sung extras (e.g. an ad lib "rest, rest, rest")
+        // have no counterpart in the second text. A verse break on an extra moves to the next lyric line.
+        var primary: [(Int, Bool)] = []
+        var pendingBreak = false
+        for i in lines.indices where lines[i].kind != .section {
+            if lines[i].kind == .extra { pendingBreak = pendingBreak || lines[i].stanzaBreakBefore; continue }
+            primary.append((i, lines[i].stanzaBreakBefore || pendingBreak))
+            pendingBreak = false
+        }
+        let primaryVerses = verses(of: primary)
         let hint = LyricsHint(parsing: text)
         var secondTexts: [(String, Bool)] = []
         for case let .line(t, brk) in hint.entries { secondTexts.append((t, brk)) }

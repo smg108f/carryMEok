@@ -27,7 +27,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 20 | Linux support | L | Idea |
 | 21 | CD+G karaoke export | S–M | Low priority, ignore |
 | 22 | 3-2-1 countdown dots after instrumental gaps | S | Done |
-| 23 | Help menu content: tutorials and how-tos | M | Idea |
+| 23 | Help menu content: tutorials and how-tos | M | In progress: first three tutorials done |
 
 ## Details
 
@@ -226,7 +226,12 @@ one goes out. Shorter pauses get no dots. The timing comes from each line's star
 the speed and key controls and the A–B loop. The ASS export includes the dots too (a Countdown style
 above the lyric); turn them off in the export options.
 
-### 23. Help menu content: tutorials and how-tos (M) · Idea
+### 23. Help menu content: tutorials and how-tos (M) · In progress
+First batch done (2026-12-02), in `docs/tutorials/` and in the app's Help menu, shown offline in a Help window:
+Interface Walkthrough, Much Ado About Localization, Human Washing AI. They are drafts for smg108f to rewrite;
+passages marked "In smg108f's words" are theirs. Screenshots come from the snapshot tool
+(`--help-page` renders a tutorial itself). Still to come: how-tos for exports and the lyric video.
+
 Fill the Help menu with short guides written for SUNO makers who are new to lyric timing: a first-song
 walkthrough (choose vocals, paste lyrics, transcribe, fix, export), plus how-tos for each feature (second
 lines, speed and key, A–B loop, the key panel, countdown dots, the distributor check, and which export goes
