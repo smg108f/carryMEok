@@ -939,8 +939,9 @@ struct TealButtonStyle: ButtonStyle {
 /// Colors from the logo and banner. Each has a light-mode shade dark enough to read on white and a
 /// dark-mode shade light enough to read on black (all at least 4.5:1 as text).
 enum Brand {
-    /// The logo's "carry" pink (#FF81B5), for the line being sung. Light mode: #C42D78.
-    static let pink = adaptive(light: 0xC42D78, dark: 0xFF81B5)
+    /// Pink (#FF5EA1) for the line being sung. Light mode uses the same hue, deepened to
+    /// #E60060 so it reads on white (4.6:1; #FF5EA1 itself is only 2.9:1 there).
+    static let pink = adaptive(light: 0xE60060, dark: 0xFF5EA1)
     /// The logo's "ok" purple (#C7A1F4) family, the app accent. Light #7A45C8, dark #9A6BE0, so white
     /// text on a selection still reads.
     static let purple = adaptive(light: 0x7A45C8, dark: 0x9A6BE0)
