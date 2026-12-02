@@ -15,7 +15,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 8 | Record a take over the backing track | M | Low priority, ignore (standalone app) |
 | 9 | Lyric video timeline for DaVinci Resolve / Final Cut (FCPXML) | M | Done |
 | 10 | ASS karaoke (`\k`) export | S | Done |
-| 11 | Full-screen sing-along mode with mirror flip and countdown | S–M | Idea |
+| 11 | Full-screen sing-along on a second display, with teleprompter mirror flip | S–M | Low priority |
 | 12 | Duets and overlapping lines | M | Low priority |
 | 13 | Shift a section or the whole song | S | Low priority, ignore |
 | 14 | Second lines (transliteration or translation) and syllable timing | M | Second lines: Done. Syllables: low priority, ignore for now |
@@ -26,6 +26,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 19 | Windows support | L | Idea |
 | 20 | Linux support | L | Idea |
 | 21 | CD+G karaoke export | S–M | Low priority, ignore |
+| 22 | 3-2-1 countdown dots after instrumental gaps | S | Idea |
 
 ## Details
 
@@ -133,9 +134,11 @@ Advanced SubStation Alpha with per-word `\kf` timing, so each word fills in as i
 players and video tools (Aegisub, VLC, mpv, FFmpeg burn-in). Word-level, not syllable-level (see #14).
 Second lines show under each lyric in a smaller style, or replace it, following the export option.
 
-### 11. Full-screen sing-along mode with mirror flip and countdown (S–M)
-A large-type view for singing from across the room, with a mirrored option for teleprompter glass and a
-countdown into each verse.
+### 11. Full-screen sing-along on a second display, with teleprompter mirror flip (S–M) · Low priority
+A large-type view for singing from across the room or on a second screen, with a mirrored option for
+teleprompter glass. Kept low because it adds avoidable complexity: window and display management, and
+a second set of layout rules. The exports already feed dedicated teleprompter apps. The countdown into
+each verse is split out as #22.
 
 ### 12. Duets and overlapping lines (M) · Low priority
 Lines for different singers, including lines that overlap. Kept low because it complicates the UI a lot,
@@ -214,3 +217,9 @@ or similar), and nothing from Meta.
 ### 21. CD+G karaoke export (S–M) · Low priority, ignore
 CD+Graphics, the format of karaoke discs and the machines that play them. Nobody, including the author, is
 making CD+G discs anymore. Karaoke-tour album videos will come from the lyric video timeline export (#9).
+
+### 22. 3-2-1 countdown dots after instrumental gaps (S) · Idea
+When the next line follows a long instrumental gap (an intro, a solo, a break), show three dots that go
+out one by one as the entry gets close, so the singer knows exactly when to come back in. Common in
+karaoke. Only for gaps longer than a few seconds, so short pauses stay clean. It could also be added to
+the ASS export.
