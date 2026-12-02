@@ -10,7 +10,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 3 | Key change and finer speed steps | S | Idea |
 | 4 | Import LRC / SRT / VTT / TTML | S–M | Done |
 | 5 | TTML export with an Apple-style lint | S–M | Idea |
-| 6 | On-device stem separation | L | Idea |
+| 6 | On-device stem separation | L | Out of scope (possible separate app) |
 | 7 | Pitch guide from the lead vocal, plus UltraStar and MIDI export | M–L | Idea |
 | 8 | Record a take over the backing track | M | Idea |
 | 9 | Render a lyric / karaoke video (MP4) | M–L | Idea |
@@ -45,10 +45,15 @@ Importing over existing lines can be undone.
 Export TTML for distributors and Apple Music-style time-synced lyrics, with checks for common rejection
 reasons (line length, gaps, overlaps, section and background-vocal markup).
 
-### 6. On-device stem separation (L)
+### 6. On-device stem separation (L) · Out of scope
 Split a full mix into vocals and instrumental inside the app, so a backing track is always available.
-Must stay local. Avoid Meta's Demucs; consider Open-Unmix, Spleeter or an MDX / RoFormer model
-converted to Core ML.
+
+Not a feature for carryMEok. Many other tools already attempt it, and for SUNO songs it is the wrong
+approach anyway. A SUNO song is synthesized whole, so a "stem" pulled from it is only an inference of a
+stem, and MIDI notes pulled from it may never have been there. A better tool would infer a prompt that can
+generate MIDI that fits that space, and would also need to replace some sounds with synthesized samples,
+since they may not come from any namable instrument. That is its own app, which may or may not get made
+someday. For now, use the stems SUNO or a DAW provides as the backing track.
 
 ### 7. Pitch guide from the lead vocal, plus UltraStar and MIDI export (M–L)
 Track the melody of the lead vocal and show it as a pitch line to sing against; export as an UltraStar
