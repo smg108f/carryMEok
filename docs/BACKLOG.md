@@ -11,7 +11,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 4 | Import LRC / SRT / VTT / TTML | S–M | Done |
 | 5 | TTML export with an Apple-style lint | S–M | Idea |
 | 6 | On-device stem separation | L | Out of scope (possible separate app) |
-| 7 | Pitch guide from the lead vocal, plus UltraStar and MIDI export | M–L | Idea |
+| 7 | Pitch guide from the lead vocal, plus UltraStar and MIDI export | M–L | Low priority, ignore |
 | 8 | Record a take over the backing track | M | Idea |
 | 9 | Render a lyric / karaoke video (MP4) | M–L | Idea |
 | 10 | ASS karaoke (`\k`) export | S | Idea |
@@ -20,6 +20,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 13 | Shift a section or the whole song | S | Low priority, ignore |
 | 14 | Second lines (transliteration or translation) and syllable timing | M | Second lines: Done. Syllables: low priority, ignore for now |
 | 15 | Improve A–B loop UI/UX | S–M | Low priority |
+| 16 | Track the vocal's musical notes (a reference for a pitch meter) | M | Low priority, ignore |
 
 ## Details
 
@@ -71,9 +72,21 @@ generate MIDI that fits that space, and would also need to replace some sounds w
 since they may not come from any namable instrument. That is its own app, which may or may not get made
 someday. For now, use the stems SUNO or a DAW provides as the backing track.
 
-### 7. Pitch guide from the lead vocal, plus UltraStar and MIDI export (M–L)
-Track the melody of the lead vocal and show it as a pitch line to sing against; export as an UltraStar
-song file or MIDI.
+### 7. Pitch guide from the lead vocal, plus UltraStar and MIDI export (M–L) · Low priority, ignore
+Track the melody of the lead vocal and show it as a pitch line to sing against, with your own pitch from
+the mic drawn on top; export as an UltraStar song file or MIDI.
+
+Kept out on purpose. carryMEok exists to help you humanize a machine-made demo, which means learning to
+love what makes a voice human: vocal cords detune to move between pitches, and emotion shapes the waver
+between high and low. Melodyne could make every note pitch perfect, and a game could score how well you
+mimic the rises, falls and effects of better singers, but that won't reclaim the song as yours. It just
+reminds you that a machine is grading your singing. It's healthier to sing however you want. If you're not
+sure what you want, loop a section (#2) and sing it different ways to comp together, or put your producer
+hat on after recording and decide what the vocal needs to sit in the mix.
+
+A pitch meter makes sense in a karaoke game, where you're imitating someone else's performance in front of
+an audience. It also assumes the notes are already decided, which isn't true of your own song while you're
+still finding it.
 
 ### 8. Record a take over the backing track (M)
 Record your voice while the backing plays and the lyrics scroll, to try a take before moving to the DAW.
@@ -127,3 +140,13 @@ Revisit for a future karaoke-tour album.
 ### 15. Improve A–B loop UI/UX (S–M) · Low priority
 The A–B loop (#2) works but feels a little weird to use. There's no clear idea yet of what would make it
 better, so it stays as it is until real use suggests something. Kept low because the feature is there and works.
+
+### 16. Track the vocal's musical notes (M) · Low priority, ignore
+Turn the lead vocal into notes (pitch and length), the reference a pitch meter (#7) would compare against.
+Not needed, for the reasons in #7, and because most new vocalists can't read musical notation, so watching
+it would be distracting at best and demotivating at worst.
+
+A machine can sing with elite range and never needs a breath, so it can make lines no person could sing.
+People can copy the machine-impossible with studio tricks, but should ask themselves why they want to. A
+song might call for an extreme human trick, or something beyond human, but the song should explain why.
+"The sheet music told me to" isn't a compelling enough reason.
