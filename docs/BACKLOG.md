@@ -21,6 +21,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 14 | Second lines (transliteration or translation) and syllable timing | M | Second lines: Done. Syllables: low priority, ignore for now |
 | 15 | Improve A–B loop UI/UX | S–M | Low priority |
 | 16 | Track the vocal's musical notes (a reference for a pitch meter) | M | Low priority, ignore |
+| 17 | Chord detection | M | Low priority, ignore (belongs in a stem separator) |
 
 ## Details
 
@@ -150,3 +151,13 @@ A machine can sing with elite range and never needs a breath, so it can make lin
 People can copy the machine-impossible with studio tricks, but should ask themselves why they want to. A
 song might call for an extreme human trick, or something beyond human, but the song should explain why.
 "The sheet music told me to" isn't a compelling enough reason.
+
+### 17. Chord detection (M) · Low priority, ignore
+Show the chords of the song, the way some karaoke and practice apps do.
+
+Not for carryMEok. Part of what SUNO offers with its synthesized sound is complex style mashups and genre
+exploration. Classic singer-songwriter music works well as piano or guitar chord progressions, but
+emo-glitch-gothic, chiptune-trap or acid-dungeon-synth don't. Many, if not most, SUNO users can't play
+piano or guitar, and plenty of producers can't either. Telling people "these are the chords you should use"
+helps them less than letting them fiddle with the MIDI and samples they can find. Chord detection belongs in
+a stem separator (see #6), not in this app.
