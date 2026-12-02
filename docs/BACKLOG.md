@@ -17,8 +17,8 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 10 | ASS karaoke (`\k`) export | S | Idea |
 | 11 | Full-screen sing-along mode with mirror flip and countdown | S–M | Idea |
 | 12 | Duets and overlapping lines | M | Low priority |
-| 13 | Shift a section or the whole song | S | Idea |
-| 14 | Translation lines and syllable timing | M | Translation: declined. Syllables: low priority, ignore for now |
+| 13 | Shift a section or the whole song | S | Low priority, ignore |
+| 14 | Second lines (transliteration or translation) and syllable timing | M | Second lines: Done. Syllables: low priority, ignore for now |
 
 ## Details
 
@@ -73,15 +73,32 @@ Lines for different singers, including lines that overlap. Kept low because it c
 and stacking and varying your own voice in a DAW is part of the human craft this tool is meant to support.
 Revisit if SUNO adds better controls for generating duets.
 
-### 13. Shift a section or the whole song (S)
+### 13. Shift a section or the whole song (S) · Low priority, ignore
 Move every line in a verse, or the whole song, earlier or later at once, for audio with a different
 intro length than the one transcribed.
 
-### 14. Translation lines and syllable timing (M)
-**Translation lines: declined.** A second line under each lyric with a translation (as some karaoke shows
-pair Japanese and English). For a lyricist who writes words for their meaning as much as their sound,
-forcing a translation in feels paternal; listeners who understand the language can judge whether it makes
-sense.
+Kept low because the common case is not a trimmed intro. When SUNO generates a new cover or version of a
+song, everything lines up differently and it often brings new ad libs, intros or outros that weren't in
+the lyrics. That is effectively a new song, so transcribing it again and fixing it is easier than nudging
+it against the old timing. Trimming the start off audio that was already transcribed is the only case a
+shift would help, and per-line nudges cover that well enough for now.
+
+### 14. Second lines (transliteration or translation) and syllable timing (M)
+**Second lines: Done.** Each lyric line can carry a second line: a Latin transliteration of a non-Latin
+script, or a translation. (First declined as paternal; reconsidered, since it's the singer's own choice and
+transliterations help them sing lyrics in scripts they don't read fluently.)
+
+- Paste the second text into the Second lines box, or Load… a file. Plain text pairs by verse and row;
+  LRC, SRT, VTT or TTML pair by time.
+- When rows don't line up with the original, Pair > By Audio times the second text against what was
+  heard: the recognized words are romanized on-device (and for Arabic and Hebrew, which leave vowels out,
+  compared by consonants), so pairing follows the singing instead of the row order.
+- Fix stragglers by typing in each row's second line, or right-click > Move Second Lines Down/Up From Here.
+- Right-to-left scripts (Arabic, Hebrew…) are detected per line: they align right and lay out right to
+  left in the editor, the karaoke view and RTF/Word exports.
+- While playing, show both lines, the original only, or the second line only (⌥⌘L cycles).
+- Exports: second lines below each line (LRC repeats the timestamp, the usual way players carry
+  translations), instead of the original, or left out.
 
 **Syllable timing: low priority, ignore for now.** It suits English poorly and could confuse people.
 Revisit for a future karaoke-tour album.

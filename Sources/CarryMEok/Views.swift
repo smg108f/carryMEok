@@ -46,7 +46,7 @@ struct SetupPane: View {
                     TextEditor(text: $model.hintText)
                         .font(.system(.body, design: .monospaced))
                         .scrollContentBackground(.hidden)
-                        .frame(minHeight: 160)
+                        .frame(minHeight: 120)
                         .overlay(alignment: .topLeading) {
                             if model.hintText.isEmpty {
                                 Text("Optional: paste the lyrics here. Use [verse], [chorus]… markers and blank lines between verses. Without lyrics, lines come from what was heard.")
@@ -71,6 +71,8 @@ struct SetupPane: View {
             } label: {
                 Text("Lyrics hint")
             }
+
+            SecondLinesBox(model: model)
 
             GroupBox("Engine") {
                 EnginePicker(model: model).padding(4)
@@ -230,7 +232,7 @@ struct EditorPane: View {
     var body: some View {
         VStack(spacing: 0) {
             KaraokeView(model: model)
-                .frame(height: 150)
+                .frame(height: 170)
             Divider()
             TransportBar(model: model, player: model.player)
             TimelineView(model: model, player: model.player)
@@ -269,19 +271,61 @@ struct KaraokeView: View {
             return sung.first { lines[$0].start > t }.map { lines[$0] }
         }()
 
-        VStack(spacing: 8) {
-            Text(prev?.text ?? " ").font(.title3).foregroundStyle(.tertiary).lineLimit(1)
+        let mode = model.lineDisplay
+        VStack(spacing: 6) {
+            Text(prev.map { shown($0, mode) } ?? " ").font(.title3).foregroundStyle(.tertiary).lineLimit(1)
             if let idx {
-                wordsText(lines[idx], t: t).font(.system(size: 30, weight: .semibold)).lineLimit(2)
-                    .multilineTextAlignment(.center)
+                let line = lines[idx]
+                let second = line.secondary.flatMap { $0.isEmpty ? nil : $0 }
+                if mode == .second, let second {
+                    spreadText(second, line: line, t: t).font(.system(size: 30, weight: .semibold)).lineLimit(2)
+                        .multilineTextAlignment(.center)
+                } else {
+                    wordsText(line, t: t).font(.system(size: mode == .both && second != nil ? 26 : 30, weight: .semibold))
+                        .lineLimit(2).multilineTextAlignment(.center)
+                    if mode == .both, let second {
+                        spreadText(second, line: line, t: t).font(.system(size: 19)).lineLimit(1)
+                            .multilineTextAlignment(.center)
+                    }
+                }
             } else {
                 Text(lines.isEmpty ? " " : "♪").font(.system(size: 30)).foregroundStyle(.secondary)
             }
-            Text(next?.text ?? " ").font(.title3).foregroundStyle(.secondary).lineLimit(1)
+            Text(next.map { shown($0, mode) } ?? " ").font(.title3).foregroundStyle(.secondary).lineLimit(1)
         }
         .padding(.horizontal)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.background.secondary)
+    }
+
+    /// The text of a neighbouring line in the chosen display mode.
+    func shown(_ line: SongLine, _ mode: LineDisplay) -> String {
+        guard let s = line.secondary, !s.isEmpty else { return line.text }
+        switch mode {
+        case .original: return line.text
+        case .second: return s
+        case .both: return "\(line.text)  ·  \(s)"
+        }
+    }
+
+    /// A second line lit up word by word as the line goes by. It has no word times of its own,
+    /// so its words are spread over the line by length. Right-to-left text stays in logical order
+    /// and the text system lays it out right to left.
+    func spreadText(_ text: String, line: SongLine, t: Double) -> Text {
+        let words = text.split(separator: " ").map(String.init)
+        let progress = line.end > line.start ? (t - line.start) / (line.end - line.start) : 1
+        let total = Double(words.reduce(0) { $0 + $1.count + 1 })
+        var done = 0.0
+        var result = AttributedString()
+        for (i, w) in words.enumerated() {
+            let lit = done / max(total, 1) <= progress
+            done += Double(w.count + 1)
+            var piece = AttributedString(w)
+            piece.foregroundColor = lit ? Color.accentColor : Color.primary.opacity(0.55)
+            result += piece
+            if i + 1 < words.count { result += AttributedString(" ") }
+        }
+        return Text(result)
     }
 
     func wordsText(_ line: SongLine, t: Double) -> Text {
@@ -328,6 +372,13 @@ struct TransportBar: View {
                 Toggle(isOn: $player.backingMuted) { Image(systemName: player.backingMuted ? "speaker.slash.fill" : "pianokeys") }
                     .toggleStyle(.button)
                     .help(player.backingMuted ? "Unmute backing track (⌥⌘B)" : "Mute backing track (⌥⌘B)")
+            }
+            if model.hasSecondLines {
+                Picker("Show", selection: Bindable(model).lineDisplay) {
+                    ForEach(LineDisplay.allCases) { Text($0.title).tag($0) }
+                }
+                .labelsHidden().fixedSize()
+                .help("Show the original lines, the second lines (transliteration or translation), or both (⌥⌘L)")
             }
             Toggle("Follow", isOn: Bindable(model).followPlayback).toggleStyle(.checkbox)
                 .help("Scroll the list to the line being sung")
@@ -416,6 +467,11 @@ struct LineMenu: View {
         Button("Split at Playhead") { model.splitAtPlayhead(id) }
         Button("Merge With Next Line") { model.mergeWithNext(id) }
         Button("Insert Line Below") { model.insertLine(after: id) }
+        if model.hasSecondLines {
+            Divider()
+            Button("Move Second Lines Down From Here") { model.shiftSecondLines(from: id, by: 1) }
+            Button("Move Second Lines Up From Here") { model.shiftSecondLines(from: id, by: -1) }
+        }
         Divider()
         Button("Delete Line", role: .destructive) { model.delete(id) }
     }
@@ -440,10 +496,21 @@ struct LineRow: View {
                     .buttonStyle(.borderless).help("Play from this line")
                 TimeField(value: line.start) { model.setStart(line.id, to: $0) }
                     .help("Start time. Right-click the line for more timing tools.")
-                TextField("Lyric", text: Binding(get: { line.text }, set: { v in model.editText(line.id, v) }))
-                    .textFieldStyle(.plain)
-                    .font(.system(size: 15, weight: isCurrent ? .semibold : .regular))
-                    .foregroundStyle(isCurrent ? Color.accentColor : .primary)
+                VStack(alignment: .leading, spacing: 1) {
+                    TextField("Lyric", text: Binding(get: { line.text }, set: { v in model.editText(line.id, v) }))
+                        .textFieldStyle(.plain)
+                        .font(.system(size: 15, weight: isCurrent ? .semibold : .regular))
+                        .foregroundStyle(isCurrent ? Color.accentColor : .primary)
+                        .scriptDirection(of: line.text)
+                    if model.hasSecondLines {
+                        TextField("Second line", text: Binding(get: { line.secondary ?? "" },
+                                                               set: { v in model.editSecondary(line.id, v) }))
+                            .textFieldStyle(.plain)
+                            .font(.system(size: 13))
+                            .foregroundStyle(.secondary)
+                            .scriptDirection(of: line.secondary ?? "")
+                    }
+                }
                 TimeField(value: line.end) { model.setEnd(line.id, to: $0) }
                     .foregroundStyle(.secondary)
                 Badge(line: line)
@@ -527,6 +594,9 @@ struct Toolbar: ToolbarContent {
                     Toggle("Show start times in scripts", isOn: $model.exportOptions.includeTimestamps)
                     Toggle("Leave out lines not heard", isOn: $model.exportOptions.skipUnheardLines)
                     Toggle("Word times in LRC", isOn: $model.exportOptions.lrcWordTimes)
+                    Picker("Second Lines", selection: $model.exportOptions.secondLines) {
+                        ForEach(SecondLineExport.allCases) { Text($0.title).tag($0) }
+                    }
                 }
             } label: {
                 Label("Export", systemImage: "square.and.arrow.up")
@@ -534,5 +604,55 @@ struct Toolbar: ToolbarContent {
             .disabled(model.project == nil)
             .help("Export for the Elgato Prompter, or as subtitles")
         }
+    }
+}
+
+// MARK: - Second lines
+
+/// A transliteration or translation to show under each line.
+struct SecondLinesBox: View {
+    @Bindable var model: AppModel
+
+    var body: some View {
+        GroupBox {
+            VStack(alignment: .leading, spacing: 6) {
+                TextEditor(text: $model.secondText)
+                    .font(.system(.body, design: .monospaced))
+                    .scrollContentBackground(.hidden)
+                    .frame(minHeight: 70)
+                    .overlay(alignment: .topLeading) {
+                        if model.secondText.isEmpty {
+                            Text("Optional: paste a transliteration or translation, with the same blank lines between verses. It shows under each line.")
+                                .foregroundStyle(.tertiary).padding(6).allowsHitTesting(false)
+                        }
+                    }
+                HStack {
+                    Button("Load…") { model.chooseSecondLines() }
+                        .help("Plain text pairs by rows; LRC, SRT, VTT or TTML pairs by time")
+                    Menu("Pair") {
+                        Button("By Rows") { model.pairSecondLinesByRows() }
+                        Button("By Audio") { model.pairSecondLinesByAudio() }
+                            .disabled(model.project?.recognized.isEmpty != false)
+                    }
+                    .fixedSize()
+                    .disabled(model.project == nil || model.secondText.isEmpty)
+                    .help("By Rows follows verses and rows. By Audio lines the second text up with what was heard, for rows that don't match.")
+                    Button("Clear") { model.clearSecondLines() }.disabled(!model.hasSecondLines)
+                }
+            }
+            .padding(4)
+        } label: {
+            Text("Second lines")
+        }
+    }
+}
+
+extension View {
+    /// Right-align Arabic, Hebrew and other right-to-left text. (The text system already lays each
+    /// line out in its own direction, so punctuation lands on the correct side.)
+    func scriptDirection(of text: String) -> some View {
+        let rtl = TextDirection.isRightToLeft(text)
+        return multilineTextAlignment(rtl ? .trailing : .leading)
+            .frame(maxWidth: .infinity, alignment: rtl ? .trailing : .leading)
     }
 }

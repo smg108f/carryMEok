@@ -44,10 +44,47 @@ public struct ExportOptions: Sendable {
     public var lrcWordTimes = false
     /// Font size for RTF/Word prompter scripts.
     public var fontSize: CGFloat = 36
+    /// What to do with second lines (transliterations or translations).
+    public var secondLines: SecondLineExport = .below
     public init() {}
 }
 
+/// How second lines (transliteration or translation) go into exports.
+public enum SecondLineExport: String, CaseIterable, Identifiable, Sendable {
+    /// Leave them out.
+    case off
+    /// Put each one on its own line under the original.
+    case below
+    /// Use the second line in place of the original (the original where a line has none).
+    case only
+
+    public var id: String { rawValue }
+    public var title: String {
+        switch self {
+        case .off: "Leave Out"
+        case .below: "Below Each Line"
+        case .only: "Instead of the Original"
+        }
+    }
+}
+
 public enum Exporter {
+    /// The text rows a line becomes, given the second-line option.
+    static func rows(_ line: SongLine, _ o: ExportOptions) -> [String] {
+        let second = line.secondary?.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard let second, !second.isEmpty else { return [line.text] }
+        switch o.secondLines {
+        case .off: return [line.text]
+        case .below: return [line.text, second]
+        case .only: return [second]
+        }
+    }
+
+    /// True when the export shows the original text (so per-word timing still applies).
+    static func showsOriginal(_ line: SongLine, _ o: ExportOptions) -> Bool {
+        o.secondLines != .only || (line.secondary ?? "").trimmingCharacters(in: .whitespaces).isEmpty
+    }
+
     public static func data(for project: SongProject, format: ExportFormat, options: ExportOptions = .init()) throws -> Data {
         switch format {
         case .prompterText: return Data(prompterText(project, options).utf8)
@@ -96,7 +133,11 @@ public enum Exporter {
         blocks(project, o).map { b in
             var out: [String] = []
             if let h = b.heading { out.append("[\(h.uppercased())]") }
-            out += b.lines.map { prefix($0, o) + $0.text }
+            for line in b.lines {
+                let r = rows(line, o)
+                out.append(prefix(line, o) + r[0])
+                out += r.dropFirst()
+            }
             return out.joined(separator: "\n")
         }.joined(separator: "\n\n") + "\n"
     }
@@ -107,7 +148,11 @@ public enum Exporter {
             var parts: [String] = []
             if let h = b.heading { parts.append("**[\(h.uppercased())]**") }
             // Two trailing spaces keep each sung line on its own line in Markdown.
-            parts += b.lines.map { prefix($0, o) + $0.text + "  " }
+            for line in b.lines {
+                let r = rows(line, o)
+                parts.append(prefix(line, o) + r[0] + "  ")
+                parts += r.dropFirst().map { "*\($0)*  " }
+            }
             return parts.joined(separator: "\n")
         }.joined(separator: "\n\n")
         return out + "\n"
@@ -119,13 +164,23 @@ public enum Exporter {
         let para = NSMutableParagraphStyle()
         para.lineSpacing = o.fontSize * 0.25
         let doc = NSMutableAttributedString()
+        let rtlPara = para.mutableCopy() as! NSMutableParagraphStyle
+        rtlPara.baseWritingDirection = .rightToLeft
+        rtlPara.alignment = .right
         func add(_ s: String, _ font: NSFont, _ color: NSColor = .textColor) {
-            doc.append(NSAttributedString(string: s, attributes: [.font: font, .paragraphStyle: para, .foregroundColor: color]))
+            // Right-to-left scripts (Arabic, Hebrew…) get a right-to-left paragraph so they read and align correctly.
+            let style = TextDirection.isRightToLeft(s) ? rtlPara : para
+            doc.append(NSAttributedString(string: s, attributes: [.font: font, .paragraphStyle: style, .foregroundColor: color]))
         }
+        let second = NSFont.systemFont(ofSize: o.fontSize * 0.75)
         for (i, b) in blocks(project, o).enumerated() {
             if i > 0 { add("\n", body) }
             if let h = b.heading { add("[\(h.uppercased())]\n", head, .secondaryLabelColor) }
-            for line in b.lines { add(prefix(line, o) + line.text + "\n", body) }
+            for line in b.lines {
+                let r = rows(line, o)
+                add(prefix(line, o) + r[0] + "\n", body)
+                for extra in r.dropFirst() { add(extra + "\n", second, .secondaryLabelColor) }
+            }
         }
         let attrs: [NSAttributedString.DocumentAttributeKey: Any] = [.documentType: type, .title: project.title]
         return try doc.data(from: NSRange(location: 0, length: doc.length), documentAttributes: attrs)
@@ -153,13 +208,13 @@ public enum Exporter {
 
     public static func srt(_ project: SongProject, _ o: ExportOptions) -> String {
         cues(project, o).enumerated().map { i, l in
-            "\(i + 1)\n\(stamp(l.start, separator: ",")) --> \(stamp(l.end, separator: ","))\n\(l.text)\n"
+            "\(i + 1)\n\(stamp(l.start, separator: ",")) --> \(stamp(l.end, separator: ","))\n\(rows(l, o).joined(separator: "\n"))\n"
         }.joined(separator: "\n")
     }
 
     public static func vtt(_ project: SongProject, _ o: ExportOptions) -> String {
         "WEBVTT\n\n" + cues(project, o).map { l in
-            "\(stamp(l.start, separator: ".")) --> \(stamp(l.end, separator: "."))\n\(l.text)\n"
+            "\(stamp(l.start, separator: ".")) --> \(stamp(l.end, separator: "."))\n\(rows(l, o).joined(separator: "\n"))\n"
         }.joined(separator: "\n")
     }
 
@@ -174,12 +229,15 @@ public enum Exporter {
         out += "[re:CarryMEok]\n"
         let cues = cues(project, o)
         for (i, line) in cues.enumerated() {
-            if o.lrcWordTimes, !line.words.isEmpty {
+            let r = rows(line, o)
+            if o.lrcWordTimes, !line.words.isEmpty, showsOriginal(line, o) {
                 out += "[\(lrcStamp(line.start))]" + line.words.map { "<\(lrcStamp($0.start))>\($0.text)" }.joined(separator: " ")
                 out += " <\(lrcStamp(line.words.last!.end))>\n"
             } else {
-                out += "[\(lrcStamp(line.start))]\(line.text)\n"
+                out += "[\(lrcStamp(line.start))]\(r[0])\n"
             }
+            // A second line repeats the timestamp, the usual way LRC players carry translations.
+            for extra in r.dropFirst() { out += "[\(lrcStamp(line.start))]\(extra)\n" }
             // Blank the display during long gaps so old lines don't linger.
             let next = i + 1 < cues.count ? cues[i + 1].start : nil
             if let next, next - line.end > 4 { out += "[\(lrcStamp(line.end))]\n" }

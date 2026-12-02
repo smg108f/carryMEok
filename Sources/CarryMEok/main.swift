@@ -47,6 +47,9 @@ struct CarryMEokApp: App {
                     .keyboardShortcut("b", modifiers: [.command, .option])
                     .disabled(!model.player.hasBacking)
                 Button("Choose Backing Track…") { model.chooseBacking() }
+                Button("Show: \(model.lineDisplay.next.title)") { model.lineDisplay = model.lineDisplay.next }
+                    .keyboardShortcut("l", modifiers: [.command, .option])
+                    .disabled(!model.hasSecondLines)
                 Divider()
                 Button("Start Selected Line at Playhead, Select Next") { model.stampSelected() }
                     .keyboardShortcut("t", modifiers: .command)

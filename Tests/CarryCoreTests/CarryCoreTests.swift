@@ -306,3 +306,106 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(text == "hello there friend\nhow are you\n\nsing it loud\n")
     }
 }
+
+@Suite struct SecondLineTests {
+    /// Two verses: two lines then one line, one second apart.
+    func song() -> [SongLine] {
+        [SongLine(kind: .section, text: "verse"),
+         SongLine(text: "حبيبي يا", start: 1, end: 2),
+         SongLine(text: "يا نور العين", start: 3, end: 4),
+         SongLine(text: "أنا هنا", start: 6, end: 7, stanzaBreakBefore: true)]
+    }
+
+    @Test func rightToLeftDetection() {
+        #expect(TextDirection.isRightToLeft("حبيبي"))
+        #expect(TextDirection.isRightToLeft("(1:05) שלום"))
+        #expect(!TextDirection.isRightToLeft("habibi ya"))
+        #expect(!TextDirection.isRightToLeft("12 — ok"))
+        #expect(TextDirection.isNonLatin("こんにちは") && !TextDirection.isNonLatin("Ça va, señor"))
+    }
+
+    @Test func pairsRowByRowWhenVersesMatch() {
+        let (lines, exact) = SecondLines.pairByStructure(song(), with: "[verse]\nhabibi ya\nya nour el ain\n\nana hena\n")
+        #expect(exact)
+        #expect(lines.map(\.secondary) == [nil, "habibi ya", "ya nour el ain", "ana hena"])
+    }
+
+    @Test func pairsByPositionWhenRowsDiffer() {
+        // The transliteration put the first verse on one row.
+        let (lines, exact) = SecondLines.pairByStructure(song(), with: "habibi ya / ya nour el ain\n\nana hena")
+        #expect(!exact)
+        #expect(lines[3].secondary == "ana hena")
+        #expect(lines[1].secondary != nil || lines[2].secondary != nil)
+        // Three rows into two lines: nothing is dropped.
+        let (merged, _) = SecondLines.pairByStructure(Array(song()[1...2]), with: "one\ntwo\nthree")
+        #expect(merged.compactMap(\.secondary).joined(separator: " / ") == "one / two / three")
+    }
+
+    @Test func pairsByTime() {
+        let lines = SecondLines.pairByTime(song(), with: [("habibi", 1.1, 1.5), ("ya", 1.6, 1.9), ("ya nour el ain", 3, 4), ("ana hena", 6.2, 6.8)])
+        #expect(lines.map(\.secondary) == [nil, "habibi ya", "ya nour el ain", "ana hena"])
+    }
+
+    @Test func shiftingFixesOffByOne() {
+        var lines = song()
+        lines[1].secondary = "ya nour el ain"; lines[2].secondary = "ana hena"
+        lines = SecondLines.shift(lines, from: 1, by: 1)
+        #expect(lines.map(\.secondary) == [nil, nil, "ya nour el ain", "ana hena"])
+        lines = SecondLines.shift(lines, from: 2, by: -1)
+        #expect(lines.map(\.secondary) == [nil, "ya nour el ain", "ana hena", nil])
+    }
+
+    @Test func pairsByAudioThroughRomanizedWords() {
+        // Recognized Arabic, romanized on-device, lines up with a Latin transliteration whose
+        // rows don't match the original's (two original lines are one transliterated row).
+        let lines = [SongLine(text: "مرحبا", start: 1, end: 1.5), SongLine(text: "سلام", start: 2, end: 2.5)]
+        let rec = [TimedWord(text: "مرحبا", start: 1, end: 1.5), TimedWord(text: "سلام", start: 2, end: 2.5)]
+        #expect(SecondLines.romanize("سلام").hasPrefix("s"))
+        let romanized = rec.map { SecondLines.romanize($0.text) }.joined(separator: "\n")
+        let result = SecondLines.pairByAudio(lines, with: romanized, recognized: rec, duration: 3)
+        #expect(result != nil && result!.heardShare > 0.9)
+        #expect(result!.lines.map(\.secondary) == romanized.split(separator: "\n").map(String.init))
+    }
+
+    @Test func arabicMatchesASingersTransliteration() {
+        #expect(SecondLines.skeleton("habibi") == SecondLines.skeleton("hbyby"))
+        #expect(SecondLines.skeleton("nour") == SecondLines.skeleton("nwr"))
+        // The original has three lines; the transliteration has two rows that split differently.
+        let lines = [SongLine(text: "حبيبي يا", start: 1, end: 2),
+                     SongLine(text: "نور العين", start: 2.2, end: 3.2),
+                     SongLine(text: "أنا هنا", start: 4, end: 5)]
+        let rec = heard("حبيبي يا نور العين", from: 1) + heard("أنا هنا", from: 4)
+        let result = SecondLines.pairByAudio(lines, with: "habibi ya nour el ain\nana hena", recognized: rec, duration: 6)!
+        #expect(result.lines[0].secondary == "habibi ya nour el ain")
+        #expect(result.lines[2].secondary == "ana hena")
+        #expect(result.heardShare > 0.6)
+    }
+
+    @Test func carriedOverWhenLinesAreRebuilt() {
+        var old = song(); old[1].secondary = "habibi ya"
+        let rebuilt = song().map { l -> SongLine in var c = l; c.id = UUID(); return c }
+        #expect(SecondLines.carryOver(from: old, to: rebuilt)[1].secondary == "habibi ya")
+    }
+
+    @Test func exportsBelowOnlyOrOff() {
+        var p = SongProject(title: "t", lines: song(), duration: 10)
+        p.lines[1].secondary = "habibi ya"
+        var o = ExportOptions()
+        #expect(Exporter.prompterText(p, o).contains("حبيبي يا\nhabibi ya\n"))
+        #expect(Exporter.srt(p, o).contains("حبيبي يا\nhabibi ya\n"))
+        #expect(Exporter.lrc(p, o).contains("[00:01.00]حبيبي يا\n[00:01.00]habibi ya\n"))
+        o.secondLines = .only
+        let only = Exporter.prompterText(p, o)
+        #expect(only.contains("habibi ya") && !only.contains("حبيبي يا") && only.contains("أنا هنا"))
+        o.secondLines = .off
+        #expect(!Exporter.vtt(p, o).contains("habibi"))
+    }
+
+    @Test func secondLinesSurviveSaving() throws {
+        var p = SongProject(title: "t", lines: song())
+        p.lines[2].secondary = "ya nour el ain"
+        p.secondLyrics = "ya nour el ain"
+        let back = try Exporter.loadProject(Exporter.projectJSON(p))
+        #expect(back.lines[2].secondary == "ya nour el ain" && back.secondLyrics == "ya nour el ain")
+    }
+}

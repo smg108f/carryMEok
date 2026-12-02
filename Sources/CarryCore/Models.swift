@@ -40,6 +40,9 @@ public struct SongLine: Codable, Hashable, Identifiable, Sendable {
     public var stanzaBreakBefore: Bool
     /// The section this line belongs to, e.g. "intro", if the lyrics had markers.
     public var section: String?
+    /// An optional second line shown with this one: a transliteration (e.g. Latin letters for
+    /// Arabic or Japanese) or a translation. Nil when there is none.
+    public var secondary: String?
 
     public enum Kind: String, Codable, Sendable {
         /// A line from the lyrics hint (or from the transcript when there was no hint).
@@ -135,6 +138,8 @@ public struct SongProject: Codable, Sendable {
     /// The Whisper model variant, when `engine` is `.whisper`.
     public var whisperModel: String?
     public var lyricsHint: String
+    /// The second lyrics text (transliteration or translation) the second lines came from, if any.
+    public var secondLyrics: String?
     public var lines: [SongLine]
     /// What the recognizer heard, untouched, so alignment can be re-run after editing the hint.
     public var recognized: [TimedWord]

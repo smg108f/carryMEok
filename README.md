@@ -26,11 +26,13 @@ mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audi
    playhead, nudge it, split it at the playhead, merge it with the next one, insert or delete lines.
    ⌘T sets the selected line's start to the playhead and moves to the next line, so you can tap along with the song.
    ⌘Z / ⇧⌘Z undo and redo any of these edits.
-6. **Export.**
+6. **Optionally add second lines:** a Latin transliteration of Arabic, Japanese, Hebrew… or a translation. See
+   [Second lines](#second-lines).
+7. **Export.**
 
 | Export | For |
 | --- | --- |
-| Plain text `.txt`, Rich Text `.rtf`, Word `.docx`, Markdown `.md` | Elgato Prompter scripts (optionally with `[SECTION]` headings and `(m:ss)` start times) |
+| Plain text `.txt`, Rich Text `.rtf`, Word `.docx`, Markdown `.md` | Elgato Prompter scripts (optionally with `[SECTION]` headings, `(m:ss)` start times and second lines) |
 | SubRip `.srt`, WebVTT `.vtt` | Subtitles for video editors and players |
 | `.lrc` (optionally with per-word times) | Karaoke and music players |
 | `.carryme` | The project itself (JSON), to come back and keep editing |
@@ -38,6 +40,24 @@ mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audi
 Already have timed lyrics from somewhere else? **Import** LRC, SRT, WebVTT or TTML (File > Import Timed Lyrics…,
 ⇧⌘I, or drop the file on the window) to check and fix them against the audio. Word timings and TTML song parts
 come along.
+
+### Second lines
+
+Each line can carry a second line under it, such as the Latin transliteration of a song in a script you don't
+read fluently, or a translation.
+
+- **Paste or load it** in the Second lines box. Plain text pairs with the lines verse by verse and row by row.
+  A timed file (LRC, SRT, VTT, TTML) pairs by time.
+- **Rows don't line up?** Use Pair > By Audio. It romanizes what was heard (on-device) and lines your
+  transliteration up with it, so the pairing follows the singing rather than the row order. For Arabic and Hebrew,
+  which are mostly written without vowels, it compares consonants, so "habibi" still matches.
+- **Fix stragglers** by typing in a row's second line, or right-click > Move Second Lines Down / Up From Here.
+- **Right-to-left scripts** (Arabic, Hebrew…) are detected line by line and shown right-aligned and right to left,
+  in the editor, while playing and in RTF/Word exports.
+- **While playing,** show both lines, the original only, or the second line only (picker in the transport bar,
+  or ⌥⌘L to cycle). The second line lights up as the line goes by.
+- **Exports** put second lines below each line, use them instead of the original, or leave them out (Export >
+  Options). In LRC a second line repeats the timestamp, the usual way players carry translations.
 
 ### About the Elgato Prompter
 
@@ -167,6 +187,8 @@ made it repeat itself; your lyrics still shape the result through alignment. Whi
 - `Sources/CarryCore/Aligner.swift`: lines up the heard words with the lyric words (a fuzzy, word-level
   Needleman–Wunsch alignment that also handles "quick sands" vs "quicksands"). Lyric words that line up take the
   heard times; the rest are estimated from their neighbours; sung phrases not in the lyrics become extra lines.
+- `Sources/CarryCore/SecondLines.swift`: pairing second lines by rows, by time, or by audio (romanized
+  recognized words), and right-to-left detection.
 - `Sources/CarryCore/Exporters.swift`: the export formats.
 - `Sources/CarryMEok`: the SwiftUI app. `Sources/carryme`: the command-line tool.
 

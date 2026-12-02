@@ -19,6 +19,12 @@ final class AppModel {
     var audioURL: URL?
     var backingURL: URL?
     var hintText = ""
+    /// A second lyrics text (transliteration or translation) to pair with the lines.
+    var secondText = ""
+    /// Which lines to show while playing: the original, the second line, or both. Remembered.
+    var lineDisplay: LineDisplay = LineDisplay(rawValue: UserDefaults.standard.string(forKey: "lineDisplay") ?? "") ?? .both {
+        didSet { UserDefaults.standard.set(lineDisplay.rawValue, forKey: "lineDisplay") }
+    }
     /// The speech engine; remembered between launches.
     var engine: Engine = Engine(rawValue: UserDefaults.standard.string(forKey: "engine") ?? "") ?? .apple {
         didSet { UserDefaults.standard.set(engine.rawValue, forKey: "engine") }
@@ -206,6 +212,7 @@ final class AppModel {
             history.clear()
             projectURL = url
             hintText = p.lyricsHint
+            secondText = p.secondLyrics ?? ""
             engine = p.engine ?? .apple
             localeTag = p.localeIdentifier
             if let m = p.whisperModel { whisperModel = m }
@@ -237,6 +244,7 @@ final class AppModel {
         }
         guard let url else { return }
         p.lyricsHint = hintText
+        p.secondLyrics = secondText.isEmpty ? nil : secondText
         if let audioURL { p.audioPath = audioURL.path }
         p.backingPath = backingURL?.path
         p = p.relativized(to: url.deletingLastPathComponent())
@@ -288,6 +296,8 @@ final class AppModel {
                     Task { @MainActor in self.show(progress) }
                 }
                 p.backingPath = backingURL?.path
+                if let old = project?.lines { p.lines = SecondLines.carryOver(from: old, to: p.lines) }
+                p.secondLyrics = secondText.isEmpty ? nil : secondText
                 project = p
                 history.clear()
                 report = rep?.description ?? "No lyrics hint: lines come straight from what was heard."
@@ -312,7 +322,7 @@ final class AppModel {
             report = "No lyrics hint: lines come straight from what was heard."
         } else {
             let (lines, rep) = Aligner.align(hint: hint, recognized: p.recognized, duration: p.duration)
-            p.lines = lines
+            p.lines = SecondLines.carryOver(from: p.lines, to: lines)
             report = rep.description
         }
         checkpoint("Re-align")
@@ -404,6 +414,89 @@ final class AppModel {
         update(id, name: "Typing", key: "text:\(id)") { $0.setText(text) }
     }
 
+    // MARK: Second lines (transliteration or translation)
+
+    /// True when the lines have second lines, or a second text is waiting to be paired.
+    var hasSecondLines: Bool {
+        !secondText.isEmpty || project?.lines.contains { $0.secondary != nil } == true
+    }
+
+    func editSecondary(_ id: SongLine.ID, _ text: String) {
+        update(id, name: "Typing", key: "second:\(id)") { $0.secondary = text.isEmpty ? nil : text }
+    }
+
+    private func setLines(_ lines: [SongLine], name: String) {
+        guard project != nil else { return }
+        checkpoint(name)
+        project!.lines = lines
+        project!.secondLyrics = secondText.isEmpty ? nil : secondText
+        isDirty = true
+    }
+
+    /// Pair the second text with the lines by verse and row.
+    func pairSecondLinesByRows() {
+        guard let lines = project?.lines, !secondText.isEmpty else { return }
+        let (paired, exact) = SecondLines.pairByStructure(lines, with: secondText)
+        setLines(paired, name: "Pair Second Lines")
+        report = exact ? "Second lines paired row by row."
+            : "The second text has a different number of verses or rows, so some rows were paired by position. Check them, or try Pair by Audio."
+    }
+
+    /// Time the second text against what was heard, then pair by time.
+    func pairSecondLinesByAudio() {
+        guard let p = project, !secondText.isEmpty else { return }
+        guard let result = SecondLines.pairByAudio(p.lines, with: secondText, recognized: p.recognized,
+                                                   duration: max(p.duration, player.duration)) else {
+            report = "Pair by Audio needs a transcription first."
+            return
+        }
+        let (paired, share) = result
+        setLines(paired, name: "Pair Second Lines")
+        let pct = Int((share * 100).rounded())
+        report = "Second lines paired by audio (\(pct)% of their words matched what was heard)."
+            + (share < 0.4 ? " That's low, so Pair by Rows may work better." : "")
+    }
+
+    func chooseSecondLines() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.plainText, .text] + (["md"] + Importer.fileExtensions).compactMap { UTType(filenameExtension: $0) }
+        panel.message = "Choose a transliteration or translation: plain text, or timed lyrics (LRC, SRT, VTT, TTML)"
+        if let audioURL { panel.directoryURL = audioURL.deletingLastPathComponent() }
+        if panel.runModal() == .OK, let url = panel.url { loadSecondLines(url) }
+    }
+
+    /// Load second lines from a file. Timed files pair by time; plain text pairs by rows.
+    func loadSecondLines(_ url: URL) {
+        do {
+            if Importer.isTimedLyrics(url) {
+                let result = try Importer.load(url)
+                secondText = Importer.plainLyrics(result.lines)
+                guard let lines = project?.lines else { return }
+                let pieces = result.lines.filter { $0.kind != .section }.map { (text: $0.text, start: $0.start, end: $0.end) }
+                setLines(SecondLines.pairByTime(lines, with: pieces), name: "Load Second Lines")
+                report = "Second lines from \(url.lastPathComponent) paired by time."
+            } else {
+                secondText = try String(contentsOf: url, encoding: .utf8)
+                pairSecondLinesByRows()
+            }
+        } catch {
+            status = .failed("Couldn't read \(url.lastPathComponent): \(error.localizedDescription)")
+        }
+    }
+
+    func clearSecondLines() {
+        secondText = ""
+        guard var lines = project?.lines, lines.contains(where: { $0.secondary != nil }) else { return }
+        for i in lines.indices { lines[i].secondary = nil }
+        setLines(lines, name: "Clear Second Lines")
+    }
+
+    /// Move the second lines from this row on down or up one row, to fix an off-by-one pairing.
+    func shiftSecondLines(from id: SongLine.ID, by step: Int) {
+        guard let lines = project?.lines, let i = lines.firstIndex(where: { $0.id == id }) else { return }
+        setLines(SecondLines.shift(lines, from: i, by: step), name: "Move Second Lines")
+    }
+
     /// Set the selected line's start to the playhead and move to the next line. Handy for
     /// tapping along while the song plays.
     func stampSelected() {
@@ -485,5 +578,22 @@ final class AppModel {
         checkpoint("Split Line")
         project?.lines = lines
         isDirty = true
+    }
+}
+
+/// Which lines the karaoke view shows while playing.
+enum LineDisplay: String, CaseIterable, Identifiable {
+    case both, original, second
+    var id: String { rawValue }
+    var title: String {
+        switch self {
+        case .both: "Both Lines"
+        case .original: "Original Only"
+        case .second: "Second Line Only"
+        }
+    }
+    var next: LineDisplay {
+        let all = Self.allCases
+        return all[(all.firstIndex(of: self)! + 1) % all.count]
     }
 }
