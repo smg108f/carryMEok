@@ -1,4 +1,4 @@
-![carryMEok banner: a cartoon singer with an "ok" pill on her tongue](docs/banner.jpg)
+![carryMEok banner: an anime singer with a purple "ok" pill on her tongue and a "human advisory" label](docs/banner.jpg)
 
 # carryMEok
 
