@@ -389,6 +389,40 @@ final class AppModel {
         player.play()
     }
 
+    // MARK: A–B loop
+
+    /// The stretch a line covers when looped: a quarter second of lead-in, a little after.
+    private func loopSpan(_ line: SongLine) -> ClosedRange<Double> {
+        max(line.start - 0.25, 0)...min(max(line.end + 0.3, line.start + 0.5), max(player.duration, line.end))
+    }
+
+    /// Loop one line, and start playing it.
+    func loopLine(_ id: SongLine.ID) {
+        guard let line = project?.lines.first(where: { $0.id == id && $0.kind != .section }) else { return }
+        player.loop = loopSpan(line)
+        player.seek(to: player.loop!.lowerBound)
+        if !player.isPlaying { player.play() }
+    }
+
+    /// Grow (or start) the loop so it covers this line too, for looping several lines.
+    func extendLoop(to id: SongLine.ID) {
+        guard let line = project?.lines.first(where: { $0.id == id && $0.kind != .section }) else { return }
+        let span = loopSpan(line)
+        guard let loop = player.loop else { return loopLine(id) }
+        player.loop = min(loop.lowerBound, span.lowerBound)...max(loop.upperBound, span.upperBound)
+    }
+
+    /// Loop the selected line (or the one playing), or stop looping if a loop is set.
+    func toggleLoop() {
+        if player.loop != nil { player.loop = nil; return }
+        let i = selectedIndex ?? lineIndex(at: player.currentTime)
+        if let i, let line = project?.lines[i] { loopLine(line.id) }
+        else if player.duration > 0 {
+            // No lines yet: loop the next 10 seconds.
+            player.setLoop(start: player.currentTime, end: player.currentTime + 10)
+        }
+    }
+
     // MARK: Undo
 
     /// Remember the lines as they are, before an edit. Same-key edits in quick succession

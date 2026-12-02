@@ -30,6 +30,9 @@ enum Snapshot {
                 try? await Task.sleep(for: .milliseconds(200))
             }
             model.player.seek(to: at)
+            if let i = args.firstIndex(of: "--loop"), let a = Double(args[i + 1]), let b = Double(args[i + 2]) {
+                model.player.loop = a...b
+            }
             if let i = args.firstIndex(of: "--rate"), let r = Float(args[i + 1]) { model.player.rate = r }
             if let i = args.firstIndex(of: "--semitones"), let n = Int(args[i + 1]) { model.player.semitones = n }
             if let i = args.firstIndex(of: "--play-seconds"), let secs = Double(args[i + 1]) {

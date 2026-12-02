@@ -44,6 +44,22 @@ final class Player {
     }
     static let semitoneRange = -12...12
 
+    /// A–B loop: while set, playback repeats this stretch of the song.
+    var loop: ClosedRange<Double>? {
+        didSet {
+            guard isPlaying else { return }
+            if let loop, !loop.contains(currentTime) { seek(to: loop.lowerBound) } else { seek(to: currentTime) }
+        }
+    }
+
+    /// Set the loop's start (A) or end (B), keeping the other end when there is one.
+    func setLoop(start: Double? = nil, end: Double? = nil) {
+        let a = start ?? loop?.lowerBound ?? 0
+        let b = end ?? loop?.upperBound ?? duration
+        let lo = max(min(a, b), 0), hi = min(max(a, b), duration)
+        loop = hi - lo >= 0.3 ? lo...hi : nil
+    }
+
     var vocalsMuted = false { didSet { vocals.node.volume = vocalsMuted ? 0 : 1 } }
     var backingMuted = false { didSet { backing.node.volume = backingMuted ? 0 : 1 } }
 
@@ -143,6 +159,7 @@ final class Player {
     func play() {
         guard isLoaded else { return }
         if currentTime >= duration - 0.05 { currentTime = 0 }
+        if let loop, !(loop.lowerBound..<loop.upperBound - 0.05).contains(currentTime) { currentTime = loop.lowerBound }
         startEngine()
         startAll(at: currentTime)
         isPlaying = true
@@ -184,7 +201,11 @@ final class Player {
             let sr = file.processingFormat.sampleRate
             let first = AVAudioFramePosition(t * sr)
             guard first < file.length - 256 else { continue }
-            track.node.scheduleSegment(file, startingFrame: first, frameCount: AVAudioFrameCount(file.length - first),
+            // Stop at the loop's end, so nothing past B is heard before jumping back.
+            var last = file.length
+            if let loop, t < loop.upperBound { last = min(last, AVAudioFramePosition(loop.upperBound * sr)) }
+            guard last > first else { continue }
+            track.node.scheduleSegment(file, startingFrame: first, frameCount: AVAudioFrameCount(last - first),
                                        at: nil, completionHandler: nil)
             track.node.play(at: when)
         }
@@ -222,7 +243,13 @@ final class Player {
             guard let p = position(of: track), p < track.duration else { return nil }
             return p
         }
-        if let lead = positions.max() {
+        if let loop, let lead = positions.max() ?? Optional(currentTime), lead >= loop.upperBound - 0.01,
+           segmentStart < loop.upperBound {
+            // Back to A.
+            stopNodes()
+            currentTime = loop.lowerBound
+            startAll(at: loop.lowerBound)
+        } else if let lead = positions.max() {
             currentTime = min(lead, duration)
         } else if currentTime > segmentStart + 0.2 || positions.isEmpty && engine.isRunning && currentTime >= duration - 0.1 {
             currentTime = duration

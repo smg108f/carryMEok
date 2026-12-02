@@ -45,6 +45,13 @@ struct CarryMEokApp: App {
                 Button("Faster") { model.player.changeRate(by: 1) }.keyboardShortcut("=", modifiers: [.command, .option])
                 Button("Normal Speed") { model.player.rate = 1 }.keyboardShortcut("0", modifiers: [.command, .option])
                 Divider()
+                Button(model.player.loop == nil ? "Loop Selected Line" : "Stop Looping") { model.toggleLoop() }
+                    .keyboardShortcut("l")
+                Button("Set Loop Start (A) at Playhead") { model.player.setLoop(start: model.player.currentTime) }
+                    .keyboardShortcut("a", modifiers: [.command, .control])
+                Button("Set Loop End (B) at Playhead") { model.player.setLoop(end: model.player.currentTime) }
+                    .keyboardShortcut("b", modifiers: [.command, .control])
+                Divider()
                 Button("Key Down a Semitone") { model.player.semitones -= 1 }.keyboardShortcut("[", modifiers: [.command, .option])
                 Button("Key Up a Semitone") { model.player.semitones += 1 }.keyboardShortcut("]", modifiers: [.command, .option])
                 Button("Original Key") { model.player.semitones = 0 }

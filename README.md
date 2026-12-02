@@ -22,7 +22,9 @@ mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audi
    sung, the list follows along, and a timeline shows every line as a block over the waveform so misplaced lines
    stand out. Change the speed from 0.5× to 2× in 0.05 steps without changing the pitch (⌥⌘- slower, ⌥⌘= faster, ⌥⌘0 normal), to practise a fast passage or try a slow song at a faster tempo. Change the key of playback up or down
    (⌥⌘[ / ⌥⌘], or the tuning-fork button) to fit your voice. The same panel shows the song's key and the lowest and
-   highest notes sung, before and after the change, and the key and scale to set in a live pitch-correction plugin. Mute the vocals (⌥⌘V) to sing over the backing track without the original voice, and mute the
+   highest notes sung, before and after the change, and the key and scale to set in a live pitch-correction plugin. Loop a
+   hard part: ⌘L loops the selected line, right-click > Extend Loop to This Line covers several lines, and shift-drag
+   on the timeline (or ⌃⌘A / ⌃⌘B at the playhead) marks any stretch. Mute the vocals (⌥⌘V) to sing over the backing track without the original voice, and mute the
    backing (⌥⌘B) on its own. Muted tracks keep playing silently, so they stay in sync when you unmute them.
 5. **Fix what's off.** Edit any line's text, type a new start/end time, or right-click a line to start/end it at the
    playhead, nudge it, split it at the playhead, merge it with the next one, insert or delete lines.

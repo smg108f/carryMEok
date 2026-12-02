@@ -363,6 +363,7 @@ struct TransportBar: View {
             Text(TimeFormat.clock(player.duration)).monospacedDigit().foregroundStyle(.secondary)
             SpeedControl(player: player)
             KeyControl(model: model, player: player)
+            LoopButton(model: model, player: player)
             Toggle(isOn: $player.vocalsMuted) { Image(systemName: player.vocalsMuted ? "mic.slash.fill" : "mic.fill") }
                 .toggleStyle(.button)
                 .help(player.vocalsMuted ? "Unmute vocals (⌥⌘V)" : "Mute vocals to sing along (⌥⌘V)")
@@ -414,13 +415,31 @@ struct TimelineView: View {
                     ctx.fill(Path(roundedRect: rect, cornerRadius: 2),
                              with: .color(color.opacity(line.id == model.selection ? 1 : 0.6)))
                 }
+                if let loop = player.loop {
+                    let x0 = CGFloat(loop.lowerBound / dur) * size.width
+                    let x1 = CGFloat(loop.upperBound / dur) * size.width
+                    ctx.fill(Path(CGRect(x: x0, y: 0, width: max(x1 - x0, 1), height: size.height)), with: .color(.yellow.opacity(0.15)))
+                    for x in [x0, x1] {
+                        ctx.fill(Path(CGRect(x: x - 1, y: 0, width: 2, height: size.height)), with: .color(.yellow.opacity(0.8)))
+                    }
+                    ctx.draw(Text("A").font(.caption2.bold()).foregroundColor(.yellow), at: CGPoint(x: x0 + 6, y: 7))
+                    ctx.draw(Text("B").font(.caption2.bold()).foregroundColor(.yellow), at: CGPoint(x: x1 - 6, y: 7))
+                }
                 let px = CGFloat(player.currentTime / dur) * size.width
                 ctx.fill(Path(CGRect(x: px - 0.75, y: 0, width: 1.5, height: size.height)), with: .color(.red))
             }
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0).onChanged { g in
-                player.seek(to: Double(min(max(g.location.x / w, 0), 1)) * dur)
+                let t = Double(min(max(g.location.x / w, 0), 1)) * dur
+                if NSEvent.modifierFlags.contains(.shift) {
+                    // Shift-drag marks a loop from where the drag started.
+                    let t0 = Double(min(max(g.startLocation.x / w, 0), 1)) * dur
+                    player.setLoop(start: t0, end: t)
+                } else {
+                    player.seek(to: t)
+                }
             })
+            .help("Click or drag to move the playhead. Shift-drag to mark a stretch to loop.")
             .frame(width: w, height: h)
         }
     }
@@ -456,6 +475,9 @@ struct LineMenu: View {
     let id: SongLine.ID
     var body: some View {
         Button("Play From Here") { model.play(line: id) }
+        Button("Loop This Line") { model.loopLine(id) }
+        Button("Extend Loop to This Line") { model.extendLoop(to: id) }
+            .disabled(model.player.loop == nil)
         Divider()
         Button("Start at Playhead") { model.setStart(id, to: model.player.currentTime) }
         Button("End at Playhead") { model.setEnd(id, to: model.player.currentTime) }
@@ -773,5 +795,27 @@ struct KeyPanel: View {
                 Text("Choose a vocals track to find its key and range.").foregroundStyle(.secondary)
             }
         }
+    }
+}
+
+/// Loop on or off, showing the looped stretch.
+struct LoopButton: View {
+    let model: AppModel
+    let player: Player
+
+    var body: some View {
+        Button { model.toggleLoop() } label: {
+            if let loop = player.loop {
+                Label("\(TimeFormat.clock(loop.lowerBound))–\(TimeFormat.clock(loop.upperBound))", systemImage: "repeat")
+                    .monospacedDigit()
+                    .foregroundStyle(.yellow)
+            } else {
+                Image(systemName: "repeat")
+            }
+        }
+        .buttonStyle(.borderless)
+        .help(player.loop == nil
+              ? "Loop the selected line (⌘L). Or right-click lines to loop several, shift-drag on the timeline, or set A and B at the playhead (⌃⌘A, ⌃⌘B)."
+              : "Stop looping (⌘L)")
     }
 }

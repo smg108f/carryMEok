@@ -6,7 +6,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | # | Feature | Size | Status |
 | --- | --- | --- | --- |
 | 1 | Undo / redo | S | Done |
-| 2 | A–B loop | S | Idea |
+| 2 | A–B loop | S | Done |
 | 3 | Key change, key detection and finer speed steps | S | Done |
 | 4 | Import LRC / SRT / VTT / TTML | S–M | Done |
 | 5 | TTML export with an Apple-style lint | S–M | Idea |
@@ -27,9 +27,12 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 tap-along (⌘T) and re-align. Quick typing in one line undoes as one step. In the lyrics hint box, ⌘Z
 undoes typing there.
 
-### 2. A–B loop (S)
-Mark a start and end point and loop that stretch while practising a hard line. Could also loop the
-selected line or verse.
+### 2. A–B loop (S) · Done
+Repeat a stretch while practising a hard part. Works with the speed and key controls.
+- ⌘L loops the selected line (or the one playing), with a quarter second of lead-in; ⌘L again stops.
+- Right-click > Loop This Line, then Extend Loop to This Line on another line to loop several lines.
+- Shift-drag on the timeline to mark any stretch, or set A and B at the playhead (⌃⌘A, ⌃⌘B).
+- The loop shows as a shaded A–B band on the timeline; the repeat button shows its times and turns it off.
 
 ### 3. Key change, key detection and finer speed steps (S) · Done
 **Speed: Done.** 0.5× to 2× in 0.05 steps, slower or faster, with the pitch unchanged. Tortoise and hare
