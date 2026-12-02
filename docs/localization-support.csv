@@ -1,288 +1,288 @@
-engine,language,code,english_name,model_download,expected_accuracy,google_translate,google_code,notes,as_of
-Apple,"Deutsch (German, de-AT)",de-AT,German,by macOS on first use (if not already installed),high,yes,de,estimate; not tested,2026-12-02
-Apple,"Deutsch (German, de-CH)",de-CH,German,by macOS on first use (if not already installed),high,yes,de,estimate; not tested,2026-12-02
-Apple,"Deutsch (German, de-DE)",de-DE,German,by macOS on first use (if not already installed),high,yes,de,estimate; not tested,2026-12-02
-Apple,English (en-AU),en-AU,English,by macOS on first use (if not already installed),high,yes,en,estimate; not tested,2026-12-02
-Apple,English (en-CA),en-CA,English,by macOS on first use (if not already installed),high,yes,en,estimate; not tested,2026-12-02
-Apple,English (en-GB),en-GB,English,by macOS on first use (if not already installed),high,yes,en,estimate; not tested,2026-12-02
-Apple,English (en-IE),en-IE,English,by macOS on first use (if not already installed),high,yes,en,estimate; not tested,2026-12-02
-Apple,English (en-IN),en-IN,English,by macOS on first use (if not already installed),high,yes,en,estimate; not tested,2026-12-02
-Apple,English (en-NZ),en-NZ,English,by macOS on first use (if not already installed),high,yes,en,estimate; not tested,2026-12-02
-Apple,English (en-SG),en-SG,English,by macOS on first use (if not already installed),high,yes,en,estimate; not tested,2026-12-02
-Apple,English (en-US),en-US,English,by macOS on first use (if not already installed),high,yes,en,tested on sung vocals: 98% of lyric words lined up,2026-12-02
-Apple,English (en-ZA),en-ZA,English,by macOS on first use (if not already installed),high,yes,en,estimate; not tested,2026-12-02
-Apple,"Español (Spanish, es-CL)",es-CL,Spanish,by macOS on first use (if not already installed),high,yes,es,estimate; not tested,2026-12-02
-Apple,"Español (Spanish, es-ES)",es-ES,Spanish,by macOS on first use (if not already installed),high,yes,es,estimate; not tested,2026-12-02
-Apple,"Español (Spanish, es-MX)",es-MX,Spanish,by macOS on first use (if not already installed),high,yes,es,estimate; not tested,2026-12-02
-Apple,"Español (Spanish, es-US)",es-US,Spanish,by macOS on first use (if not already installed),high,yes,es,estimate; not tested,2026-12-02
-Apple,"Français (French, fr-BE)",fr-BE,French,by macOS on first use (if not already installed),high,yes,fr,estimate; not tested,2026-12-02
-Apple,"Français (French, fr-CA)",fr-CA,French,by macOS on first use (if not already installed),high,yes,fr-CA,estimate; not tested,2026-12-02
-Apple,"Français (French, fr-CH)",fr-CH,French,by macOS on first use (if not already installed),high,yes,fr,estimate; not tested,2026-12-02
-Apple,"Français (French, fr-FR)",fr-FR,French,by macOS on first use (if not already installed),high,yes,fr,estimate; not tested,2026-12-02
-Apple,"Italiano (Italian, it-CH)",it-CH,Italian,by macOS on first use (if not already installed),high,yes,it,estimate; not tested,2026-12-02
-Apple,"Italiano (Italian, it-IT)",it-IT,Italian,by macOS on first use (if not already installed),high,yes,it,estimate; not tested,2026-12-02
-Apple,Multiple languages (mul-IN),mul-IN,Multiple languages,by macOS on first use (if not already installed),medium,no,,estimate; not tested,2026-12-02
-Apple,"Português (Portuguese, pt-BR)",pt-BR,Portuguese,by macOS on first use (if not already installed),high,yes,pt,estimate; not tested,2026-12-02
-Apple,"Português (Portuguese, pt-PT)",pt-PT,Portuguese,by macOS on first use (if not already installed),high,yes,pt-PT,estimate; not tested,2026-12-02
-Apple,"اردو (Urdu, ur-IN)",ur-IN,Urdu,by macOS on first use (if not already installed),high,yes,ur,estimate; not tested,2026-12-02
-Apple,"کٲشُر (Kashmiri, ks-IN)",ks-IN,Kashmiri,by macOS on first use (if not already installed),medium,no,,estimate; not tested,2026-12-02
-Apple,"नेपाली (Nepali, ne-IN)",ne-IN,Nepali,by macOS on first use (if not already installed),medium,yes,ne,estimate; not tested,2026-12-02
-Apple,"मराठी (Marathi, mr-IN)",mr-IN,Marathi,by macOS on first use (if not already installed),high,yes,mr,estimate; not tested,2026-12-02
-Apple,"मैथिली (Maithili, mai-IN)",mai-IN,Maithili,by macOS on first use (if not already installed),medium,yes,mai,estimate; not tested,2026-12-02
-Apple,"हिन्दी (Hindi, hi-IN)",hi-IN,Hindi,by macOS on first use (if not already installed),high,yes,hi,estimate; not tested,2026-12-02
-Apple,"বাংলা (Bangla, bn-IN)",bn-IN,Bangla,by macOS on first use (if not already installed),high,yes,bn,estimate; not tested,2026-12-02
-Apple,"ਪੰਜਾਬੀ (Punjabi, pa-IN)",pa-IN,Punjabi,by macOS on first use (if not already installed),high,yes,pa pa-Arab,estimate; not tested,2026-12-02
-Apple,"ગુજરાતી (Gujarati, gu-IN)",gu-IN,Gujarati,by macOS on first use (if not already installed),high,yes,gu,estimate; not tested,2026-12-02
-Apple,"ଓଡ଼ିଆ (Odia, or-IN)",or-IN,Odia,by macOS on first use (if not already installed),medium,yes,or,estimate; not tested,2026-12-02
-Apple,"தமிழ் (Tamil, ta-IN)",ta-IN,Tamil,by macOS on first use (if not already installed),high,yes,ta,estimate; not tested,2026-12-02
-Apple,"తెలుగు (Telugu, te-IN)",te-IN,Telugu,by macOS on first use (if not already installed),high,yes,te,estimate; not tested,2026-12-02
-Apple,"ಕನ್ನಡ (Kannada, kn-IN)",kn-IN,Kannada,by macOS on first use (if not already installed),high,yes,kn,estimate; not tested,2026-12-02
-Apple,"മലയാളം (Malayalam, ml-IN)",ml-IN,Malayalam,by macOS on first use (if not already installed),high,yes,ml,estimate; not tested,2026-12-02
-Apple,"한국어 (Korean, ko-KR)",ko-KR,Korean,by macOS on first use (if not already installed),high,yes,ko,estimate; not tested,2026-12-02
-Apple,"中文 (Chinese, zh-CN)",zh-CN,Chinese,by macOS on first use (if not already installed),high,yes,zh-CN,estimate; not tested,2026-12-02
-Apple,"中文 (Chinese, zh-HK)",zh-HK,Chinese,by macOS on first use (if not already installed),high,yes,zh-TW,estimate; not tested,2026-12-02
-Apple,"中文 (Chinese, zh-TW)",zh-TW,Chinese,by macOS on first use (if not already installed),high,yes,zh-TW,estimate; not tested,2026-12-02
-Apple,"日本語 (Japanese, ja-JP)",ja-JP,Japanese,by macOS on first use (if not already installed),high,yes,ja,estimate; not tested,2026-12-02
-Apple,"粤语 (Cantonese, yue-CN)",yue-CN,Cantonese,by macOS on first use (if not already installed),high,yes,yue,estimate; not tested,2026-12-02
-WhisperKit,Afrikaans (af),af,Afrikaans,"one model for all languages, on first use",medium,yes,af,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Azərbaycan (Azerbaijani, az)",az,Azerbaijani,"one model for all languages, on first use",medium,yes,az,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Bahasa Melayu (Malay, ms)",ms,Malay,"one model for all languages, on first use",high,yes,ms ms-Arab,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Basa Sunda (Sundanese, su)",su,Sundanese,"one model for all languages, on first use",low,yes,su,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Bosanski (Bosnian, bs)",bs,Bosnian,"one model for all languages, on first use",medium,yes,bs,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Brezhoneg (Breton, br)",br,Breton,"one model for all languages, on first use",low,yes,br,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Català (Catalan, ca)",ca,Catalan,"one model for all languages, on first use",high,yes,ca,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Čeština (Czech, cs)",cs,Czech,"one model for all languages, on first use",medium,yes,cs,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ChiShona (Shona, sn)",sn,Shona,"one model for all languages, on first use",low,yes,sn,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Cymraeg (Welsh, cy)",cy,Welsh,"one model for all languages, on first use",medium,yes,cy,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Dansk (Danish, da)",da,Danish,"one model for all languages, on first use",medium,yes,da,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Deutsch (German, de)",de,German,"one model for all languages, on first use",high,yes,de,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Èdè Yorùbá (Yoruba, yo)",yo,Yoruba,"one model for all languages, on first use",low,yes,yo,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Eesti (Estonian, et)",et,Estonian,"one model for all languages, on first use",medium,yes,et,from published Whisper WER (large models),2026-12-02
-WhisperKit,English (en),en,English,"one model for all languages, on first use",high,yes,en,tested on sung vocals with Small: 99% of lyric words lined up,2026-12-02
-WhisperKit,"Español (Spanish, es)",es,Spanish,"one model for all languages, on first use",high,yes,es,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Euskara (Basque, eu)",eu,Basque,"one model for all languages, on first use",low,yes,eu,from published Whisper WER (large models),2026-12-02
-WhisperKit,Filipino (tl),tl,Tagalog,"one model for all languages, on first use",medium,yes,tl,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Føroyskt (Faroese, fo)",fo,Faroese,"one model for all languages, on first use",low,yes,fo,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Français (French, fr)",fr,French,"one model for all languages, on first use",high,yes,fr,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Galego (Galician, gl)",gl,Galician,"one model for all languages, on first use",medium,yes,gl,from published Whisper WER (large models),2026-12-02
-WhisperKit,Hausa (ha),ha,Hausa,"one model for all languages, on first use",low,yes,ha,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Hrvatski (Croatian, hr)",hr,Croatian,"one model for all languages, on first use",medium,yes,hr,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ʻŌlelo Hawaiʻi (Hawaiian, haw)",haw,Hawaiian,"one model for all languages, on first use",low,yes,haw,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Indonesia (Indonesian, id)",id,Indonesian,"one model for all languages, on first use",high,yes,id,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Íslenska (Icelandic, is)",is,Icelandic,"one model for all languages, on first use",medium,yes,is,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Italiano (Italian, it)",it,Italian,"one model for all languages, on first use",high,yes,it,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Jawa (Javanese, jw)",jw,Javanese,"one model for all languages, on first use",low,yes,jw,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Kiswahili (Swahili, sw)",sw,Swahili,"one model for all languages, on first use",medium,yes,sw,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Kreyòl Ayisyen (Haitian Creole, ht)",ht,Haitian Creole,"one model for all languages, on first use",low,yes,ht,from published Whisper WER (large models),2026-12-02
-WhisperKit,Latin (la),la,Latin,"one model for all languages, on first use",low,yes,la,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Latviešu (Latvian, lv)",lv,Latvian,"one model for all languages, on first use",medium,yes,lv,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Lëtzebuergesch (Luxembourgish, lb)",lb,Luxembourgish,"one model for all languages, on first use",low,yes,lb,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Lietuvių (Lithuanian, lt)",lt,Lithuanian,"one model for all languages, on first use",medium,yes,lt,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Lingála (Lingala, ln)",ln,Lingala,"one model for all languages, on first use",low,yes,ln,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Magyar (Hungarian, hu)",hu,Hungarian,"one model for all languages, on first use",medium,yes,hu,from published Whisper WER (large models),2026-12-02
-WhisperKit,Malagasy (mg),mg,Malagasy,"one model for all languages, on first use",low,yes,mg,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Malti (Maltese, mt)",mt,Maltese,"one model for all languages, on first use",low,yes,mt,from published Whisper WER (large models),2026-12-02
-WhisperKit,Māori (mi),mi,Māori,"one model for all languages, on first use",low,yes,mi,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Nederlands (Dutch, nl)",nl,Dutch,"one model for all languages, on first use",high,yes,nl,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Norsk bokmål (Norwegian Bokmål, no)",no,Norwegian,"one model for all languages, on first use",medium,yes,no,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Norsk nynorsk (Norwegian Nynorsk, nn)",nn,Norwegian Nynorsk,"one model for all languages, on first use",medium,no,,from published Whisper WER (large models),2026-12-02
-WhisperKit,"O‘zbek (Uzbek, uz)",uz,Uzbek,"one model for all languages, on first use",low,yes,uz,from published Whisper WER (large models),2026-12-02
-WhisperKit,Occitan (oc),oc,Occitan,"one model for all languages, on first use",low,yes,oc,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Polski (Polish, pl)",pl,Polish,"one model for all languages, on first use",high,yes,pl,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Português (Portuguese, pt)",pt,Portuguese,"one model for all languages, on first use",high,yes,pt,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Română (Romanian, ro)",ro,Romanian,"one model for all languages, on first use",medium,yes,ro,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Shqip (Albanian, sq)",sq,Albanian,"one model for all languages, on first use",low,yes,sq,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Slovenčina (Slovak, sk)",sk,Slovak,"one model for all languages, on first use",medium,yes,sk,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Slovenščina (Slovenian, sl)",sl,Slovenian,"one model for all languages, on first use",medium,yes,sl,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Soomaali (Somali, so)",so,Somali,"one model for all languages, on first use",low,yes,so,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Suomi (Finnish, fi)",fi,Finnish,"one model for all languages, on first use",high,yes,fi,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Svenska (Swedish, sv)",sv,Swedish,"one model for all languages, on first use",high,yes,sv,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Tiếng Việt (Vietnamese, vi)",vi,Vietnamese,"one model for all languages, on first use",medium,yes,vi,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Türkçe (Turkish, tr)",tr,Turkish,"one model for all languages, on first use",high,yes,tr,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Türkmen dili (Turkmen, tk)",tk,Turkmen,"one model for all languages, on first use",low,yes,tk,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Ελληνικά (Greek, el)",el,Greek,"one model for all languages, on first use",medium,yes,el,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Башҡорт (Bashkir, ba)",ba,Bashkir,"one model for all languages, on first use",low,yes,ba,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Беларуская (Belarusian, be)",be,Belarusian,"one model for all languages, on first use",medium,yes,be,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Български (Bulgarian, bg)",bg,Bulgarian,"one model for all languages, on first use",medium,yes,bg,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Қазақ тілі (Kazakh, kk)",kk,Kazakh,"one model for all languages, on first use",medium,yes,kk,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Македонски (Macedonian, mk)",mk,Macedonian,"one model for all languages, on first use",medium,yes,mk,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Монгол (Mongolian, mn)",mn,Mongolian,"one model for all languages, on first use",low,yes,mn,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Русский (Russian, ru)",ru,Russian,"one model for all languages, on first use",high,yes,ru,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Српски (Serbian, sr)",sr,Serbian,"one model for all languages, on first use",medium,yes,sr,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Татар (Tatar, tt)",tt,Tatar,"one model for all languages, on first use",low,yes,tt,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Тоҷикӣ (Tajik, tg)",tg,Tajik,"one model for all languages, on first use",low,yes,tg,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Українська (Ukrainian, uk)",uk,Ukrainian,"one model for all languages, on first use",high,yes,uk,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Ქართული (Georgian, ka)",ka,Georgian,"one model for all languages, on first use",low,yes,ka,from published Whisper WER (large models),2026-12-02
-WhisperKit,"Հայերեն (Armenian, hy)",hy,Armenian,"one model for all languages, on first use",low,yes,hy,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ייִדיש (Yiddish, yi)",yi,Yiddish,"one model for all languages, on first use",low,yes,yi,from published Whisper WER (large models),2026-12-02
-WhisperKit,"עברית (Hebrew, he)",he,Hebrew,"one model for all languages, on first use",medium,yes,iw,from published Whisper WER (large models),2026-12-02
-WhisperKit,"اردو (Urdu, ur)",ur,Urdu,"one model for all languages, on first use",medium,yes,ur,from published Whisper WER (large models),2026-12-02
-WhisperKit,"العربية (Arabic, ar)",ar,Arabic,"one model for all languages, on first use",medium,yes,ar,from published Whisper WER (large models),2026-12-02
-WhisperKit,"پښتو (Pashto, ps)",ps,Pashto,"one model for all languages, on first use",low,yes,ps,from published Whisper WER (large models),2026-12-02
-WhisperKit,"سنڌي (Sindhi, sd)",sd,Sindhi,"one model for all languages, on first use",low,yes,sd,from published Whisper WER (large models),2026-12-02
-WhisperKit,"فارسی (Persian, fa)",fa,Persian,"one model for all languages, on first use",medium,yes,fa-AF fa,from published Whisper WER (large models),2026-12-02
-WhisperKit,"አማርኛ (Amharic, am)",am,Amharic,"one model for all languages, on first use",low,yes,am,from published Whisper WER (large models),2026-12-02
-WhisperKit,"नेपाली (Nepali, ne)",ne,Nepali,"one model for all languages, on first use",low,yes,ne,from published Whisper WER (large models),2026-12-02
-WhisperKit,"मराठी (Marathi, mr)",mr,Marathi,"one model for all languages, on first use",medium,yes,mr,from published Whisper WER (large models),2026-12-02
-WhisperKit,"संस्कृत भाषा (Sanskrit, sa)",sa,Sanskrit,"one model for all languages, on first use",low,yes,sa,from published Whisper WER (large models),2026-12-02
-WhisperKit,"हिन्दी (Hindi, hi)",hi,Hindi,"one model for all languages, on first use",medium,yes,hi,from published Whisper WER (large models),2026-12-02
-WhisperKit,"অসমীয়া (Assamese, as)",as,Assamese,"one model for all languages, on first use",low,yes,as,from published Whisper WER (large models),2026-12-02
-WhisperKit,"বাংলা (Bangla, bn)",bn,Bangla,"one model for all languages, on first use",low,yes,bn,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ਪੰਜਾਬੀ (Punjabi, pa)",pa,Punjabi,"one model for all languages, on first use",low,yes,pa pa-Arab,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ગુજરાતી (Gujarati, gu)",gu,Gujarati,"one model for all languages, on first use",low,yes,gu,from published Whisper WER (large models),2026-12-02
-WhisperKit,"தமிழ் (Tamil, ta)",ta,Tamil,"one model for all languages, on first use",medium,yes,ta,from published Whisper WER (large models),2026-12-02
-WhisperKit,"తెలుగు (Telugu, te)",te,Telugu,"one model for all languages, on first use",low,yes,te,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ಕನ್ನಡ (Kannada, kn)",kn,Kannada,"one model for all languages, on first use",low,yes,kn,from published Whisper WER (large models),2026-12-02
-WhisperKit,"മലയാളം (Malayalam, ml)",ml,Malayalam,"one model for all languages, on first use",low,yes,ml,from published Whisper WER (large models),2026-12-02
-WhisperKit,"සිංහල (Sinhala, si)",si,Sinhala,"one model for all languages, on first use",low,yes,si,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ไทย (Thai, th)",th,Thai,"one model for all languages, on first use",medium,yes,th,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ລາວ (Lao, lo)",lo,Lao,"one model for all languages, on first use",low,yes,lo,from published Whisper WER (large models),2026-12-02
-WhisperKit,"བོད་སྐད་ (Tibetan, bo)",bo,Tibetan,"one model for all languages, on first use",low,yes,bo,from published Whisper WER (large models),2026-12-02
-WhisperKit,"မြန်မာ (Burmese, my)",my,Burmese,"one model for all languages, on first use",low,yes,my,from published Whisper WER (large models),2026-12-02
-WhisperKit,"ខ្មែរ (Khmer, km)",km,Khmer,"one model for all languages, on first use",low,yes,km,from published Whisper WER (large models),2026-12-02
-WhisperKit,"한국어 (Korean, ko)",ko,Korean,"one model for all languages, on first use",high,yes,ko,from published Whisper WER (large models),2026-12-02
-WhisperKit,"中文 (Chinese, zh)",zh,Chinese,"one model for all languages, on first use",high,yes,zh-CN zh-TW,from published Whisper WER (large models),2026-12-02
-WhisperKit,"廣東話 (Cantonese, yue)",yue,Cantonese,"one model for all languages, on first use",medium,yes,yue,from published Whisper WER (large models),2026-12-02
-WhisperKit,"日本語 (Japanese, ja)",ja,Japanese,"one model for all languages, on first use",high,yes,ja,from published Whisper WER (large models),2026-12-02
-none,Abkhaz (ab),ab,Abkhaz,,no transcription,yes,ab,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Acehnese (ace),ace,Acehnese,,no transcription,yes,ace,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Acholi (ach),ach,Acholi,,no transcription,yes,ach,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Afar (aa),aa,Afar,,no transcription,yes,aa,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Alur (alz),alz,Alur,,no transcription,yes,alz,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Avar (av),av,Avar,,no transcription,yes,av,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Awadhi (awa),awa,Awadhi,,no transcription,yes,awa,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Aymara (ay),ay,Aymara,,no transcription,yes,ay,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Balinese (ban),ban,Balinese,,no transcription,yes,ban,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Baluchi (bal),bal,Baluchi,,no transcription,yes,bal,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Bambara (bm),bm,Bambara,,no transcription,yes,bm,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Baoulé (bci),bci,Baoulé,,no transcription,yes,bci,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Batak Karo (btx),btx,Batak Karo,,no transcription,yes,btx,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Batak Simalungun (bts),bts,Batak Simalungun,,no transcription,yes,bts,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Batak Toba (bbc),bbc,Batak Toba,,no transcription,yes,bbc,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Bemba (bem),bem,Bemba,,no transcription,yes,bem,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Betawi (bew),bew,Betawi,,no transcription,yes,bew,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Bhojpuri (bho),bho,Bhojpuri,,no transcription,yes,bho,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Bikol (bik),bik,Bikol,,no transcription,yes,bik,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Buryat (bua),bua,Buryat,,no transcription,yes,bua,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Cebuano (ceb),ceb,Cebuano,,no transcription,yes,ceb,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Chamorro (ch),ch,Chamorro,,no transcription,yes,ch,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Chechen (ce),ce,Chechen,,no transcription,yes,ce,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Chichewa (ny),ny,Chichewa,,no transcription,yes,ny,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Chuukese (chk),chk,Chuukese,,no transcription,yes,chk,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Chuvash (cv),cv,Chuvash,,no transcription,yes,cv,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Corsican (co),co,Corsican,,no transcription,yes,co,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Crimean Tatar (Cyrillic) (crh),crh,Crimean Tatar (Cyrillic),,no transcription,yes,crh,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Crimean Tatar (Latin) (crh-Latn),crh-Latn,Crimean Tatar (Latin),,no transcription,yes,crh-Latn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Dhivehi (dv),dv,Dhivehi,,no transcription,yes,dv,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Dinka (din),din,Dinka,,no transcription,yes,din,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Dogri (doi),doi,Dogri,,no transcription,yes,doi,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Dombe (dov),dov,Dombe,,no transcription,yes,dov,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Dyula (dyu),dyu,Dyula,,no transcription,yes,dyu,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Dzongkha (dz),dz,Dzongkha,,no transcription,yes,dz,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Esperanto (eo),eo,Esperanto,,no transcription,yes,eo,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Ewe (ee),ee,Ewe,,no transcription,yes,ee,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Fijian (fj),fj,Fijian,,no transcription,yes,fj,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Fon (fon),fon,Fon,,no transcription,yes,fon,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Frisian (fy),fy,Frisian,,no transcription,yes,fy,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Friulian (fur),fur,Friulian,,no transcription,yes,fur,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Fulani (ff),ff,Fulani,,no transcription,yes,ff,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Ga (gaa),gaa,Ga,,no transcription,yes,gaa,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Guarani (gn),gn,Guarani,,no transcription,yes,gn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Hakha Chin (cnh),cnh,Hakha Chin,,no transcription,yes,cnh,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Hiligaynon (hil),hil,Hiligaynon,,no transcription,yes,hil,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Hmong (hmn),hmn,Hmong,,no transcription,yes,hmn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Hunsrik (hrx),hrx,Hunsrik,,no transcription,yes,hrx,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Iban (iba),iba,Iban,,no transcription,yes,iba,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Igbo (ig),ig,Igbo,,no transcription,yes,ig,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Ilocano (ilo),ilo,Ilocano,,no transcription,yes,ilo,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Inuktut (Latin) (iu-Latn),iu-Latn,Inuktut (Latin),,no transcription,yes,iu-Latn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Inuktut (Syllabics) (iu),iu,Inuktut (Syllabics),,no transcription,yes,iu,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Irish (ga),ga,Irish,,no transcription,yes,ga,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Jamaican Patois (jam),jam,Jamaican Patois,,no transcription,yes,jam,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Jingpo (kac),kac,Jingpo,,no transcription,yes,kac,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kalaallisut (kl),kl,Kalaallisut,,no transcription,yes,kl,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kanuri (kr),kr,Kanuri,,no transcription,yes,kr,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kapampangan (pam),pam,Kapampangan,,no transcription,yes,pam,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Khasi (kha),kha,Khasi,,no transcription,yes,kha,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kiga (cgg),cgg,Kiga,,no transcription,yes,cgg,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kikongo (kg),kg,Kikongo,,no transcription,yes,kg,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kinyarwanda (rw),rw,Kinyarwanda,,no transcription,yes,rw,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kituba (ktu),ktu,Kituba,,no transcription,yes,ktu,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kokborok (trp),trp,Kokborok,,no transcription,yes,trp,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Komi (kv),kv,Komi,,no transcription,yes,kv,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Konkani (gom),gom,Konkani,,no transcription,yes,gom,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Krio (kri),kri,Krio,,no transcription,yes,kri,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kurdish (Kurmanji) (ku),ku,Kurdish (Kurmanji),,no transcription,yes,ku,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kurdish (Sorani) (ckb),ckb,Kurdish (Sorani),,no transcription,yes,ckb,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Kyrgyz (ky),ky,Kyrgyz,,no transcription,yes,ky,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Latgalian (ltg),ltg,Latgalian,,no transcription,yes,ltg,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Ligurian (lij),lij,Ligurian,,no transcription,yes,lij,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Limburgish (li),li,Limburgish,,no transcription,yes,li,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Lombard (lmo),lmo,Lombard,,no transcription,yes,lmo,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Luganda (lg),lg,Luganda,,no transcription,yes,lg,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Luo (luo),luo,Luo,,no transcription,yes,luo,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Madurese (mad),mad,Madurese,,no transcription,yes,mad,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Makassar (mak),mak,Makassar,,no transcription,yes,mak,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Mam (mam),mam,Mam,,no transcription,yes,mam,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Manx (gv),gv,Manx,,no transcription,yes,gv,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Marshallese (mh),mh,Marshallese,,no transcription,yes,mh,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Marwadi (mwr),mwr,Marwadi,,no transcription,yes,mwr,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Mauritian Creole (mfe),mfe,Mauritian Creole,,no transcription,yes,mfe,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Meadow Mari (chm),chm,Meadow Mari,,no transcription,yes,chm,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Meiteilon (Manipuri) (mni-Mtei),mni-Mtei,Meiteilon (Manipuri),,no transcription,yes,mni-Mtei,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Minang (min),min,Minang,,no transcription,yes,min,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Mizo (lus),lus,Mizo,,no transcription,yes,lus,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Nahuatl (Eastern Huasteca) (nhe),nhe,Nahuatl (Eastern Huasteca),,no transcription,yes,nhe,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Ndau (ndc-ZW),ndc-ZW,Ndau,,no transcription,yes,ndc-ZW,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Ndebele (South) (nr),nr,Ndebele (South),,no transcription,yes,nr,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Nepalbhasa (Newari) (new),new,Nepalbhasa (Newari),,no transcription,yes,new,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,NKo (bm-Nkoo),bm-Nkoo,NKo,,no transcription,yes,bm-Nkoo,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Nuer (nus),nus,Nuer,,no transcription,yes,nus,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Oromo (om),om,Oromo,,no transcription,yes,om,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Ossetian (os),os,Ossetian,,no transcription,yes,os,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Pangasinan (pag),pag,Pangasinan,,no transcription,yes,pag,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Papiamento (pap),pap,Papiamento,,no transcription,yes,pap,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Quechua (qu),qu,Quechua,,no transcription,yes,qu,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Qʼeqchiʼ (kek),kek,Qʼeqchiʼ,,no transcription,yes,kek,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Romani (rom),rom,Romani,,no transcription,yes,rom,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Rundi (rn),rn,Rundi,,no transcription,yes,rn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Sami (North) (se),se,Sami (North),,no transcription,yes,se,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Samoan (sm),sm,Samoan,,no transcription,yes,sm,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Sango (sg),sg,Sango,,no transcription,yes,sg,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Santali (Latin) (sat-Latn),sat-Latn,Santali (Latin),,no transcription,yes,sat-Latn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Santali (Ol Chiki) (sat),sat,Santali (Ol Chiki),,no transcription,yes,sat,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Scots Gaelic (gd),gd,Scots Gaelic,,no transcription,yes,gd,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Sepedi (nso),nso,Sepedi,,no transcription,yes,nso,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Sesotho (st),st,Sesotho,,no transcription,yes,st,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Seychellois Creole (crs),crs,Seychellois Creole,,no transcription,yes,crs,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Shan (shn),shn,Shan,,no transcription,yes,shn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Sicilian (scn),scn,Sicilian,,no transcription,yes,scn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Silesian (szl),szl,Silesian,,no transcription,yes,szl,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Susu (sus),sus,Susu,,no transcription,yes,sus,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Swati (ss),ss,Swati,,no transcription,yes,ss,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tahitian (ty),ty,Tahitian,,no transcription,yes,ty,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tamazight (ber-Latn),ber-Latn,Tamazight,,no transcription,yes,ber-Latn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tamazight (Tifinagh) (ber),ber,Tamazight (Tifinagh),,no transcription,yes,ber,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tetum (tet),tet,Tetum,,no transcription,yes,tet,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tigrinya (ti),ti,Tigrinya,,no transcription,yes,ti,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tiv (tiv),tiv,Tiv,,no transcription,yes,tiv,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tok Pisin (tpi),tpi,Tok Pisin,,no transcription,yes,tpi,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tongan (to),to,Tongan,,no transcription,yes,to,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tshiluba (lua),lua,Tshiluba,,no transcription,yes,lua,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tsonga (ts),ts,Tsonga,,no transcription,yes,ts,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tswana (tn),tn,Tswana,,no transcription,yes,tn,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tulu (tcy),tcy,Tulu,,no transcription,yes,tcy,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tumbuka (tum),tum,Tumbuka,,no transcription,yes,tum,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Tuvan (tyv),tyv,Tuvan,,no transcription,yes,tyv,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Twi (ak),ak,Twi,,no transcription,yes,ak,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Udmurt (udm),udm,Udmurt,,no transcription,yes,udm,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Uyghur (ug),ug,Uyghur,,no transcription,yes,ug,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Venda (ve),ve,Venda,,no transcription,yes,ve,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Venetian (vec),vec,Venetian,,no transcription,yes,vec,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Waray (war),war,Waray,,no transcription,yes,war,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Wolof (wo),wo,Wolof,,no transcription,yes,wo,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Xhosa (xh),xh,Xhosa,,no transcription,yes,xh,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Yakut (sah),sah,Yakut,,no transcription,yes,sah,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Yucatec Maya (yua),yua,Yucatec Maya,,no transcription,yes,yua,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Zapotec (zap),zap,Zapotec,,no transcription,yes,zap,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
-none,Zulu (zu),zu,Zulu,,no transcription,yes,zu,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+engine,language,code,english_name,model_download,expected_accuracy,google_translate,google_code,meta_omnilingual_asr,meta_mms_asr,notes,as_of
+Apple,"Deutsch (German, de-AT)",de-AT,German,by macOS on first use (if not already installed),high,yes,de,,,estimate; not tested,2026-12-02
+Apple,"Deutsch (German, de-CH)",de-CH,German,by macOS on first use (if not already installed),high,yes,de,,,estimate; not tested,2026-12-02
+Apple,"Deutsch (German, de-DE)",de-DE,German,by macOS on first use (if not already installed),high,yes,de,,,estimate; not tested,2026-12-02
+Apple,English (en-AU),en-AU,English,by macOS on first use (if not already installed),high,yes,en,,,estimate; not tested,2026-12-02
+Apple,English (en-CA),en-CA,English,by macOS on first use (if not already installed),high,yes,en,,,estimate; not tested,2026-12-02
+Apple,English (en-GB),en-GB,English,by macOS on first use (if not already installed),high,yes,en,,,estimate; not tested,2026-12-02
+Apple,English (en-IE),en-IE,English,by macOS on first use (if not already installed),high,yes,en,,,estimate; not tested,2026-12-02
+Apple,English (en-IN),en-IN,English,by macOS on first use (if not already installed),high,yes,en,,,estimate; not tested,2026-12-02
+Apple,English (en-NZ),en-NZ,English,by macOS on first use (if not already installed),high,yes,en,,,estimate; not tested,2026-12-02
+Apple,English (en-SG),en-SG,English,by macOS on first use (if not already installed),high,yes,en,,,estimate; not tested,2026-12-02
+Apple,English (en-US),en-US,English,by macOS on first use (if not already installed),high,yes,en,,,tested on sung vocals: 98% of lyric words lined up,2026-12-02
+Apple,English (en-ZA),en-ZA,English,by macOS on first use (if not already installed),high,yes,en,,,estimate; not tested,2026-12-02
+Apple,"Español (Spanish, es-CL)",es-CL,Spanish,by macOS on first use (if not already installed),high,yes,es,,,estimate; not tested,2026-12-02
+Apple,"Español (Spanish, es-ES)",es-ES,Spanish,by macOS on first use (if not already installed),high,yes,es,,,estimate; not tested,2026-12-02
+Apple,"Español (Spanish, es-MX)",es-MX,Spanish,by macOS on first use (if not already installed),high,yes,es,,,estimate; not tested,2026-12-02
+Apple,"Español (Spanish, es-US)",es-US,Spanish,by macOS on first use (if not already installed),high,yes,es,,,estimate; not tested,2026-12-02
+Apple,"Français (French, fr-BE)",fr-BE,French,by macOS on first use (if not already installed),high,yes,fr,,,estimate; not tested,2026-12-02
+Apple,"Français (French, fr-CA)",fr-CA,French,by macOS on first use (if not already installed),high,yes,fr-CA,,,estimate; not tested,2026-12-02
+Apple,"Français (French, fr-CH)",fr-CH,French,by macOS on first use (if not already installed),high,yes,fr,,,estimate; not tested,2026-12-02
+Apple,"Français (French, fr-FR)",fr-FR,French,by macOS on first use (if not already installed),high,yes,fr,,,estimate; not tested,2026-12-02
+Apple,"Italiano (Italian, it-CH)",it-CH,Italian,by macOS on first use (if not already installed),high,yes,it,,,estimate; not tested,2026-12-02
+Apple,"Italiano (Italian, it-IT)",it-IT,Italian,by macOS on first use (if not already installed),high,yes,it,,,estimate; not tested,2026-12-02
+Apple,Multiple languages (mul-IN),mul-IN,Multiple languages,by macOS on first use (if not already installed),medium,no,,,,estimate; not tested,2026-12-02
+Apple,"Português (Portuguese, pt-BR)",pt-BR,Portuguese,by macOS on first use (if not already installed),high,yes,pt,,,estimate; not tested,2026-12-02
+Apple,"Português (Portuguese, pt-PT)",pt-PT,Portuguese,by macOS on first use (if not already installed),high,yes,pt-PT,,,estimate; not tested,2026-12-02
+Apple,"اردو (Urdu, ur-IN)",ur-IN,Urdu,by macOS on first use (if not already installed),high,yes,ur,,,estimate; not tested,2026-12-02
+Apple,"کٲشُر (Kashmiri, ks-IN)",ks-IN,Kashmiri,by macOS on first use (if not already installed),medium,no,,,,estimate; not tested,2026-12-02
+Apple,"नेपाली (Nepali, ne-IN)",ne-IN,Nepali,by macOS on first use (if not already installed),medium,yes,ne,,,estimate; not tested,2026-12-02
+Apple,"मराठी (Marathi, mr-IN)",mr-IN,Marathi,by macOS on first use (if not already installed),high,yes,mr,,,estimate; not tested,2026-12-02
+Apple,"मैथिली (Maithili, mai-IN)",mai-IN,Maithili,by macOS on first use (if not already installed),medium,yes,mai,,,estimate; not tested,2026-12-02
+Apple,"हिन्दी (Hindi, hi-IN)",hi-IN,Hindi,by macOS on first use (if not already installed),high,yes,hi,,,estimate; not tested,2026-12-02
+Apple,"বাংলা (Bangla, bn-IN)",bn-IN,Bangla,by macOS on first use (if not already installed),high,yes,bn,,,estimate; not tested,2026-12-02
+Apple,"ਪੰਜਾਬੀ (Punjabi, pa-IN)",pa-IN,Punjabi,by macOS on first use (if not already installed),high,yes,pa pa-Arab,,,estimate; not tested,2026-12-02
+Apple,"ગુજરાતી (Gujarati, gu-IN)",gu-IN,Gujarati,by macOS on first use (if not already installed),high,yes,gu,,,estimate; not tested,2026-12-02
+Apple,"ଓଡ଼ିଆ (Odia, or-IN)",or-IN,Odia,by macOS on first use (if not already installed),medium,yes,or,,,estimate; not tested,2026-12-02
+Apple,"தமிழ் (Tamil, ta-IN)",ta-IN,Tamil,by macOS on first use (if not already installed),high,yes,ta,,,estimate; not tested,2026-12-02
+Apple,"తెలుగు (Telugu, te-IN)",te-IN,Telugu,by macOS on first use (if not already installed),high,yes,te,,,estimate; not tested,2026-12-02
+Apple,"ಕನ್ನಡ (Kannada, kn-IN)",kn-IN,Kannada,by macOS on first use (if not already installed),high,yes,kn,,,estimate; not tested,2026-12-02
+Apple,"മലയാളം (Malayalam, ml-IN)",ml-IN,Malayalam,by macOS on first use (if not already installed),high,yes,ml,,,estimate; not tested,2026-12-02
+Apple,"한국어 (Korean, ko-KR)",ko-KR,Korean,by macOS on first use (if not already installed),high,yes,ko,,,estimate; not tested,2026-12-02
+Apple,"中文 (Chinese, zh-CN)",zh-CN,Chinese,by macOS on first use (if not already installed),high,yes,zh-CN,,,estimate; not tested,2026-12-02
+Apple,"中文 (Chinese, zh-HK)",zh-HK,Chinese,by macOS on first use (if not already installed),high,yes,zh-TW,,,estimate; not tested,2026-12-02
+Apple,"中文 (Chinese, zh-TW)",zh-TW,Chinese,by macOS on first use (if not already installed),high,yes,zh-TW,,,estimate; not tested,2026-12-02
+Apple,"日本語 (Japanese, ja-JP)",ja-JP,Japanese,by macOS on first use (if not already installed),high,yes,ja,,,estimate; not tested,2026-12-02
+Apple,"粤语 (Cantonese, yue-CN)",yue-CN,Cantonese,by macOS on first use (if not already installed),high,yes,yue,,,estimate; not tested,2026-12-02
+WhisperKit,Afrikaans (af),af,Afrikaans,"one model for all languages, on first use",medium,yes,af,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Azərbaycan (Azerbaijani, az)",az,Azerbaijani,"one model for all languages, on first use",medium,yes,az,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Bahasa Melayu (Malay, ms)",ms,Malay,"one model for all languages, on first use",high,yes,ms ms-Arab,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Basa Sunda (Sundanese, su)",su,Sundanese,"one model for all languages, on first use",low,yes,su,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Bosanski (Bosnian, bs)",bs,Bosnian,"one model for all languages, on first use",medium,yes,bs,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Brezhoneg (Breton, br)",br,Breton,"one model for all languages, on first use",low,yes,br,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Català (Catalan, ca)",ca,Catalan,"one model for all languages, on first use",high,yes,ca,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Čeština (Czech, cs)",cs,Czech,"one model for all languages, on first use",medium,yes,cs,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ChiShona (Shona, sn)",sn,Shona,"one model for all languages, on first use",low,yes,sn,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Cymraeg (Welsh, cy)",cy,Welsh,"one model for all languages, on first use",medium,yes,cy,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Dansk (Danish, da)",da,Danish,"one model for all languages, on first use",medium,yes,da,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Deutsch (German, de)",de,German,"one model for all languages, on first use",high,yes,de,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Èdè Yorùbá (Yoruba, yo)",yo,Yoruba,"one model for all languages, on first use",low,yes,yo,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Eesti (Estonian, et)",et,Estonian,"one model for all languages, on first use",medium,yes,et,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,English (en),en,English,"one model for all languages, on first use",high,yes,en,,,tested on sung vocals with Small: 99% of lyric words lined up,2026-12-02
+WhisperKit,"Español (Spanish, es)",es,Spanish,"one model for all languages, on first use",high,yes,es,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Euskara (Basque, eu)",eu,Basque,"one model for all languages, on first use",low,yes,eu,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,Filipino (tl),tl,Tagalog,"one model for all languages, on first use",medium,yes,tl,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Føroyskt (Faroese, fo)",fo,Faroese,"one model for all languages, on first use",low,yes,fo,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Français (French, fr)",fr,French,"one model for all languages, on first use",high,yes,fr,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Galego (Galician, gl)",gl,Galician,"one model for all languages, on first use",medium,yes,gl,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,Hausa (ha),ha,Hausa,"one model for all languages, on first use",low,yes,ha,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Hrvatski (Croatian, hr)",hr,Croatian,"one model for all languages, on first use",medium,yes,hr,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ʻŌlelo Hawaiʻi (Hawaiian, haw)",haw,Hawaiian,"one model for all languages, on first use",low,yes,haw,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Indonesia (Indonesian, id)",id,Indonesian,"one model for all languages, on first use",high,yes,id,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Íslenska (Icelandic, is)",is,Icelandic,"one model for all languages, on first use",medium,yes,is,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Italiano (Italian, it)",it,Italian,"one model for all languages, on first use",high,yes,it,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Jawa (Javanese, jw)",jw,Javanese,"one model for all languages, on first use",low,yes,jw,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Kiswahili (Swahili, sw)",sw,Swahili,"one model for all languages, on first use",medium,yes,sw,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Kreyòl Ayisyen (Haitian Creole, ht)",ht,Haitian Creole,"one model for all languages, on first use",low,yes,ht,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,Latin (la),la,Latin,"one model for all languages, on first use",low,yes,la,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Latviešu (Latvian, lv)",lv,Latvian,"one model for all languages, on first use",medium,yes,lv,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Lëtzebuergesch (Luxembourgish, lb)",lb,Luxembourgish,"one model for all languages, on first use",low,yes,lb,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Lietuvių (Lithuanian, lt)",lt,Lithuanian,"one model for all languages, on first use",medium,yes,lt,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Lingála (Lingala, ln)",ln,Lingala,"one model for all languages, on first use",low,yes,ln,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Magyar (Hungarian, hu)",hu,Hungarian,"one model for all languages, on first use",medium,yes,hu,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,Malagasy (mg),mg,Malagasy,"one model for all languages, on first use",low,yes,mg,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Malti (Maltese, mt)",mt,Maltese,"one model for all languages, on first use",low,yes,mt,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,Māori (mi),mi,Māori,"one model for all languages, on first use",low,yes,mi,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Nederlands (Dutch, nl)",nl,Dutch,"one model for all languages, on first use",high,yes,nl,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Norsk bokmål (Norwegian Bokmål, no)",no,Norwegian,"one model for all languages, on first use",medium,yes,no,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Norsk nynorsk (Norwegian Nynorsk, nn)",nn,Norwegian Nynorsk,"one model for all languages, on first use",medium,no,,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"O‘zbek (Uzbek, uz)",uz,Uzbek,"one model for all languages, on first use",low,yes,uz,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,Occitan (oc),oc,Occitan,"one model for all languages, on first use",low,yes,oc,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Polski (Polish, pl)",pl,Polish,"one model for all languages, on first use",high,yes,pl,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Português (Portuguese, pt)",pt,Portuguese,"one model for all languages, on first use",high,yes,pt,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Română (Romanian, ro)",ro,Romanian,"one model for all languages, on first use",medium,yes,ro,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Shqip (Albanian, sq)",sq,Albanian,"one model for all languages, on first use",low,yes,sq,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Slovenčina (Slovak, sk)",sk,Slovak,"one model for all languages, on first use",medium,yes,sk,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Slovenščina (Slovenian, sl)",sl,Slovenian,"one model for all languages, on first use",medium,yes,sl,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Soomaali (Somali, so)",so,Somali,"one model for all languages, on first use",low,yes,so,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Suomi (Finnish, fi)",fi,Finnish,"one model for all languages, on first use",high,yes,fi,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Svenska (Swedish, sv)",sv,Swedish,"one model for all languages, on first use",high,yes,sv,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Tiếng Việt (Vietnamese, vi)",vi,Vietnamese,"one model for all languages, on first use",medium,yes,vi,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Türkçe (Turkish, tr)",tr,Turkish,"one model for all languages, on first use",high,yes,tr,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Türkmen dili (Turkmen, tk)",tk,Turkmen,"one model for all languages, on first use",low,yes,tk,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Ελληνικά (Greek, el)",el,Greek,"one model for all languages, on first use",medium,yes,el,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Башҡорт (Bashkir, ba)",ba,Bashkir,"one model for all languages, on first use",low,yes,ba,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Беларуская (Belarusian, be)",be,Belarusian,"one model for all languages, on first use",medium,yes,be,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Български (Bulgarian, bg)",bg,Bulgarian,"one model for all languages, on first use",medium,yes,bg,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Қазақ тілі (Kazakh, kk)",kk,Kazakh,"one model for all languages, on first use",medium,yes,kk,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Македонски (Macedonian, mk)",mk,Macedonian,"one model for all languages, on first use",medium,yes,mk,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Монгол (Mongolian, mn)",mn,Mongolian,"one model for all languages, on first use",low,yes,mn,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Русский (Russian, ru)",ru,Russian,"one model for all languages, on first use",high,yes,ru,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Српски (Serbian, sr)",sr,Serbian,"one model for all languages, on first use",medium,yes,sr,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Татар (Tatar, tt)",tt,Tatar,"one model for all languages, on first use",low,yes,tt,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Тоҷикӣ (Tajik, tg)",tg,Tajik,"one model for all languages, on first use",low,yes,tg,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Українська (Ukrainian, uk)",uk,Ukrainian,"one model for all languages, on first use",high,yes,uk,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Ქართული (Georgian, ka)",ka,Georgian,"one model for all languages, on first use",low,yes,ka,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"Հայերեն (Armenian, hy)",hy,Armenian,"one model for all languages, on first use",low,yes,hy,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ייִדיש (Yiddish, yi)",yi,Yiddish,"one model for all languages, on first use",low,yes,yi,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"עברית (Hebrew, he)",he,Hebrew,"one model for all languages, on first use",medium,yes,iw,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"اردو (Urdu, ur)",ur,Urdu,"one model for all languages, on first use",medium,yes,ur,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"العربية (Arabic, ar)",ar,Arabic,"one model for all languages, on first use",medium,yes,ar,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"پښتو (Pashto, ps)",ps,Pashto,"one model for all languages, on first use",low,yes,ps,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"سنڌي (Sindhi, sd)",sd,Sindhi,"one model for all languages, on first use",low,yes,sd,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"فارسی (Persian, fa)",fa,Persian,"one model for all languages, on first use",medium,yes,fa-AF fa,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"አማርኛ (Amharic, am)",am,Amharic,"one model for all languages, on first use",low,yes,am,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"नेपाली (Nepali, ne)",ne,Nepali,"one model for all languages, on first use",low,yes,ne,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"मराठी (Marathi, mr)",mr,Marathi,"one model for all languages, on first use",medium,yes,mr,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"संस्कृत भाषा (Sanskrit, sa)",sa,Sanskrit,"one model for all languages, on first use",low,yes,sa,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"हिन्दी (Hindi, hi)",hi,Hindi,"one model for all languages, on first use",medium,yes,hi,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"অসমীয়া (Assamese, as)",as,Assamese,"one model for all languages, on first use",low,yes,as,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"বাংলা (Bangla, bn)",bn,Bangla,"one model for all languages, on first use",low,yes,bn,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ਪੰਜਾਬੀ (Punjabi, pa)",pa,Punjabi,"one model for all languages, on first use",low,yes,pa pa-Arab,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ગુજરાતી (Gujarati, gu)",gu,Gujarati,"one model for all languages, on first use",low,yes,gu,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"தமிழ் (Tamil, ta)",ta,Tamil,"one model for all languages, on first use",medium,yes,ta,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"తెలుగు (Telugu, te)",te,Telugu,"one model for all languages, on first use",low,yes,te,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ಕನ್ನಡ (Kannada, kn)",kn,Kannada,"one model for all languages, on first use",low,yes,kn,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"മലയാളം (Malayalam, ml)",ml,Malayalam,"one model for all languages, on first use",low,yes,ml,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"සිංහල (Sinhala, si)",si,Sinhala,"one model for all languages, on first use",low,yes,si,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ไทย (Thai, th)",th,Thai,"one model for all languages, on first use",medium,yes,th,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ລາວ (Lao, lo)",lo,Lao,"one model for all languages, on first use",low,yes,lo,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"བོད་སྐད་ (Tibetan, bo)",bo,Tibetan,"one model for all languages, on first use",low,yes,bo,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"မြန်မာ (Burmese, my)",my,Burmese,"one model for all languages, on first use",low,yes,my,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"ខ្មែរ (Khmer, km)",km,Khmer,"one model for all languages, on first use",low,yes,km,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"한국어 (Korean, ko)",ko,Korean,"one model for all languages, on first use",high,yes,ko,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"中文 (Chinese, zh)",zh,Chinese,"one model for all languages, on first use",high,yes,zh-CN zh-TW,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"廣東話 (Cantonese, yue)",yue,Cantonese,"one model for all languages, on first use",medium,yes,yue,,,from published Whisper WER (large models),2026-12-02
+WhisperKit,"日本語 (Japanese, ja)",ja,Japanese,"one model for all languages, on first use",high,yes,ja,,,from published Whisper WER (large models),2026-12-02
+none,Abkhaz (ab),ab,Abkhaz,,no transcription,yes,ab,yes (abk_Cyrl),yes (abk),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Acehnese (ace),ace,Acehnese,,no transcription,yes,ace,yes (ace_Latn),yes (ace),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Acholi (ach),ach,Acholi,,no transcription,yes,ach,yes (ach_Latn),yes (ach),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Afar (aa),aa,Afar,,no transcription,yes,aa,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Alur (alz),alz,Alur,,no transcription,yes,alz,yes (alz_Latn),yes (alz),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Avar (av),av,Avar,,no transcription,yes,av,yes (ava_Cyrl),yes (ava),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Awadhi (awa),awa,Awadhi,,no transcription,yes,awa,yes (awa_Deva),yes (awa),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Aymara (ay),ay,Aymara,,no transcription,yes,ay,yes (ayr_Latn),yes (ayr),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Balinese (ban),ban,Balinese,,no transcription,yes,ban,yes (ban_Latn),yes (ban),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Baluchi (bal),bal,Baluchi,,no transcription,yes,bal,yes (bcc_Arab bcc_Latn bgp_Arab),yes (bcc),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Bambara (bm),bm,Bambara,,no transcription,yes,bm,yes (bam_Latn),yes (bam),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Baoulé (bci),bci,Baoulé,,no transcription,yes,bci,yes (bci_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Batak Karo (btx),btx,Batak Karo,,no transcription,yes,btx,yes (btx_Latn),yes (btx),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Batak Simalungun (bts),bts,Batak Simalungun,,no transcription,yes,bts,yes (bts_Latn),yes (bts),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Batak Toba (bbc),bbc,Batak Toba,,no transcription,yes,bbc,yes (bbc_Latn),yes (bbc),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Bemba (bem),bem,Bemba,,no transcription,yes,bem,yes (bem_Latn),yes (bem),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Betawi (bew),bew,Betawi,,no transcription,yes,bew,yes (bew_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Bhojpuri (bho),bho,Bhojpuri,,no transcription,yes,bho,yes (bho_Deva),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Bikol (bik),bik,Bikol,,no transcription,yes,bik,yes (bcl_Latn ubl_Latn),yes (bcl ubl),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Buryat (bua),bua,Buryat,,no transcription,yes,bua,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Cebuano (ceb),ceb,Cebuano,,no transcription,yes,ceb,yes (ceb_Latn),yes (ceb),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Chamorro (ch),ch,Chamorro,,no transcription,yes,ch,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Chechen (ce),ce,Chechen,,no transcription,yes,ce,yes (che_Cyrl),yes (che),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Chichewa (ny),ny,Chichewa,,no transcription,yes,ny,yes (nya_Latn),yes (nya),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Chuukese (chk),chk,Chuukese,,no transcription,yes,chk,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Chuvash (cv),cv,Chuvash,,no transcription,yes,cv,yes (chv_Cyrl),yes (chv),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Corsican (co),co,Corsican,,no transcription,yes,co,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Crimean Tatar (Cyrillic) (crh),crh,Crimean Tatar (Cyrillic),,no transcription,yes,crh,yes (crh_Cyrl),yes (crh),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Crimean Tatar (Latin) (crh-Latn),crh-Latn,Crimean Tatar (Latin),,no transcription,yes,crh-Latn,yes (crh_Cyrl),yes (crh),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Dhivehi (dv),dv,Dhivehi,,no transcription,yes,dv,yes (div_Thaa),yes (div),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Dinka (din),din,Dinka,,no transcription,yes,din,yes (dik_Latn dip_Latn),yes (dik dip),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Dogri (doi),doi,Dogri,,no transcription,yes,doi,yes (dgo_Deva),yes (dgo),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Dombe (dov),dov,Dombe,,no transcription,yes,dov,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Dyula (dyu),dyu,Dyula,,no transcription,yes,dyu,yes (dyu_Latn),yes (dyu),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Dzongkha (dz),dz,Dzongkha,,no transcription,yes,dz,yes (dzo_Tibt),yes (dzo),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Esperanto (eo),eo,Esperanto,,no transcription,yes,eo,yes (epo_Latn),yes (epo),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Ewe (ee),ee,Ewe,,no transcription,yes,ee,yes (ewe_Latn),yes (ewe),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Fijian (fj),fj,Fijian,,no transcription,yes,fj,yes (fij_Latn),yes (fij),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Fon (fon),fon,Fon,,no transcription,yes,fon,yes (fon_Latn),yes (fon),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Frisian (fy),fy,Frisian,,no transcription,yes,fy,yes (fry_Latn),yes (fry),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Friulian (fur),fur,Friulian,,no transcription,yes,fur,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Fulani (ff),ff,Fulani,,no transcription,yes,ff,yes (ful_Latn),yes (ful),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Ga (gaa),gaa,Ga,,no transcription,yes,gaa,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Guarani (gn),gn,Guarani,,no transcription,yes,gn,yes (grn_Latn),yes (grn),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Hakha Chin (cnh),cnh,Hakha Chin,,no transcription,yes,cnh,yes (cnh_Latn),yes (cnh),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Hiligaynon (hil),hil,Hiligaynon,,no transcription,yes,hil,yes (hil_Latn),yes (hil),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Hmong (hmn),hmn,Hmong,,no transcription,yes,hmn,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Hunsrik (hrx),hrx,Hunsrik,,no transcription,yes,hrx,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Iban (iba),iba,Iban,,no transcription,yes,iba,yes (iba_Latn),yes (iba),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Igbo (ig),ig,Igbo,,no transcription,yes,ig,yes (ibo_Latn),yes (ibo),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Ilocano (ilo),ilo,Ilocano,,no transcription,yes,ilo,yes (ilo_Latn),yes (ilo),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Inuktut (Latin) (iu-Latn),iu-Latn,Inuktut (Latin),,no transcription,yes,iu-Latn,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Inuktut (Syllabics) (iu),iu,Inuktut (Syllabics),,no transcription,yes,iu,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Irish (ga),ga,Irish,,no transcription,yes,ga,yes (gle_Latn),yes (gle),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Jamaican Patois (jam),jam,Jamaican Patois,,no transcription,yes,jam,yes (jam_Latn),yes (jam),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Jingpo (kac),kac,Jingpo,,no transcription,yes,kac,yes (kac_Latn),yes (kac),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kalaallisut (kl),kl,Kalaallisut,,no transcription,yes,kl,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kanuri (kr),kr,Kanuri,,no transcription,yes,kr,yes (kbl_Latn kby_Latn knc_Latn),yes (kby),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kapampangan (pam),pam,Kapampangan,,no transcription,yes,pam,yes (pam_Latn),yes (pam),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Khasi (kha),kha,Khasi,,no transcription,yes,kha,yes (kha_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kiga (cgg),cgg,Kiga,,no transcription,yes,cgg,yes (cgg_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kikongo (kg),kg,Kikongo,,no transcription,yes,kg,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kinyarwanda (rw),rw,Kinyarwanda,,no transcription,yes,rw,yes (kin_Latn),yes (kin),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kituba (ktu),ktu,Kituba,,no transcription,yes,ktu,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kokborok (trp),trp,Kokborok,,no transcription,yes,trp,yes (trp_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Komi (kv),kv,Komi,,no transcription,yes,kv,yes (kpv_Cyrl),yes (kpv),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Konkani (gom),gom,Konkani,,no transcription,yes,gom,yes (gom_Deva knn_Deva),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Krio (kri),kri,Krio,,no transcription,yes,kri,yes (kri_Latn),yes (kri),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kurdish (Kurmanji) (ku),ku,Kurdish (Kurmanji),,no transcription,yes,ku,yes (kmr_Arab kmr_Cyrl kmr_Latn kur_Arab),yes (kmr),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kurdish (Sorani) (ckb),ckb,Kurdish (Sorani),,no transcription,yes,ckb,yes (ckb_Arab),yes (ckb),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Kyrgyz (ky),ky,Kyrgyz,,no transcription,yes,ky,yes (kir_Cyrl),yes (kir),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Latgalian (ltg),ltg,Latgalian,,no transcription,yes,ltg,yes (ltg_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Ligurian (lij),lij,Ligurian,,no transcription,yes,lij,yes (lij_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Limburgish (li),li,Limburgish,,no transcription,yes,li,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Lombard (lmo),lmo,Lombard,,no transcription,yes,lmo,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Luganda (lg),lg,Luganda,,no transcription,yes,lg,yes (lug_Latn),yes (lug),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Luo (luo),luo,Luo,,no transcription,yes,luo,yes (luo_Latn),yes (luo),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Madurese (mad),mad,Madurese,,no transcription,yes,mad,yes (mad_Latn),yes (mad),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Makassar (mak),mak,Makassar,,no transcription,yes,mak,yes (mak_Latn),yes (mak),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Mam (mam),mam,Mam,,no transcription,yes,mam,yes (mam_Latn),yes (mam),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Manx (gv),gv,Manx,,no transcription,yes,gv,yes (glv_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Marshallese (mh),mh,Marshallese,,no transcription,yes,mh,yes (mah_Latn),yes (mah),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Marwadi (mwr),mwr,Marwadi,,no transcription,yes,mwr,yes (mtr_Deva mve_Arab rwr_Deva swv_Deva),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Mauritian Creole (mfe),mfe,Mauritian Creole,,no transcription,yes,mfe,yes (mfe_Latn),yes (mfe),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Meadow Mari (chm),chm,Meadow Mari,,no transcription,yes,chm,yes (mhr_Cyrl),yes (mhr),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Meiteilon (Manipuri) (mni-Mtei),mni-Mtei,Meiteilon (Manipuri),,no transcription,yes,mni-Mtei,yes (mni_Beng),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Minang (min),min,Minang,,no transcription,yes,min,yes (min_Latn),yes (min),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Mizo (lus),lus,Mizo,,no transcription,yes,lus,yes (lus_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Nahuatl (Eastern Huasteca) (nhe),nhe,Nahuatl (Eastern Huasteca),,no transcription,yes,nhe,yes (nhe_Latn),yes (nhe),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Ndau (ndc-ZW),ndc-ZW,Ndau,,no transcription,yes,ndc-ZW,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Ndebele (South) (nr),nr,Ndebele (South),,no transcription,yes,nr,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Nepalbhasa (Newari) (new),new,Nepalbhasa (Newari),,no transcription,yes,new,yes (new_Deva),yes (new),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,NKo (bm-Nkoo),bm-Nkoo,NKo,,no transcription,yes,bm-Nkoo,yes (bam_Latn),yes (bam),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Nuer (nus),nus,Nuer,,no transcription,yes,nus,yes (nus_Latn),yes (nus),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Oromo (om),om,Oromo,,no transcription,yes,om,yes (orm_Latn),yes (orm),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Ossetian (os),os,Ossetian,,no transcription,yes,os,yes (oss_Cyrl),yes (oss),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Pangasinan (pag),pag,Pangasinan,,no transcription,yes,pag,yes (pag_Latn),yes (pag),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Papiamento (pap),pap,Papiamento,,no transcription,yes,pap,yes (pap_Latn),yes (pap),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Quechua (qu),qu,Quechua,,no transcription,yes,qu,yes (qub_Latn qug_Latn quh_Latn qul_Latn quy_Latn quz_Latn qvc_Latn qvh_Latn qvi_Latn qvn_Latn qvw_Latn qwh_Latn qxh_Latn qxn_Latn),yes (qub quh qul quy quz qvc qvh qvn qvw qwh qxh qxn),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Qʼeqchiʼ (kek),kek,Qʼeqchiʼ,,no transcription,yes,kek,yes (kek_Latn),yes (kek),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Romani (rom),rom,Romani,,no transcription,yes,rom,yes (rmc_Cyrl rmc_Latn rmo_Latn rmy_Cyrl rmy_Latn),yes (rmc rmo rmy),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Rundi (rn),rn,Rundi,,no transcription,yes,rn,yes (run_Latn),yes (run),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Sami (North) (se),se,Sami (North),,no transcription,yes,se,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Samoan (sm),sm,Samoan,,no transcription,yes,sm,yes (smo_Latn),yes (smo),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Sango (sg),sg,Sango,,no transcription,yes,sg,yes (sag_Latn),yes (sag),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Santali (Latin) (sat-Latn),sat-Latn,Santali (Latin),,no transcription,yes,sat-Latn,no,yes (sat),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Santali (Ol Chiki) (sat),sat,Santali (Ol Chiki),,no transcription,yes,sat,no,yes (sat),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Scots Gaelic (gd),gd,Scots Gaelic,,no transcription,yes,gd,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Sepedi (nso),nso,Sepedi,,no transcription,yes,nso,yes (nso_Latn),yes (nso),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Sesotho (st),st,Sesotho,,no transcription,yes,st,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Seychellois Creole (crs),crs,Seychellois Creole,,no transcription,yes,crs,yes (crs_Latn),yes (crs),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Shan (shn),shn,Shan,,no transcription,yes,shn,yes (shn_Mymr),yes (shn),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Sicilian (scn),scn,Sicilian,,no transcription,yes,scn,yes (scn_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Silesian (szl),szl,Silesian,,no transcription,yes,szl,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Susu (sus),sus,Susu,,no transcription,yes,sus,yes (sus_Latn),yes (sus),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Swati (ss),ss,Swati,,no transcription,yes,ss,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tahitian (ty),ty,Tahitian,,no transcription,yes,ty,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tamazight (ber-Latn),ber-Latn,Tamazight,,no transcription,yes,ber-Latn,yes (kab_Latn rif_Arab rif_Latn shi_Latn),yes (kab rif shi),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tamazight (Tifinagh) (ber),ber,Tamazight (Tifinagh),,no transcription,yes,ber,yes (kab_Latn rif_Arab rif_Latn shi_Latn),yes (kab rif shi),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tetum (tet),tet,Tetum,,no transcription,yes,tet,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tigrinya (ti),ti,Tigrinya,,no transcription,yes,ti,yes (tir_Ethi),yes (tir),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tiv (tiv),tiv,Tiv,,no transcription,yes,tiv,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tok Pisin (tpi),tpi,Tok Pisin,,no transcription,yes,tpi,yes (tpi_Latn),yes (tpi),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tongan (to),to,Tongan,,no transcription,yes,to,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tshiluba (lua),lua,Tshiluba,,no transcription,yes,lua,yes (lua_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tsonga (ts),ts,Tsonga,,no transcription,yes,ts,yes (tso_Latn),yes (tso),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tswana (tn),tn,Tswana,,no transcription,yes,tn,yes (tsn_Latn),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tulu (tcy),tcy,Tulu,,no transcription,yes,tcy,yes (tcy_Mlym),no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tumbuka (tum),tum,Tumbuka,,no transcription,yes,tum,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Tuvan (tyv),tyv,Tuvan,,no transcription,yes,tyv,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Twi (ak),ak,Twi,,no transcription,yes,ak,yes (aka_Latn),yes (aka),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Udmurt (udm),udm,Udmurt,,no transcription,yes,udm,yes (udm_Cyrl),yes (udm),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Uyghur (ug),ug,Uyghur,,no transcription,yes,ug,yes (uig_Arab uig_Cyrl),yes (uig),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Venda (ve),ve,Venda,,no transcription,yes,ve,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Venetian (vec),vec,Venetian,,no transcription,yes,vec,no,no,Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Waray (war),war,Waray,,no transcription,yes,war,yes (war_Latn),yes (war),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Wolof (wo),wo,Wolof,,no transcription,yes,wo,yes (wol_Latn),yes (wol),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Xhosa (xh),xh,Xhosa,,no transcription,yes,xh,yes (xho_Latn),yes (xho),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Yakut (sah),sah,Yakut,,no transcription,yes,sah,yes (sah_Cyrl),yes (sah),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Yucatec Maya (yua),yua,Yucatec Maya,,no transcription,yes,yua,yes (yua_Latn),yes (yua),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Zapotec (zap),zap,Zapotec,,no transcription,yes,zap,yes (zab_Latn zad_Latn zae_Latn zai_Latn zam_Latn zao_Latn zar_Latn zas_Latn zav_Latn zaw_Latn zca_Latn zpc_Latn zpi_Latn zpl_Latn zpm_Latn zpo_Latn zpt_Latn zpu_Latn zpv_Latn zpz_Latn ztq_Latn ztu_Latn zty_Latn zyp_Latn),yes (zab zad zae zai zam zao zar zas zav zaw zca zpc zpi zpl zpm zpo zpt zpu zpz ztq zty zyp),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02
+none,Zulu (zu),zu,Zulu,,no transcription,yes,zu,yes (zul_Latn),yes (zul),Google Translate only (reference); no on-device engine transcribes it yet,2026-12-02

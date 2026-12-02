@@ -165,7 +165,9 @@ engine's languages. The full list, with an expected-accuracy rating for each, is
 [`docs/localization-support.csv`](docs/localization-support.csv) (as of 2026-12-02; regenerate it with
 `swift run carryme --languages-csv`). For planning second lines, it also says whether Google Translate offers
 each language (with Google's codes), and lists the 142 languages Google Translate offers that neither engine can
-transcribe yet. That column is reference only; carryMEok never sends anything to Google.
+transcribe yet. For those, two more columns say whether Meta's open speech models cover them (Omnilingual ASR,
+Apache 2.0: 108 of 142; MMS, non-commercial: 93). All of these columns are reference only: carryMEok never sends
+anything to Google and doesn't use Meta models.
 
 | | Apple (built in) | WhisperKit |
 | --- | --- | --- |

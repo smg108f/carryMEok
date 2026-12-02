@@ -24,7 +24,7 @@ enum LanguageReport {
 
     static func csv(date: Date) async -> String {
         let day = date.formatted(.iso8601.year().month().day())
-        var rows = ["engine,language,code,english_name,model_download,expected_accuracy,google_translate,google_code,notes,as_of"]
+        var rows = ["engine,language,code,english_name,model_download,expected_accuracy,google_translate,google_code,meta_omnilingual_asr,meta_mms_asr,notes,as_of"]
         for l in await LanguageOption.available() {
             let lang = Locale(identifier: l.code).language.languageCode?.identifier ?? l.code
             let quality: String, note: String
@@ -49,7 +49,8 @@ enum LanguageReport {
         for g in GoogleTranslate.languages where !covered.contains(base(g.code)) && !covered.contains(googleToEngine(g.code)) {
             rows.append([
                 "none", "\(g.name) (\(g.code))", g.code, g.name, "", "no transcription",
-                "yes", g.code, "Google Translate only (reference); no on-device engine transcribes it yet",
+                "yes", g.code, meta(MetaASR.covered[g.code]?.omnilingual), meta(MetaASR.covered[g.code]?.mms),
+                "Google Translate only (reference); no on-device engine transcribes it yet",
                 GoogleTranslate.asOf,
             ].map(field).joined(separator: ","))
         }
@@ -82,13 +83,19 @@ enum LanguageReport {
         return GoogleTranslate.languages.map(\.code).filter { base($0) == g && !($0 == "pt-PT" || $0 == "fr-CA") }
     }
 
+    /// "yes (ids)" or "no", for the Meta reference columns.
+    static func meta(_ ids: String?) -> String {
+        guard let ids, !ids.isEmpty else { return "no" }
+        return "yes (\(ids))"
+    }
+
     static func english(_ code: String) -> String {
         Locale(identifier: "en").localizedString(forLanguageCode: code) ?? code
     }
 
     static func row(_ engine: String, _ l: LanguageOption, _ english: String, _ model: String, _ q: String, _ note: String, _ day: String) -> String {
         let google = googleCodes(l.code)
-        return [engine, l.label, l.code, english, model, q, google.isEmpty ? "no" : "yes", google.joined(separator: " "), note, day]
+        return [engine, l.label, l.code, english, model, q, google.isEmpty ? "no" : "yes", google.joined(separator: " "), "", "", note, day]
             .map(field).joined(separator: ",")
     }
 
