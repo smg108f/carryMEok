@@ -1,3 +1,4 @@
+import AVFoundation
 import Foundation
 import Testing
 @testable import CarryCore
@@ -560,5 +561,66 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(x.contains(#"offset="3000/3000s" name="hello there friend""#))
         var vertical = ExportOptions(); vertical.videoShape = .vertical
         #expect(Exporter.fcpxml(p, vertical, audio: nil, backing: nil).contains(#"width="1080" height="1920""#))
+    }
+}
+
+@Suite struct KeyRobustnessTests {
+    /// Write samples to a temporary WAV file.
+    func wav(_ samples: [Float], rate: Double = 44100) throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".wav")
+        let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1)!
+        let file = try AVAudioFile(forWriting: url, settings: format.settings)
+        let buffer = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: AVAudioFrameCount(max(samples.count, 1)))!
+        buffer.frameLength = AVAudioFrameCount(samples.count)
+        for (i, v) in samples.enumerated() { buffer.floatChannelData![0][i] = v }
+        if !samples.isEmpty { try file.write(from: buffer) }
+        return url
+    }
+
+    @Test func silenceShortAndOddAudioDontCrash() async throws {
+        let cases: [[Float]] = [
+            [],                                                     // empty file
+            [Float](repeating: 0, count: 44100 * 3),                // silence
+            [Float](repeating: 0.3, count: 44100 * 2),              // DC offset only
+            (0..<200).map { _ in Float.random(in: -1...1) },        // a few milliseconds
+            (0..<44100 * 2).map { _ in Float.random(in: -1...1) },  // noise
+            (0..<44100 * 2).map { i -> Float in i % 2 == 0 ? 1 : -1 },  // Nyquist square wave
+            (0..<44100 * 2).map { i -> Float in Float(sin(2 * Double.pi * 20 * Double(i) / 44100)) }, // sub-bass hum
+            [Float](repeating: 0, count: 44100 * 20) + (0..<44100 * 3).map { i -> Float in   // long silent intro
+                Float(sin(2 * Double.pi * 330 * Double(i) / 44100)) * 0.4 },
+        ]
+        for c in cases {
+            let url = try wav(c)
+            let a = try await KeyDetector.analyze(vocals: url, backing: url)
+            if let r = a.range { #expect(r.lowest <= r.highest) }
+            try? FileManager.default.removeItem(at: url)
+        }
+    }
+
+    @Test func oddSampleRatesAndSilenceGiveNoKey() async throws {
+        for rate in [8000.0, 11025, 22050, 48000, 96000] {
+            let url = try wav([Float](repeating: 0, count: Int(rate) * 2), rate: rate)
+            let a = try await KeyDetector.analyze(vocals: url, backing: nil)
+            #expect(a.songKey == nil && a.vocalKey == nil && a.range == nil)
+            try? FileManager.default.removeItem(at: url)
+        }
+        // A plain tone at an odd rate still analyzes without trouble.
+        let tone = (0..<22050 * 3).map { i -> Float in Float(sin(2 * Double.pi * 440 * Double(i) / 22050)) * 0.5 }
+        let url = try wav(tone, rate: 22050)
+        let a = try await KeyDetector.analyze(vocals: url, backing: nil)
+        if let r = a.range { #expect(r.lowest <= r.highest) }
+        try? FileManager.default.removeItem(at: url)
+    }
+
+    @Test func nanSamplesAreSilence() {
+        var x: [Float] = []
+        for i in 0..<(11025 * 2) {
+            let v: Double = sin(2 * Double.pi * 220 * Double(i) / 11025) * 0.5
+            x.append(i % 7 == 0 ? Float.nan : Float(v))
+        }
+        x = x.map { $0.isFinite ? $0 : 0 }  // what loadMono does
+        let track = KeyDetector.pitchTrack(x, sampleRate: 11025)
+        #expect(!track.contains { !$0.isFinite })
+        #expect(KeyDetector.range(of: [Double.nan, Double.infinity]) == nil)
     }
 }

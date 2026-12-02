@@ -43,7 +43,7 @@ if flag("--key") {
     guard let path = args.first else { print(usage); exit(64) }
     let started = Date()
     let a = try await KeyDetector.analyze(vocals: URL(fileURLWithPath: path), backing: backing)
-    print("song key:", a.songKey?.description ?? "?", a.alternative.map { "(or \($0))" } ?? "", String(format: "confidence %.2f", a.confidence))
+    print("song key:", a.songKey?.description ?? "none detected", a.alternative.map { "(or \($0))" } ?? "", String(format: "confidence %.2f", a.confidence))
     print("vocal key:", a.vocalKey?.description ?? "?")
     if let r = a.range { print("vocal range:", r.description, "·", r.spanDescription, "·", r.fittingVoiceTypes.joined(separator: ", ")) }
     print(String(format: "%.1fs", Date().timeIntervalSince(started)))

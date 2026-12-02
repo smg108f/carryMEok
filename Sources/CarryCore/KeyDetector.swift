@@ -111,20 +111,22 @@ public enum KeyDetector {
             }
             var chroma = chromagram(mixed, sampleRate: sampleRate)
             var histogram = [Double](repeating: 0, count: 12)
-            for p in pitches { histogram[((Int(p.rounded()) % 12) + 12) % 12] += 1 }
+            for p in pitches where p.isFinite { histogram[((Int(p.rounded()) % 12) + 12) % 12] += 1 }
             // The sung melody counts as much as the harmony: an isolated vocal's spectrum is
             // mostly overtones, and its notes alone say a lot about the key.
             let cSum = chroma.reduce(0, +), hSum = histogram.reduce(0, +)
             if cSum > 0, hSum > 0 { chroma = (0..<12).map { chroma[$0] / cSum + histogram[$0] / hSum } }
             let ranked = rankKeys(chroma)
-            var result = KeyAnalysis(songKey: ranked.first?.key, vocalKey: nil, range: nil, confidence: 0, alternative: nil)
-            if ranked.count > 1 {
+            // A flat or empty profile (silence, noise, a hum) matches no key at all: say so.
+            let best = ranked.first.flatMap { $0.score.isFinite && $0.score > 0 ? $0.key : nil }
+            var result = KeyAnalysis(songKey: best, vocalKey: nil, range: nil, confidence: 0, alternative: nil)
+            if best != nil, ranked.count > 1 {
                 let gap = ranked[0].score - ranked[1].score
                 result.confidence = min(max(gap * 8, 0), 1) * min(max(ranked[0].score, 0), 1)
                 if gap < 0.04 { result.alternative = ranked[1].key }
             }
             if !pitches.isEmpty {
-                result.vocalKey = rankKeys(histogram).first?.key
+                result.vocalKey = rankKeys(histogram).first.flatMap { $0.score > 0 ? $0.key : nil }
                 result.range = range(of: pitches)
             }
             return result
@@ -143,7 +145,8 @@ public enum KeyDetector {
         let input = AVAudioPCMBuffer(pcmFormat: file.processingFormat, frameCapacity: chunk)!
         let outCapacity = AVAudioFrameCount(Double(chunk) * sampleRate / file.processingFormat.sampleRate) + 1024
         var samples: [Float] = []
-        samples.reserveCapacity(Int(Double(file.length) * sampleRate / file.processingFormat.sampleRate) + 1024)
+        let expected = Double(file.length) * sampleRate / file.processingFormat.sampleRate
+        if expected.isFinite, expected > 0, expected < 1e9 { samples.reserveCapacity(Int(expected) + 1024) }
         var done = false
         while !done {
             let output = AVAudioPCMBuffer(pcmFormat: target, frameCapacity: outCapacity)!
@@ -156,7 +159,8 @@ public enum KeyDetector {
             }
             if let error { throw error }
             if let ch = output.floatChannelData, output.frameLength > 0 {
-                samples.append(contentsOf: UnsafeBufferPointer(start: ch[0], count: Int(output.frameLength)))
+                // Damaged or unusual files can decode to NaN or infinite samples; treat those as silence.
+                samples.append(contentsOf: UnsafeBufferPointer(start: ch[0], count: Int(output.frameLength)).map { $0.isFinite ? $0 : 0 })
             }
             if status == .endOfStream || status == .error || output.frameLength == 0 { done = true }
         }
@@ -198,7 +202,8 @@ public enum KeyDetector {
             for tau in 1...maxLag {
                 let a = Double(frame[tau - 1]), b = Double(frame[window - tau])
                 m -= a * a + b * b
-                nsdf[tau] = m > 0 ? 2 * Double(r[tau]) / Double(n) / m : 0
+                let v = m > 1e-9 ? 2 * Double(r[tau]) / Double(n) / m : 0
+                nsdf[tau] = v.isFinite ? min(max(v, -1), 1) : 0
             }
             // Peaks after the first dip below zero; take the first one close to the highest.
             var peaks: [(Int, Double)] = []
@@ -216,9 +221,15 @@ public enum KeyDetector {
             let t = pick.0
             let (a, b, c) = (nsdf[t - 1], nsdf[t], nsdf[t + 1])
             let denom = a - 2 * b + c
-            let lag = Double(t) + (denom != 0 ? 0.5 * (a - c) / denom : 0)
-            let freq = sr / lag
-            out.append(69 + 12 * log2(freq / 440))
+            var lag = Double(t)
+            if denom.isFinite, abs(denom) > 1e-9 {
+                let shift = 0.5 * (a - c) / denom
+                if shift.isFinite, abs(shift) < 1 { lag += shift }
+            }
+            guard lag > 1 else { continue }
+            let midi = 69 + 12 * log2(sr / lag / 440)
+            // Only real, singable notes (about 30 Hz to 4 kHz); anything else is noise.
+            if midi.isFinite, (24.0...108.0).contains(midi) { out.append(midi) }
         }
         return out
     }
@@ -227,7 +238,8 @@ public enum KeyDetector {
     /// (breaths, slides and octave slips).
     static func range(of pitches: [Double]) -> VocalRange? {
         guard pitches.count >= 20 else { return nil }
-        let notes = pitches.map { Int($0.rounded()) }.sorted()
+        let notes = pitches.filter(\.isFinite).map { Int($0.rounded()) }.sorted()
+        guard notes.count >= 20 else { return nil }
         let lo = notes[Int(Double(notes.count - 1) * 0.03)]
         let hi = notes[Int(Double(notes.count - 1) * 0.97)]
         return VocalRange(lowest: lo, highest: hi)
@@ -257,6 +269,7 @@ public enum KeyDetector {
             for k in 1..<window / 2 where binClass[k] >= 0 {
                 let re = spec.real[k], im = spec.imaginary[k]
                 let mag = Double((re * re + im * im).squareRoot())
+                guard mag.isFinite else { continue }
                 c[binClass[k]] += mag
             }
             let total = c.reduce(0, +)
@@ -271,7 +284,8 @@ public enum KeyDetector {
 
     /// Every major and minor key, best match first, scored by correlation with its profile.
     static func rankKeys(_ chroma: [Double]) -> [(key: MusicalKey, score: Double)] {
-        guard chroma.reduce(0, +) > 0 else { return [] }
+        let total = chroma.reduce(0, +)
+        guard total.isFinite, total > 0, chroma.allSatisfy(\.isFinite) else { return [] }
         var scores: [(MusicalKey, Double)] = []
         for tonic in 0..<12 {
             for minor in [false, true] {

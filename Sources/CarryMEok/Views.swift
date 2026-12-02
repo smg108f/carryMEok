@@ -818,6 +818,9 @@ struct KeyPanel: View {
             Divider()
             if model.isAnalyzingKey {
                 HStack { ProgressView().controlSize(.small); Text("Listening for the key and range…") }
+            } else if let a = model.keyAnalysis, a.songKey == nil, a.vocalKey == nil, a.range == nil {
+                Text("No key detected. The audio may be silent, too short, or have no clear notes.")
+                    .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             } else if let a = model.keyAnalysis {
                 Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
                     if let key = a.songKey {
