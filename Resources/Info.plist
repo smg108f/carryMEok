@@ -13,6 +13,8 @@
 	<key>LSMinimumSystemVersion</key><string>26.0</string>
 	<key>LSApplicationCategoryType</key><string>public.app-category.music</string>
 	<key>NSHighResolutionCapable</key><true/>
+	<key>NSAccentColorName</key>
+	<string>AccentColor</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>CarryMEok transcribes your vocal tracks on this Mac to time the lyrics. Audio never leaves your computer.</string>
 	<key>UTExportedTypeDeclarations</key>

@@ -12,6 +12,7 @@ struct ContentView: View {
         } detail: {
             EditorPane(model: model)
         }
+        .tint(Brand.purple)
         .navigationTitle(model.title + (model.isDirty ? " — Edited" : ""))
         .toolbar { Toolbar(model: model) }
         .dropDestination(for: URL.self) { urls, _ in
@@ -376,7 +377,7 @@ struct KaraokeView: View {
             let lit = done / max(total, 1) <= progress
             done += Double(w.count + 1)
             var piece = AttributedString(w)
-            piece.foregroundColor = lit ? Color.accentColor : Color.primary.opacity(0.55)
+            piece.foregroundColor = lit ? Brand.pink : Color.primary.opacity(0.55)
             result += piece
             if i + 1 < words.count { result += AttributedString(" ") }
         }
@@ -389,7 +390,7 @@ struct KaraokeView: View {
         for (i, w) in line.words.enumerated() {
             let sungAlready = w.start <= t
             var piece = AttributedString(w.text)
-            piece.foregroundColor = sungAlready ? Color.accentColor : Color.primary.opacity(0.55)
+            piece.foregroundColor = sungAlready ? Brand.pink : Color.primary.opacity(0.55)
             if sungAlready && t < w.end { piece.underlineStyle = .single }
             result += piece
             if i + 1 < line.words.count { result += AttributedString(" ") }
@@ -465,7 +466,7 @@ struct TimelineView: View {
                 for line in model.project?.lines ?? [] where line.kind != .section {
                     let x0 = CGFloat(line.start / dur) * size.width
                     let x1 = CGFloat(line.end / dur) * size.width
-                    let color: Color = line.kind == .extra ? .purple : (line.isUnheard ? .orange : .accentColor)
+                    let color: Color = line.kind == .extra ? Brand.teal : (line.isUnheard ? .orange : Brand.purple)
                     let rect = CGRect(x: x0, y: size.height * 0.75, width: max(x1 - x0, 2), height: size.height * 0.2)
                     ctx.fill(Path(roundedRect: rect, cornerRadius: 2),
                              with: .color(color.opacity(line.id == model.selection ? 1 : 0.6)))
@@ -481,7 +482,7 @@ struct TimelineView: View {
                     ctx.draw(Text("B").font(.caption2.bold()).foregroundColor(.yellow), at: CGPoint(x: x1 - 6, y: 7))
                 }
                 let px = CGFloat(player.currentTime / dur) * size.width
-                ctx.fill(Path(CGRect(x: px - 0.75, y: 0, width: 1.5, height: size.height)), with: .color(.red))
+                ctx.fill(Path(CGRect(x: px - 0.75, y: 0, width: 1.5, height: size.height)), with: .color(Brand.pink))
             }
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0).onChanged { g in
@@ -575,7 +576,7 @@ struct LineRow: View {
                     TextField("Lyric", text: Binding(get: { line.text }, set: { v in model.editText(line.id, v) }))
                         .textFieldStyle(.plain)
                         .font(.system(size: 15, weight: isCurrent ? .semibold : .regular))
-                        .foregroundStyle(isCurrent ? Color.accentColor : .primary)
+                        .foregroundStyle(isCurrent ? Brand.pink : .primary)
                         .scriptDirection(of: line.text)
                     if model.hasSecondLines {
                         TextField("Second line", text: Binding(get: { line.secondary ?? "" },
@@ -596,7 +597,7 @@ struct LineRow: View {
                 .help("Set this line's start to the playhead")
             }
             .padding(.vertical, 2)
-            .background(isCurrent ? Color.accentColor.opacity(0.08) : .clear)
+            .background(isCurrent ? Brand.pink.opacity(0.10) : .clear)
         }
     }
 }
@@ -606,7 +607,7 @@ struct Badge: View {
     var body: some View {
         Group {
             if line.kind == .extra {
-                Image(systemName: "plus.bubble").foregroundStyle(.purple)
+                Image(systemName: "plus.bubble").foregroundStyle(Brand.teal)
                     .help("Sung, but not in the lyrics hint. Keep, edit, or delete it.")
             } else if line.isUnheard {
                 Image(systemName: "questionmark.circle").foregroundStyle(.orange)
@@ -916,7 +917,7 @@ struct LogoView: View {
 /// The Transcribe button: teal (#23ABA7) in light and dark mode, whether or not the window is in
 /// front. Near-black text reads at about 7:1 on it; white would only manage about 2.8:1.
 struct TealButtonStyle: ButtonStyle {
-    static let teal = Color(red: 0x23 / 255, green: 0xAB / 255, blue: 0xA7 / 255)
+    static let teal = Brand.teal
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
@@ -929,5 +930,27 @@ struct TealButtonStyle: ButtonStyle {
                 .fill(Self.teal.opacity(configuration.isPressed ? 0.8 : 1)))
             .opacity(isEnabled ? 1 : 0.45)
             .contentShape(Rectangle())
+    }
+}
+
+/// Colors from the logo and banner. Each has a light-mode shade dark enough to read on white and a
+/// dark-mode shade light enough to read on black (all at least 4.5:1 as text).
+enum Brand {
+    /// The logo's "carry" pink (#FF81B5), for the line being sung. Light mode: #C42D78.
+    static let pink = adaptive(light: 0xC42D78, dark: 0xFF81B5)
+    /// The logo's "ok" purple (#C7A1F4) family, the app accent. Light #7A45C8, dark #9A6BE0, so white
+    /// text on a selection still reads.
+    static let purple = adaptive(light: 0x7A45C8, dark: 0x9A6BE0)
+    /// The Transcribe button's teal, also used for extra sung lines.
+    static let teal = Color(red: 0x23 / 255, green: 0xAB / 255, blue: 0xA7 / 255)
+
+    static func adaptive(light: UInt32, dark: UInt32) -> Color {
+        func ns(_ v: UInt32) -> NSColor {
+            NSColor(srgbRed: CGFloat((v >> 16) & 0xFF) / 255, green: CGFloat((v >> 8) & 0xFF) / 255,
+                    blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+        }
+        return Color(nsColor: NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? ns(dark) : ns(light)
+        })
     }
 }
