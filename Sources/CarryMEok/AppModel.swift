@@ -115,6 +115,28 @@ final class AppModel {
         do { try player.load(url) } catch { status = .failed("Couldn't open the audio: \(error.localizedDescription)") }
         waveform = []
         Task { waveform = await Waveform.envelope(of: url) }
+        analyzeKey()
+    }
+
+    // MARK: Key and range
+
+    /// The song's key and the vocal range, found when the audio is loaded.
+    var keyAnalysis: KeyAnalysis?
+    var isAnalyzingKey = false
+    @ObservationIgnored private var keyTask: Task<Void, Never>?
+
+    func analyzeKey() {
+        keyTask?.cancel()
+        keyAnalysis = nil
+        guard let audioURL else { return }
+        isAnalyzingKey = true
+        let backing = backingURL
+        keyTask = Task {
+            let result = try? await KeyDetector.analyze(vocals: audioURL, backing: backing)
+            guard !Task.isCancelled else { return }
+            keyAnalysis = result
+            isAnalyzingKey = false
+        }
     }
 
     func chooseBacking() {
@@ -130,6 +152,7 @@ final class AppModel {
             if let url { try player.loadBacking(url) } else { player.unloadBacking() }
             backingURL = url
             project?.backingPath = url?.path
+            analyzeKey()
         } catch {
             status = .failed("Couldn't open the backing track: \(error.localizedDescription)")
         }

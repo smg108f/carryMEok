@@ -14,6 +14,7 @@ USAGE:
   --model <variant>  Whisper model: tiny, base, small (default), large-v3-v20240930_626MB, large-v3-v20240930_turbo
   --no-vocabulary    don't steer the recognizer with the lyrics' words
   --words            also print every recognized word with its time
+  --key              find the song's key and the vocal range instead (add --backing <file> for the instrumental)
   --languages        list the languages each engine supports on this Mac
   --languages-csv    the same as CSV with an expected-accuracy column (see docs/localization-support.csv)
 """
@@ -35,6 +36,17 @@ if flag("--languages") {
     for l in await LanguageOption.available() { print("  " + l.label, l.isInstalled ? "· installed" : "") }
     print("WhisperKit:")
     for l in WhisperEngine.languages { print("  " + l.label) }
+    exit(0)
+}
+if flag("--key") {
+    let backing = take("--backing").map { URL(fileURLWithPath: $0) }
+    guard let path = args.first else { print(usage); exit(64) }
+    let started = Date()
+    let a = try await KeyDetector.analyze(vocals: URL(fileURLWithPath: path), backing: backing)
+    print("song key:", a.songKey?.description ?? "?", a.alternative.map { "(or \($0))" } ?? "", String(format: "confidence %.2f", a.confidence))
+    print("vocal key:", a.vocalKey?.description ?? "?")
+    if let r = a.range { print("vocal range:", r.description, "·", r.spanDescription, "·", r.fittingVoiceTypes.joined(separator: ", ")) }
+    print(String(format: "%.1fs", Date().timeIntervalSince(started)))
     exit(0)
 }
 let lyricsPath = take("--lyrics")

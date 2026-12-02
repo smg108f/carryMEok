@@ -16,19 +16,28 @@ enum Snapshot {
         let size = NSSize(width: 1200, height: 800)
         let window = NSWindow(contentRect: NSRect(origin: .zero, size: size),
                               styleMask: [.titled, .resizable], backing: .buffered, defer: false)
-        window.contentView = NSHostingView(rootView: ContentView(model: model).frame(width: size.width, height: size.height))
+        if args.contains("--key-panel") {
+            // Render the key popover's contents instead of the window.
+            window.contentView = NSHostingView(rootView: KeyPanel(model: model, player: model.player).padding().frame(width: 360)
+                .background(Color(nsColor: .windowBackgroundColor)))
+            window.setContentSize(NSSize(width: 360, height: 420))
+        } else {
+            window.contentView = NSHostingView(rootView: ContentView(model: model).frame(width: size.width, height: size.height))
+        }
 
         Task {
-            while model.isWorking || (model.project == nil && model.audioURL != nil && !isFailed(model)) {
+            while model.isWorking || model.isAnalyzingKey || (model.project == nil && model.audioURL != nil && !isFailed(model)) {
                 try? await Task.sleep(for: .milliseconds(200))
             }
             model.player.seek(to: at)
+            if let i = args.firstIndex(of: "--rate"), let r = Float(args[i + 1]) { model.player.rate = r }
+            if let i = args.firstIndex(of: "--semitones"), let n = Int(args[i + 1]) { model.player.semitones = n }
             if let i = args.firstIndex(of: "--play-seconds"), let secs = Double(args[i + 1]) {
                 // Play muted vocals over the backing for a while, seeking once midway, then report sync.
                 model.player.vocalsMuted = true
                 model.player.play()
                 try? await Task.sleep(for: .seconds(secs / 2))
-                print("while playing:", model.player.trackPositions)
+                print("while playing:", model.player.trackPositions, "playhead:", model.player.currentTime)
                 model.player.seek(to: at + 20)
                 try? await Task.sleep(for: .seconds(secs / 2))
                 print("while playing after seek:", model.player.trackPositions)

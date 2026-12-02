@@ -362,6 +362,7 @@ struct TransportBar: View {
                    in: 0...max(player.duration, 0.1))
             Text(TimeFormat.clock(player.duration)).monospacedDigit().foregroundStyle(.secondary)
             SpeedControl(player: player)
+            KeyControl(model: model, player: player)
             Toggle(isOn: $player.vocalsMuted) { Image(systemName: player.vocalsMuted ? "mic.slash.fill" : "mic.fill") }
                 .toggleStyle(.button)
                 .help(player.vocalsMuted ? "Unmute vocals (⌥⌘V)" : "Mute vocals to sing along (⌥⌘V)")
@@ -678,6 +679,99 @@ struct SpeedControl: View {
                 .buttonStyle(.borderless)
                 .disabled(player.rate >= Player.rateRange.upperBound)
                 .help("Faster by 0.05× (⌥⌘=)")
+        }
+    }
+}
+
+/// Key change for playback, with the detected key and vocal range before and after the change.
+struct KeyControl: View {
+    let model: AppModel
+    @Bindable var player: Player
+    @State private var showing = false
+
+    var label: String {
+        let shift = player.semitones == 0 ? "" : " " + KeyControl.signed(player.semitones)
+        if let key = model.keyAnalysis?.songKey { return key.shifted(by: player.semitones).description + shift }
+        return "Key" + shift
+    }
+
+    static func signed(_ n: Int) -> String { n > 0 ? "+\(n)" : "\(n)" }
+
+    var body: some View {
+        Button { showing.toggle() } label: {
+            Label(label, systemImage: "tuningfork").labelStyle(.titleAndIcon)
+        }
+        .buttonStyle(.borderless)
+        .help("Change the key of playback, and see the song's key and the vocal range (⌥⌘[ lower, ⌥⌘] higher)")
+        .popover(isPresented: $showing, arrowEdge: .bottom) {
+            KeyPanel(model: model, player: player).padding().frame(width: 360)
+        }
+    }
+}
+
+struct KeyPanel: View {
+    let model: AppModel
+    @Bindable var player: Player
+
+    var body: some View {
+        let n = player.semitones
+        VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Key change").font(.headline)
+                Spacer()
+                Stepper(value: $player.semitones, in: Player.semitoneRange) {
+                    Text(n == 0 ? "Original" : "\(KeyControl.signed(n)) semitone\(abs(n) == 1 ? "" : "s")")
+                        .monospacedDigit()
+                }
+                Button("Reset") { player.semitones = 0 }.disabled(n == 0)
+            }
+            Text("Moves the vocals and backing up or down together, at the same speed. Playback only: exports keep the original audio. Each semitone is one piano key; 12 is an octave. Changes bigger than 2 or 3 make voices sound less natural.")
+                .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            Divider()
+            if model.isAnalyzingKey {
+                HStack { ProgressView().controlSize(.small); Text("Listening for the key and range…") }
+            } else if let a = model.keyAnalysis {
+                Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 6) {
+                    if let key = a.songKey {
+                        GridRow {
+                            Text("Song key").foregroundStyle(.secondary)
+                            Text(n == 0 ? key.description : "\(key.shifted(by: n)) (was \(key))").bold()
+                        }
+                        if let alt = a.alternative {
+                            GridRow { Text(""); Text("Could also be heard as \(alt.shifted(by: n))").font(.caption).foregroundStyle(.secondary) }
+                        }
+                    }
+                    if let v = a.vocalKey, v != a.songKey {
+                        GridRow {
+                            Text("Melody fits").foregroundStyle(.secondary)
+                            Text(v.shifted(by: n).description)
+                        }
+                    }
+                    if let r = a.range {
+                        GridRow {
+                            Text("Vocal range").foregroundStyle(.secondary)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(n == 0 ? r.description : "\(r.shifted(by: n).description) (was \(r.description))").bold()
+                                Text("Lowest to highest note sung · \(r.spanDescription)").font(.caption).foregroundStyle(.secondary)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                let fits = r.shifted(by: n).fittingVoiceTypes
+                                Text(fits.isEmpty ? "Wider than one typical voice type." : "Fits a typical \(fits.joined(separator: " or ")) range.")
+                                    .font(.caption).foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+                if let key = a.songKey?.shifted(by: n) {
+                    Text("For a live pitch-correction plugin: key **\(key.tonicName)**, scale **\(key.isMinor ? "minor" : "major")**.")
+                        .font(.callout)
+                }
+                Text("Found on this Mac from the audio, so treat it as a good guess. The range is most accurate from an isolated vocal track; from a full mix it can pick up bass notes.")
+                    .font(.caption).foregroundStyle(.tertiary).fixedSize(horizontal: false, vertical: true)
+            } else if model.audioURL != nil {
+                Text("Couldn't find the key in this audio.").foregroundStyle(.secondary)
+            } else {
+                Text("Choose a vocals track to find its key and range.").foregroundStyle(.secondary)
+            }
         }
     }
 }

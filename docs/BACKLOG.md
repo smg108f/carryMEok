@@ -7,7 +7,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | --- | --- | --- | --- |
 | 1 | Undo / redo | S | Done |
 | 2 | A–B loop | S | Idea |
-| 3 | Key change and finer speed steps | S | Speed: Done. Key change: Idea |
+| 3 | Key change, key detection and finer speed steps | S | Done |
 | 4 | Import LRC / SRT / VTT / TTML | S–M | Done |
 | 5 | TTML export with an Apple-style lint | S–M | Idea |
 | 6 | On-device stem separation | L | Out of scope (possible separate app) |
@@ -31,13 +31,21 @@ undoes typing there.
 Mark a start and end point and loop that stretch while practising a hard line. Could also loop the
 selected line or verse.
 
-### 3. Key change and finer speed steps (S) · Speed done
+### 3. Key change, key detection and finer speed steps (S) · Done
 **Speed: Done.** 0.5× to 2× in 0.05 steps, slower or faster, with the pitch unchanged. Tortoise and hare
 buttons step it, the menu between them has presets, and ⌥⌘- / ⌥⌘= / ⌥⌘0 work from the keyboard. Faster
 playback helps when reworking a slow song (country or folk) into a faster genre.
 
-**Key change: Idea.** Transpose playback up or down in semitones to fit your range, without changing the
-speed.
+**Key change: Done.** The tuning-fork button in the transport bar (or ⌥⌘[ / ⌥⌘]) moves playback up or down
+by up to 12 semitones, vocals and backing together, at the same speed. Playback only; exports keep the
+original audio. Plain shifting, so voices sound less natural beyond 2 or 3 semitones.
+
+**Key and range detection: Done.** For people who don't know their key or range. When audio loads, the app
+finds the song's key (harmony and sung melody combined, Krumhansl–Kessler profiles) and the vocal's lowest
+and highest held notes (pitch tracking), all on-device in under a second. The key panel shows both before
+and after the key change, which typical voice types the range fits, and the key and scale to set in a live
+pitch-correction plugin. The range is most reliable from an isolated vocal. `carryme --key <file>` prints the
+same.
 
 ### 4. Import LRC / SRT / VTT / TTML (S–M) · Done
 Open timed lyrics made elsewhere, check them against the audio and fix them, instead of starting from a

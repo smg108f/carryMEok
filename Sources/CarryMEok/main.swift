@@ -45,6 +45,10 @@ struct CarryMEokApp: App {
                 Button("Faster") { model.player.changeRate(by: 1) }.keyboardShortcut("=", modifiers: [.command, .option])
                 Button("Normal Speed") { model.player.rate = 1 }.keyboardShortcut("0", modifiers: [.command, .option])
                 Divider()
+                Button("Key Down a Semitone") { model.player.semitones -= 1 }.keyboardShortcut("[", modifiers: [.command, .option])
+                Button("Key Up a Semitone") { model.player.semitones += 1 }.keyboardShortcut("]", modifiers: [.command, .option])
+                Button("Original Key") { model.player.semitones = 0 }
+                Divider()
                 Toggle("Mute Vocals", isOn: Bindable(model.player).vocalsMuted)
                     .keyboardShortcut("v", modifiers: [.command, .option])
                 Toggle("Mute Backing Track", isOn: Bindable(model.player).backingMuted)

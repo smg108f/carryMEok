@@ -409,3 +409,61 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         #expect(back.lines[2].secondary == "ya nour el ain" && back.secondLyrics == "ya nour el ain")
     }
 }
+
+@Suite struct KeyTests {
+    /// A sine melody at 11,025 Hz: each MIDI note held for `seconds`.
+    func melody(_ notes: [Int], seconds: Double = 0.4) -> [Float] {
+        let sr = KeyDetector.sampleRate
+        var out: [Float] = []
+        for n in notes {
+            let f = 440 * pow(2, Double(n - 69) / 12)
+            for i in 0..<Int(sr * seconds) { out.append(Float(0.5 * sin(2 * .pi * f * Double(i) / sr))) }
+        }
+        return out
+    }
+
+    @Test func loadsWholeFile() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appendingPathComponent("test/0 Lead Vocals.wav")
+        guard FileManager.default.fileExists(atPath: url.path) else { return }
+        let x = try KeyDetector.loadMono(url)
+        #expect(abs(Double(x.count) / KeyDetector.sampleRate - 154.9) < 1)
+    }
+
+    @Test func pitchAndRangeOfAMelody() {
+        // A natural minor, A3 up to E5 and back.
+        let notes = [57, 59, 60, 62, 64, 65, 67, 69, 71, 72, 74, 76, 74, 72, 69, 64, 60, 57]
+        let pitches = KeyDetector.pitchTrack(melody(notes), sampleRate: KeyDetector.sampleRate)
+        #expect(pitches.count > 100)
+        let r = KeyDetector.range(of: pitches)
+        #expect(r == VocalRange(lowest: 57, highest: 76))
+        var hist = [Double](repeating: 0, count: 12)
+        for p in pitches { hist[Int(p.rounded()) % 12] += 1 }
+        let key = KeyDetector.rankKeys(hist).first?.key
+        #expect(key == MusicalKey(tonic: 9, isMinor: true) || key == MusicalKey(tonic: 0, isMinor: false))
+    }
+
+    @Test func chromaFindsTheKeyOfChords() {
+        // G major: G B D, C E G, D F# A, G B D, mixed as chords.
+        let chords = [[55, 59, 62], [60, 64, 67], [62, 66, 69], [55, 59, 62], [55, 59, 62]]
+        var x: [Float] = []
+        for c in chords {
+            let parts = c.map { melody([$0], seconds: 1) }
+            x += (0..<parts[0].count).map { i in parts.reduce(0) { $0 + $1[i] } / 3 }
+        }
+        #expect(KeyDetector.rankKeys(KeyDetector.chromagram(x, sampleRate: KeyDetector.sampleRate)).first?.key
+                == MusicalKey(tonic: 7, isMinor: false))
+    }
+
+    @Test func plainWords() {
+        let k = MusicalKey(tonic: 9, isMinor: true)
+        #expect(k.description == "A minor" && k.shifted(by: 2).description == "B minor")
+        #expect(k.relative.description == "C major")
+        #expect(MusicalKey(tonic: 10, isMinor: false).description == "B♭ major")
+        #expect(NoteName.name(midi: 60) == "C4" && NoteName.name(midi: 57) == "A3")
+        let r = VocalRange(lowest: 52, highest: 69)
+        #expect(r.description == "E3 to A4" && r.spanDescription == "17 semitones, about 1½ octaves")
+        #expect(r.fittingVoiceTypes == ["baritone", "tenor"])
+        #expect(r.shifted(by: -2).description == "D3 to G4")
+    }
+}
