@@ -4,6 +4,10 @@
 
 *by smg108f, lead ELF (Elective Labor Force) of völuntyr*
 
+![carryMEok text logo](docs/logo-text.png)
+
+*What's in the name, fonts and colors: [logo lore](docs/LOGO-LORE.md).*
+
 a vibe coded app/plugin that aids SUNO song makers in redeeming their machine product into a human made effort. it transcribes voice-to-text in subtitle exportable form so it presumably would be useful for covering human-made songs, making lyrical videos, preparing karaoke text for distributor upload and teleprompter pacing just as well.
 
 CarryMEok is a macOS app. It listens to a vocal track, works out when each lyric line is sung, lets you check and
@@ -206,6 +210,6 @@ Planned and possible features are in [docs/BACKLOG.md](docs/BACKLOG.md).
 
 ## Why this exists
 
-The longer story, in the author's own words, is in [ORIGINS.md](ORIGINS.md). The short version: no cash grab here,
+The longer story, in the author's own words, is in [ORIGINS.md](ORIGINS.md), and what the name, fonts and colors mean is in [the logo lore](docs/LOGO-LORE.md). The short version: no cash grab here,
 just a tool that may or may not be helpful. If it helps you, a comment is appreciated, and if you're feeling
 generous you can [buy the author a coffee](https://buymeacoffee.com/smg108f).

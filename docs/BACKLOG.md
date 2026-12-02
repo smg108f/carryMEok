@@ -25,6 +25,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 18 | DAW plugin version of carryMEok | L | Assess later, after the remaining features |
 | 19 | Windows support | L | Idea |
 | 20 | Linux support | L | Idea |
+| 21 | CD+G karaoke export | S–M | Low priority, ignore |
 
 ## Details
 
@@ -87,6 +88,9 @@ someday. For now, use the stems SUNO or a DAW provides as the backing track.
 ### 7. Pitch guide from the lead vocal, plus UltraStar and MIDI export (M–L) · Low priority, ignore
 Track the melody of the lead vocal and show it as a pitch line to sing against, with your own pitch from
 the mic drawn on top; export as an UltraStar song file or MIDI.
+
+The UltraStar and MIDI exports are low priority, ignore too: music videos for a karaoke-tour album will be
+made from the lyric video timeline export (#9) instead.
 
 Kept out on purpose. carryMEok exists to help you humanize a machine-made demo, which means learning to
 love what makes a voice human: vocal cords detune to move between pitches, and emotion shapes the waver
@@ -206,3 +210,7 @@ detection) is plain Swift and could be shared or translated.
 ### 20. Linux support (L)
 The same port as #19 for Linux, with the same constraint: transcription stays on the computer (whisper.cpp
 or similar), and nothing from Meta.
+
+### 21. CD+G karaoke export (S–M) · Low priority, ignore
+CD+Graphics, the format of karaoke discs and the machines that play them. Nobody, including the author, is
+making CD+G discs anymore. Karaoke-tour album videos will come from the lyric video timeline export (#9).
