@@ -12,7 +12,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 5 | TTML export with an Apple-style lint | S–M | Idea |
 | 6 | On-device stem separation | L | Out of scope (possible separate app) |
 | 7 | Pitch guide from the lead vocal, plus UltraStar and MIDI export | M–L | Low priority, ignore |
-| 8 | Record a take over the backing track | M | Idea |
+| 8 | Record a take over the backing track | M | Low priority, ignore (standalone app) |
 | 9 | Render a lyric / karaoke video (MP4) | M–L | Idea |
 | 10 | ASS karaoke (`\k`) export | S | Idea |
 | 11 | Full-screen sing-along mode with mirror flip and countdown | S–M | Idea |
@@ -22,6 +22,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 15 | Improve A–B loop UI/UX | S–M | Low priority |
 | 16 | Track the vocal's musical notes (a reference for a pitch meter) | M | Low priority, ignore |
 | 17 | Chord detection | M | Low priority, ignore (belongs in a stem separator) |
+| 18 | DAW plugin version of carryMEok | L | Assess later, after the remaining features |
 
 ## Details
 
@@ -89,8 +90,14 @@ A pitch meter makes sense in a karaoke game, where you're imitating someone else
 an audience. It also assumes the notes are already decided, which isn't true of your own song while you're
 still finding it.
 
-### 8. Record a take over the backing track (M)
+### 8. Record a take over the backing track (M) · Low priority, ignore (standalone app)
 Record your voice while the backing plays and the lyrics scroll, to try a take before moving to the DAW.
+
+Not for the standalone app. Between GarageBand, Audacity, Reaper and the entry-level versions of the bigger
+DAWs, there's no good reason to learn to record in some arbitrary app. Even a smartphone could record in the
+background, but a field recorder will sound better: phone mics are usually poor and run through a machine
+"enhancement" model. Comping and vocal stacks would clutter the app and blur what carryMEok is for. An easier
+path into recording yourself is better served by a DAW plugin version (#18).
 
 ### 9. Render a lyric / karaoke video (MP4) (M–L)
 Export a video of the lyrics highlighting in time with the song, for lyric videos and karaoke uploads.
@@ -161,3 +168,8 @@ emo-glitch-gothic, chiptune-trap or acid-dungeon-synth don't. Many, if not most,
 piano or guitar, and plenty of producers can't either. Telling people "these are the chords you should use"
 helps them less than letting them fiddle with the MIDI and samples they can find. Chord detection belongs in
 a stem separator (see #6), not in this app.
+
+### 18. DAW plugin version of carryMEok (L) · Assess later
+Once the remaining proposed features are worked through, assess whether carryMEok can become a DAW plugin
+(e.g. AU / VST3), so the timed lyrics scroll in the same place you record, with an easier move from
+practising to recording yourself. Recording, comping and vocal stacks stay with the DAW (see #8).
