@@ -144,8 +144,7 @@ struct SetupPane: View {
                 Label(model.project == nil ? "Transcribe" : "Transcribe Again", systemImage: "text.badge.checkmark")
                     .frame(maxWidth: .infinity)
             }
-            .controlSize(.large)
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(TealButtonStyle())
             .disabled(model.audioURL == nil || model.isWorking)
             .keyboardShortcut("r", modifiers: .command)
 
@@ -911,5 +910,24 @@ struct LogoView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityLabel("carryMEok")
         }
+    }
+}
+
+/// The Transcribe button: teal (#23ABA7) in light and dark mode, whether or not the window is in
+/// front. Near-black text reads at about 7:1 on it; white would only manage about 2.8:1.
+struct TealButtonStyle: ButtonStyle {
+    static let teal = Color(red: 0x23 / 255, green: 0xAB / 255, blue: 0xA7 / 255)
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.body.weight(.semibold))
+            .foregroundStyle(Color(red: 0.02, green: 0.10, blue: 0.10))
+            .padding(.vertical, 7)
+            .padding(.horizontal, 12)
+            .background(RoundedRectangle(cornerRadius: 8, style: .continuous)
+                .fill(Self.teal.opacity(configuration.isPressed ? 0.8 : 1)))
+            .opacity(isEnabled ? 1 : 0.45)
+            .contentShape(Rectangle())
     }
 }
