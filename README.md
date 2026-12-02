@@ -35,6 +35,10 @@ mind) or as subtitle and karaoke files. Everything runs **on your Mac**: no audi
 | `.lrc` (optionally with per-word times) | Karaoke and music players |
 | `.carryme` | The project itself (JSON), to come back and keep editing |
 
+Already have timed lyrics from somewhere else? **Import** LRC, SRT, WebVTT or TTML (File > Import Timed Lyrics…,
+⇧⌘I, or drop the file on the window) to check and fix them against the audio. Word timings and TTML song parts
+come along.
+
 ### About the Elgato Prompter
 
 The Prompter scrolls a script; it doesn't play timed subtitles. Elgato's Virtual Prompter (in Elgato Studio)

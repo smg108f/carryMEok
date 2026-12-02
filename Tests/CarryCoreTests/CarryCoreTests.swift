@@ -237,3 +237,72 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
         v = h.undo(v)!; #expect(v == "")
     }
 }
+
+@Suite struct ImportTests {
+    func exported() -> SongProject {
+        let hint = LyricsHint(parsing: "[verse]\nhello there friend\nhow are you\n\n[chorus]\nsing it loud")
+        let rec = heard("hello there friend", from: 1) + heard("how are you", from: 4) + heard("sing it loud", from: 12)
+        let (lines, _) = Aligner.align(hint: hint, recognized: rec, duration: 20)
+        return SongProject(title: "Demo", lines: lines, recognized: rec, duration: 20)
+    }
+
+    @Test func srtRoundTrip() {
+        let lines = Importer.srt(Exporter.srt(exported(), .init()))
+        #expect(lines.map(\.text) == ["hello there friend", "how are you", "sing it loud"])
+        #expect(abs(lines[1].start - 4) < 0.002)
+        #expect(lines[2].stanzaBreakBefore)
+    }
+
+    @Test func lrcRoundTripWithWordTimes() {
+        var o = ExportOptions()
+        o.lrcWordTimes = true
+        let r = Importer.lrc(Exporter.lrc(exported(), o))
+        #expect(r.title == "Demo")
+        #expect(r.lines.map(\.text) == ["hello there friend", "how are you", "sing it loud"])
+        #expect(abs(r.lines[0].words[1].start - 1.5) < 0.011)
+    }
+
+    @Test func lrcWithRepeatedTimestampsAndBlankLines() {
+        let r = Importer.lrc("[ar:x]\n[00:10.00][00:30.00]chorus line\n[00:05.00]intro line\n[00:20.00]\n[00:25.00]verse two\n")
+        #expect(r.lines.map(\.text) == ["intro line", "chorus line", "verse two", "chorus line"])
+        #expect(r.lines.map(\.start) == [5, 10, 25, 30])
+        #expect(r.lines[2].stanzaBreakBefore && !r.lines[3].stanzaBreakBefore)
+    }
+
+    @Test func vttWithKaraokeTags() {
+        let lines = Importer.vtt("""
+        WEBVTT
+
+        NOTE made somewhere else
+
+        intro
+        00:01.000 --> 00:03.000 align:center
+        <c>hello</c> <00:00:02.000><c>world</c>
+        """)
+        #expect(lines.count == 1)
+        #expect(lines[0].text == "hello world")
+        #expect(lines[0].words.map(\.start) == [1, 2])
+    }
+
+    @Test func ttmlWithSectionsAndSpans() {
+        let xml = """
+        <tt xmlns="http://www.w3.org/ns/ttml" xmlns:itunes="http://music.apple.com/lyric-ttml-internal">
+          <head><metadata><ttm:title xmlns:ttm="http://www.w3.org/ns/ttml#metadata">Song</ttm:title></metadata></head>
+          <body><div itunes:songPart="Verse">
+            <p begin="00:01.000" end="00:03.000"><span begin="1s" end="1.5s">hello</span> <span begin="1.5s" end="3s">world</span></p>
+          </div><div itunes:songPart="Chorus">
+            <p begin="10.5s" dur="2s">sing<br/>along</p>
+          </div></body></tt>
+        """
+        let r = Importer.ttml(Data(xml.utf8))
+        #expect(r.title == "Song")
+        #expect(r.lines.map(\.kind) == [.section, .lyric, .section, .lyric])
+        #expect(r.lines[1].words.map(\.start) == [1, 1.5])
+        #expect(r.lines[3].text == "sing along" && r.lines[3].end == 12.5 && r.lines[3].stanzaBreakBefore)
+    }
+
+    @Test func plainLyricsForTheHint() {
+        let text = Importer.plainLyrics(Importer.srt(Exporter.srt(exported(), .init())))
+        #expect(text == "hello there friend\nhow are you\n\nsing it loud\n")
+    }
+}

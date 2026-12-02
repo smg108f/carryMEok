@@ -1,14 +1,14 @@
 # carryMEok feature backlog
 
 Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, with a rough size
-(S = an afternoon, M = a few days, L = a week or more) and where each stands. Last updated 2026-12-01.
+(S = an afternoon, M = a few days, L = a week or more) and where each stands. Last updated 2026-12-02.
 
 | # | Feature | Size | Status |
 | --- | --- | --- | --- |
 | 1 | Undo / redo | S | Done |
 | 2 | A–B loop | S | Idea |
 | 3 | Key change and finer speed steps | S | Idea |
-| 4 | Import LRC / SRT / VTT / TTML | S–M | Idea |
+| 4 | Import LRC / SRT / VTT / TTML | S–M | Done |
 | 5 | TTML export with an Apple-style lint | S–M | Idea |
 | 6 | On-device stem separation | L | Idea |
 | 7 | Pitch guide from the lead vocal, plus UltraStar and MIDI export | M–L | Idea |
@@ -18,7 +18,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 11 | Full-screen sing-along mode with mirror flip and countdown | S–M | Idea |
 | 12 | Duets and overlapping lines | M | Low priority |
 | 13 | Shift a section or the whole song | S | Idea |
-| 14 | Translation lines and syllable timing | M | Low priority (syllables: ignore for now) |
+| 14 | Translation lines and syllable timing | M | Translation: declined. Syllables: low priority, ignore for now |
 
 ## Details
 
@@ -35,9 +35,11 @@ selected line or verse.
 Transpose the playback up or down in semitones to fit your range, and add more speed steps than the
 current 0.5× / 0.75× / 1×, both without changing the other (time-pitch processing).
 
-### 4. Import LRC / SRT / VTT / TTML (S–M)
+### 4. Import LRC / SRT / VTT / TTML (S–M) · Done
 Open timed lyrics made elsewhere, check them against the audio and fix them, instead of starting from a
-transcription.
+transcription. File > Import Timed Lyrics… (⇧⌘I), Load > Timed Lyrics, or drop the file on the window. Keeps
+word timings from enhanced LRC, WebVTT karaoke tags and TTML spans, and TTML song parts as sections.
+Importing over existing lines can be undone.
 
 ### 5. TTML export with an Apple-style lint (S–M)
 Export TTML for distributors and Apple Music-style time-synced lyrics, with checks for common rejection
@@ -75,6 +77,11 @@ Revisit if SUNO adds better controls for generating duets.
 Move every line in a verse, or the whole song, earlier or later at once, for audio with a different
 intro length than the one transcribed.
 
-### 14. Translation lines and syllable timing (M) · Low priority
-A second line under each lyric for a translation, and timing per syllable. Syllable timing is ignored for
-now: it suits English poorly and could confuse people. Revisit for a future karaoke-tour album.
+### 14. Translation lines and syllable timing (M)
+**Translation lines: declined.** A second line under each lyric with a translation (as some karaoke shows
+pair Japanese and English). For a lyricist who writes words for their meaning as much as their sound,
+forcing a translation in feels paternal; listeners who understand the language can judge whether it makes
+sense.
+
+**Syllable timing: low priority, ignore for now.** It suits English poorly and could confuse people.
+Revisit for a future karaoke-tour album.

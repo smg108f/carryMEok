@@ -22,6 +22,7 @@ struct CarryMEokApp: App {
                 Button("Choose Audio…") { model.chooseAudio() }.keyboardShortcut("o", modifiers: [.command, .shift])
                 Button("Load Lyrics…") { model.chooseLyrics() }.keyboardShortcut("l", modifiers: [.command, .shift])
                 Button("Open Project…") { model.openProjectPanel() }.keyboardShortcut("o")
+                Button("Import Timed Lyrics…") { model.importTimedLyricsPanel() }.keyboardShortcut("i", modifiers: [.command, .shift])
             }
             CommandGroup(replacing: .undoRedo) {
                 Button(model.history.undoName.map { "Undo \($0)" } ?? "Undo") { model.undo() }

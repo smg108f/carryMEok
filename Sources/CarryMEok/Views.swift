@@ -54,7 +54,11 @@ struct SetupPane: View {
                             }
                         }
                     HStack {
-                        Button("Load…") { model.chooseLyrics() }
+                        Menu("Load") {
+                            Button("Lyrics as a Hint (Text or Markdown)…") { model.chooseLyrics() }
+                            Button("Timed Lyrics to Edit (LRC, SRT, VTT, TTML)…") { model.importTimedLyricsPanel() }
+                        }
+                        .fixedSize()
                         Button("Clear") { model.hintText = "" }.disabled(model.hintText.isEmpty)
                         Spacer()
                         if model.project?.recognized.isEmpty == false {

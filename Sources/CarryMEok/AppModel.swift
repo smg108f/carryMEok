@@ -148,11 +148,48 @@ final class AppModel {
         for url in urls {
             let type = UTType(filenameExtension: url.pathExtension)
             if url.pathExtension == "carryme" { openProject(url) }
+            else if Importer.isTimedLyrics(url) { importTimedLyrics(url) }
             else if type?.conforms(to: .audio) == true {
                 if audioInThisDrop == 0 { setAudio(url) } else { setBacking(url) }
                 audioInThisDrop += 1
             }
             else if type?.conforms(to: .text) == true || url.pathExtension == "md" { loadLyrics(url) }
+        }
+    }
+
+    func importTimedLyricsPanel() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = Importer.fileExtensions.compactMap { UTType(filenameExtension: $0) }
+        panel.message = "Import timed lyrics (LRC, SRT, WebVTT or TTML) to check and edit against the audio"
+        if let audioURL { panel.directoryURL = audioURL.deletingLastPathComponent() }
+        if panel.runModal() == .OK, let url = panel.url { importTimedLyrics(url) }
+    }
+
+    /// Load timed lyrics made elsewhere into the editor. Undoable when it replaces existing lines.
+    func importTimedLyrics(_ url: URL) {
+        do {
+            let result = try Importer.load(url)
+            if project != nil {
+                checkpoint("Import")
+                project!.lines = result.lines
+            } else {
+                project = SongProject(title: result.title ?? url.deletingPathExtension().lastPathComponent,
+                                      audioPath: audioURL?.path,
+                                      localeIdentifier: localeTag, lyricsHint: "",
+                                      lines: result.lines, duration: player.duration)
+                project?.backingPath = backingURL?.path
+                history.clear()
+            }
+            if hintText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                hintText = Importer.plainLyrics(result.lines)
+            }
+            let count = result.lines.filter { $0.kind != .section }.count
+            report = "Imported \(count) timed lines from \(url.lastPathComponent)."
+            status = .idle
+            selection = nil
+            isDirty = true
+        } catch {
+            status = .failed("Couldn't import \(url.lastPathComponent): \(error.localizedDescription)")
         }
     }
 
