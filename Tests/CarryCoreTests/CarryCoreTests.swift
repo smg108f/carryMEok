@@ -435,7 +435,7 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
 
     @Test func loadsWholeFile() throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent().appendingPathComponent("test/0 Lead Vocals.wav")
+            .deletingLastPathComponent().appendingPathComponent("examples/0 Lead Vocals.wav")
         guard FileManager.default.fileExists(atPath: url.path) else { return }
         let x = try KeyDetector.loadMono(url)
         #expect(abs(Double(x.count) / KeyDetector.sampleRate - 154.9) < 1)

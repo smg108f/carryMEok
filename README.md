@@ -108,9 +108,9 @@ You can also pass files when launching, e.g.
 ### Command-line tool
 
 ```sh
-swift run carryme "test/0 Lead Vocals.wav" --lyrics test/lyrics.md            # print timed lines
-swift run carryme "test/0 Lead Vocals.wav" --lyrics test/lyrics.md --out out  # write every export format
-swift run carryme "test/0 Lead Vocals.wav" --lyrics test/lyrics.md --engine whisper --model base
+swift run carryme "examples/0 Lead Vocals.wav" --lyrics examples/lyrics.md            # print timed lines
+swift run carryme "examples/0 Lead Vocals.wav" --lyrics examples/lyrics.md --out out  # write every export format
+swift run carryme "examples/0 Lead Vocals.wav" --lyrics examples/lyrics.md --engine whisper --model base
 swift run carryme --languages                                                # languages per engine
 swift run carryme --key "vocals.wav" --backing "instrumental.wav"            # key and vocal range
 ```
@@ -209,10 +209,10 @@ because chunking dropped whole verses as "[MUSIC]". The lyrics are not passed to
 made it repeat itself; your lyrics still shape the result through alignment. Whisper results can vary between runs
 (it retries hard passages with some randomness); if a stretch comes out wrong, transcribe again or use a larger model.
 
-### Test files
+### Example song
 
-`test/` has a song to try it with: `0 Lead Vocals.wav`, `1 Backing Vocals.wav`, the full mix
-`playing with problems.mp3`, and its lyrics in `lyrics.md`. Results per engine are in the table above.
+`examples/` has a song to try it with: `0 Lead Vocals.wav`, `1 Backing Vocals.wav`, the full mix
+`playing with problems.mp3`, its lyrics in `lyrics.md`, and its songbook page, `playing with problems.md`. Results per engine are in the table above.
 
 ## How it works
 
