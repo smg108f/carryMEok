@@ -24,8 +24,8 @@ LyricsRunner 2, a stage lyric prompter), with a rough size
 | 16 | Track the vocal's musical notes (a reference for a pitch meter) | M | Low priority, ignore |
 | 17 | Chord detection | M | Low priority, ignore (belongs in a stem separator) |
 | 18 | DAW plugin version of carryMEok | L | Not now: plugin slots are kept for meters and b-roll plugins |
-| 19 | Windows support | L | Idea |
-| 20 | Linux support | L | Idea |
+| 19 | Windows support | L | Low priority, ignore |
+| 20 | Linux support | L | Low priority, ignore |
 | 21 | CD+G karaoke export | S–M | Low priority, ignore |
 | 22 | 3-2-1 countdown dots after instrumental gaps | S | Done |
 | 23 | Help menu content: tutorials and how-tos | M | In progress: first four tutorials done |
@@ -219,15 +219,21 @@ Once the remaining proposed features are worked through, assess whether carryMEo
 (e.g. AU / VST3), so the timed lyrics scroll in the same place you record, with an easier move from
 practising to recording yourself. Recording, comping and vocal stacks stay with the DAW (see #8).
 
-### 19. Windows support (L)
+### 19. Windows support (L) · Low priority, ignore
 Run carryMEok on Windows. The app is SwiftUI with Apple's speech recognizer, so this means a port: a
 cross-platform UI and a local recognizer such as whisper.cpp in place of Apple Speech and WhisperKit, so
 transcription still never leaves the computer. The core (alignment, import, export, second lines, key
 detection) is plain Swift and could be shared or translated.
 
-### 20. Linux support (L)
-The same port as #19 for Linux, with the same constraint: transcription stays on the computer (whisper.cpp
-or similar), and nothing from Meta.
+Set aside on 2026-12-03: smg108f's Windows machine is out of action, so a port couldn't be tested on real
+hardware. For now the app stays on Apple's platforms.
+
+### 20. Linux support (L) · Low priority, ignore
+The same port as #19 for Linux, with the same constraint: transcription stays on the computer. whisper.cpp
+would replace WhisperKit, and ONNX Runtime could run Omnilingual in place of Core ML; Apple's engine has no
+Linux version. Estimated 2026-12-03 at about a week for the `carryme` command-line tool and 4–6 weeks for
+the full app, most of it the interface. Set aside the same day: very few music plugin makers support
+Linux, so few people produce music there.
 
 ### 21. CD+G karaoke export (S–M) · Low priority, ignore
 CD+Graphics, the format of karaoke discs and the machines that play them. Nobody, including the author, is
