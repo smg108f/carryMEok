@@ -17,6 +17,7 @@ final class HelpModel {
     static let pages = [
         Page(file: "interface-walkthrough.md", title: "Interface Walkthrough"),
         Page(file: "much-ado-about-localization.md", title: "Much Ado About Localization"),
+        Page(file: "language-learning-with-suno.md", title: "Language Learning with SUNO"),
         Page(file: "human-washing-ai.md", title: "Human Washing AI"),
     ]
 

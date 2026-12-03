@@ -97,16 +97,9 @@ The export menu's **Options > Second Lines** choice decides what happens to them
 
 TTML for Apple Music stores them the way Apple expects, as translations or transliterations.
 
-## Making a song in a language you're learning
+## Next
 
-A workflow that works:
-
-1. Write the lyrics in a language you know, and get a machine translation into the one you're learning.
-2. Have a native speaker or a teacher look it over if you can. A machine translation is a starting point, not
-   gospel.
-3. Generate the song in SUNO in the target language.
-4. Transcribe it in carryMEok with the target-language lyrics as the hint.
-5. Add your original-language lyrics as second lines, or a transliteration if the script is new to you.
-6. Practise with the tools in [Human Washing AI](human-washing-ai.md).
+[Language Learning with SUNO](language-learning-with-suno.md): why a machine-made song can be a better
+language teacher than most course books, in smg108f's own words.
 
 Back to the [Interface Walkthrough](interface-walkthrough.md).

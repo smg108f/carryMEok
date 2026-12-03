@@ -20,6 +20,7 @@ Also in the app, under **Help** (⌘?), and readable offline.
 
 - [Interface Walkthrough](docs/tutorials/interface-walkthrough.md): the quick start, from a song file to timed lyrics.
 - [Much Ado About Localization](docs/tutorials/much-ado-about-localization.md): the three engines, languages and second lines.
+- [Language Learning with SUNO](docs/tutorials/language-learning-with-suno.md): an essay on learning songcraft and languages with a machine teacher.
 - [Human Washing AI](docs/tutorials/human-washing-ai.md): from a SUNO track to singing the whole song yourself.
 
 ## Features

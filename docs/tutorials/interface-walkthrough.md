@@ -95,4 +95,5 @@ are stored. You can keep the models on an external drive; a fast SSD is best.
 ## Next
 
 - [Much Ado About Localization](much-ado-about-localization.md): engines, languages and second lines.
+- [Language Learning with SUNO](language-learning-with-suno.md): songcraft and languages, with a machine for a teacher.
 - [Human Washing AI](human-washing-ai.md): from a SUNO track to singing the whole song yourself.

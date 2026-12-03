@@ -27,7 +27,7 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 20 | Linux support | L | Idea |
 | 21 | CD+G karaoke export | S–M | Low priority, ignore |
 | 22 | 3-2-1 countdown dots after instrumental gaps | S | Done |
-| 23 | Help menu content: tutorials and how-tos | M | In progress: first three tutorials done |
+| 23 | Help menu content: tutorials and how-tos | M | In progress: first four tutorials done |
 
 ## Details
 
@@ -229,7 +229,7 @@ above the lyric); turn them off in the export options.
 ### 23. Help menu content: tutorials and how-tos (M) · In progress
 First batch done (2026-12-02), in `docs/tutorials/` and in the app's Help menu, shown offline in a Help window:
 Interface Walkthrough, Much Ado About Localization, Human Washing AI. They are drafts for smg108f to rewrite;
-passages marked "In smg108f's words" are theirs. Screenshots come from the snapshot tool
+passages marked "In smg108f's words" are theirs. Language Learning with SUNO (added the same day) is smg108f's own essay, word for word. Screenshots come from the snapshot tool
 (`--help-page` renders a tutorial itself). Still to come: how-tos for exports and the lyric video.
 
 Fill the Help menu with short guides written for SUNO makers who are new to lyric timing: a first-song

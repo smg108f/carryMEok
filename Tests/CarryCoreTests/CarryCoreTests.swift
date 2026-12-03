@@ -813,7 +813,8 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
 
     @Test func theTutorialsRender() throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../../docs/tutorials")
-        for name in ["interface-walkthrough.md", "much-ado-about-localization.md", "human-washing-ai.md"] {
+        for name in ["interface-walkthrough.md", "much-ado-about-localization.md",
+                     "language-learning-with-suno.md", "human-washing-ai.md"] {
             let html = MarkdownHTML.render(try String(contentsOf: folder.appendingPathComponent(name), encoding: .utf8))
             #expect(html.hasPrefix("<h1"))
             #expect(!html.contains("**") && !html.contains("]("))
