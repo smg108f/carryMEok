@@ -230,13 +230,22 @@ made it repeat itself; your lyrics still shape the result through alignment. Whi
 - `Sources/CarryCore/Exporters.swift`, `TTMLExport.swift`: the export formats, the ASS karaoke writer and the distributor check.
 - `Sources/CarryMEok`: the SwiftUI app. `Sources/carryme`: the command-line tool.
 
+## License
+
+carryMEok is free software under the [GNU General Public License, version 3](LICENSE) (GPL-3.0).
+Copyright © 2026 smg108f, lead ELF (Elective Labor Force) of völuntyr.
+
+You can use, share and change it. If you share a changed version, share its source under the same license.
+
 ## Third-party models and libraries
 
-Nothing below is bundled with the app; models download on first use.
+The Swift libraries are built into the app; the models download on first use. All of these licenses can be
+combined with the GPL-3.0.
 
 | What | From | License |
 | --- | --- | --- |
 | WhisperKit (Swift library) | Argmax | MIT |
+| Swift Argument Parser (command-line tool only) | Apple | Apache 2.0 |
 | Whisper models (Core ML) | OpenAI, converted by Argmax | MIT |
 | Omnilingual ASR CTC 300M | Meta (FAIR) | Apache 2.0 |
 | Its Core ML conversion | aufklarer on Hugging Face | Apache 2.0 |
