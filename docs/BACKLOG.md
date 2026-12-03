@@ -1,7 +1,8 @@
 # carryMEok feature backlog
 
-Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, with a rough size
-(S = an afternoon, M = a few days, L = a week or more) and where each stands. Last updated 2026-12-02.
+Ideas from a review of similar lyric-timing, karaoke and teleprompter tools (#24–29 aim at parity with
+LyricsRunner 2, a stage lyric prompter), with a rough size
+(S = an afternoon, M = a few days, L = a week or more) and where each stands. Last updated 2026-12-03.
 
 | # | Feature | Size | Status |
 | --- | --- | --- | --- |
@@ -15,19 +16,25 @@ Ideas from a review of similar lyric-timing, karaoke and teleprompter tools, wit
 | 8 | Record a take over the backing track | M | Low priority, ignore (standalone app) |
 | 9 | Lyric video timeline for DaVinci Resolve / Final Cut (FCPXML) | M | Done |
 | 10 | ASS karaoke (`\k`) export | S | Done |
-| 11 | Full-screen sing-along on a second display, with teleprompter mirror flip | S–M | Low priority |
+| 11 | Full-screen sing-along on a second display, with teleprompter mirror flip | S–M | Next (raised 2026-12-03, see #24) |
 | 12 | Duets and overlapping lines | M | Low priority |
 | 13 | Shift a section or the whole song | S | Low priority, ignore |
 | 14 | Second lines (transliteration or translation) and syllable timing | M | Second lines: Done. Syllables: low priority, ignore for now |
 | 15 | Improve A–B loop UI/UX | S–M | Low priority |
 | 16 | Track the vocal's musical notes (a reference for a pitch meter) | M | Low priority, ignore |
 | 17 | Chord detection | M | Low priority, ignore (belongs in a stem separator) |
-| 18 | DAW plugin version of carryMEok | L | Assess later, after the remaining features |
+| 18 | DAW plugin version of carryMEok | L | Not now: plugin slots are kept for meters and b-roll plugins |
 | 19 | Windows support | L | Idea |
 | 20 | Linux support | L | Idea |
 | 21 | CD+G karaoke export | S–M | Low priority, ignore |
 | 22 | 3-2-1 countdown dots after instrumental gaps | S | Done |
 | 23 | Help menu content: tutorials and how-tos | M | In progress: first four tutorials done |
+| 24 | Follow the DAW's playhead without a plugin (MIDI Time Code / MIDI clock) | M | Next |
+| 25 | Stage modes: teleprompter, karaoke and show layouts for the full-screen view | S–M | Next, with #11 |
+| 26 | Lyric and section cues for lights and visualizers (MIDI file export, live MIDI out) | S–M | Idea |
+| 27 | Import KAR and MIDI files with lyric events | S | Idea |
+| 28 | Lyrics on phones and tablets over the local network | M | Low priority |
+| 29 | Highlight that follows the live voice | M–L | Low priority |
 
 ## Details
 
@@ -135,11 +142,15 @@ Advanced SubStation Alpha with per-word `\kf` timing, so each word fills in as i
 players and video tools (Aegisub, VLC, mpv, FFmpeg burn-in). Word-level, not syllable-level (see #14).
 Second lines show under each lyric in a smaller style, or replace it, following the export option.
 
-### 11. Full-screen sing-along on a second display, with teleprompter mirror flip (S–M) · Low priority
+### 11. Full-screen sing-along on a second display, with teleprompter mirror flip (S–M) · Next
 A large-type view for singing from across the room or on a second screen, with a mirrored option for
 teleprompter glass. Kept low because it adds avoidable complexity: window and display management, and
 a second set of layout rules. The exports already feed dedicated teleprompter apps. The countdown into
 each verse is split out as #22.
+
+Raised to Next on 2026-12-03. smg108f's use case: sing into a teleprompter while recording music videos,
+with the DAW running the song, a visualizer and their overhead smart lights. With #24 the prompter follows
+the DAW, so nobody has to press play in two places.
 
 ### 12. Duets and overlapping lines (M) · Low priority
 Lines for different singers, including lines that overlap. Kept low because it complicates the UI a lot,
@@ -200,7 +211,10 @@ piano or guitar, and plenty of producers can't either. Telling people "these are
 helps them less than letting them fiddle with the MIDI and samples they can find. Chord detection belongs in
 a stem separator (see #6), not in this app.
 
-### 18. DAW plugin version of carryMEok (L) · Assess later
+### 18. DAW plugin version of carryMEok (L) · Not now
+Decided 2026-12-03: not for now. smg108f would rather keep the DAW's plugin slots for meters (Neutron, EQ)
+or for visual plugins that make b-roll. #24 follows the DAW over MIDI instead, with no plugin.
+
 Once the remaining proposed features are worked through, assess whether carryMEok can become a DAW plugin
 (e.g. AU / VST3), so the timed lyrics scroll in the same place you record, with an easier move from
 practising to recording yourself. Recording, comping and vocal stacks stay with the DAW (see #8).
@@ -237,3 +251,41 @@ walkthrough (choose vocals, paste lyrics, transcribe, fix, export), plus how-tos
 lines, speed and key, A–B loop, the key panel, countdown dots, the distributor check, and which export goes
 where). Kept on the Mac, like everything else: a bundled Apple Help book or in-app pages, no web dependency.
 Plain words over music jargon, with screenshots made by the snapshot tool so they stay current.
+
+### 24. Follow the DAW's playhead without a plugin (M) · Next
+carryMEok listens to the DAW over MIDI and follows its transport: play, stop, and jumps to a new position.
+No plugin goes on a track, so the DAW's plugin slots stay free (see #18).
+- macOS's built-in IAC Driver carries MIDI between apps on the same Mac. Logic, Ableton Live, Reaper,
+  Cubase and most other DAWs can send MIDI Time Code (MTC) or MIDI clock with Song Position Pointer to it.
+- MTC gives an absolute time; carryMEok chases it. MIDI clock gives a tempo-relative position, so it also
+  needs the song's tempo, or a tap to set the bar where the vocal starts.
+- A song offset setting covers a DAW project where the song doesn't start at 0:00.
+- Speed and key stay carryMEok's, but in follow mode the DAW owns playback and carryMEok's own audio is muted.
+
+### 25. Stage modes for the full-screen view (S–M) · Next, with #11
+Layouts for #11's full-screen view, each a preset rather than another set of controls:
+- **Teleprompter:** big text, current line near the top third, mirror flip for beam-splitter glass.
+- **Karaoke:** two lines with the word highlight and the countdown dots (#22).
+- **Show:** for the audience or a camera, the current line only, styled like the lyric video export.
+
+### 26. Lyric and section cues for lights and visualizers (S–M) · Idea
+The lights and visualizer are driven by the DAW, so the simplest help is to put the song's structure into
+the DAW project:
+- Export a standard MIDI file with a marker per section ([verse], [chorus]) and a lyric event per line.
+  Dropped into the DAW, it lines up the markers that light and visualizer automation can follow.
+- Optionally, while following the DAW (#24), send a MIDI note or program change on each section change,
+  for lighting software that listens to MIDI.
+carryMEok won't talk to smart-light hubs directly; the DAW or the lighting app stays in charge.
+
+### 27. Import KAR and MIDI files with lyric events (S) · Idea
+Many karaoke files are KAR (MIDI with lyric meta events). Read their timed lyrics the way #4 reads LRC
+and SRT, and the MIDI file from #26 back in.
+
+### 28. Lyrics on phones and tablets over the local network (M) · Low priority
+A page served from the Mac on the local network (found via Bonjour or a QR code) shows the current line
+on any phone or tablet: for a band, a choir, or an audience singing along. Local only, no cloud relay.
+
+### 29. Highlight that follows the live voice (M–L) · Low priority
+Light up words as you sing them live, from the microphone, instead of from the recording's timing. Useful
+when the performance drifts from the recording. No scoring or grading: it only follows. Heavier than it
+sounds: live on-device recognition of singing, with the band and monitors bleeding into the mic.
