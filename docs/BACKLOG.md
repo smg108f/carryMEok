@@ -35,6 +35,7 @@ LyricsRunner 2, a stage lyric prompter), with a rough size
 | 27 | Import KAR and MIDI files with lyric events | S | Idea |
 | 28 | Lyrics on phones and tablets over the local network | M | Low priority |
 | 29 | Highlight that follows the live voice | M–L | Low priority |
+| 30 | iPad and iPhone support | M–L | Low priority, ignore |
 
 ## Details
 
@@ -295,3 +296,10 @@ on any phone or tablet: for a band, a choir, or an audience singing along. Local
 Light up words as you sing them live, from the microphone, instead of from the recording's timing. Useful
 when the performance drifts from the recording. No scoring or grading: it only follows. Heavier than it
 sounds: live on-device recognition of singing, with the band and monitors bleeding into the mic.
+
+### 30. iPad and iPhone support (M–L) · Low priority, ignore
+Most of the app would carry over: the three engines, playback, the core and its exports all run on iOS 26,
+and most of the SwiftUI views would too. What changes is getting audio in and out (Files and the share
+sheet), an iPhone layout, smaller Whisper models on phones, and no external model storage. Set aside on
+2026-12-03: downloading SUNO audio and moving files around on iOS is possible but annoying enough that few
+people would bother. With #19, #20 and #30 all set aside, carryMEok is a Mac app.
