@@ -254,7 +254,8 @@ combined with the GPL-3.0.
 
 ## Roadmap
 
-Planned and possible features are in [docs/BACKLOG.md](docs/BACKLOG.md).
+Planned and possible features are in [docs/BACKLOG.md](docs/BACKLOG.md). How carryMEok compares with other lyric, karaoke and practice tools is in
+[docs/competitive-landscape.md](docs/competitive-landscape.md).
 
 ## Why this exists
 
