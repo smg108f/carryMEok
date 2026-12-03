@@ -679,6 +679,8 @@ func heard(_ text: String, from start: Double) -> [TimedWord] {
             #expect(ColorContrast.ratio(ColorContrast.readable(c, on: 0xFFFFFF), 0xFFFFFF) >= 4.5)
             #expect(ColorContrast.ratio(ColorContrast.readable(c, on: 0x1E1E1E), 0x1E1E1E) >= 4.5)
         }
+        // The Transcribe button: black on the brand teal clears AAA for its semibold label.
+        #expect(ColorContrast.ratio(0x23ABA7, 0x000000) >= 7)
         // Already readable: left alone.
         #expect(ColorContrast.readable(0x7A45C8, on: 0xFFFFFF) == 0x7A45C8)
     }

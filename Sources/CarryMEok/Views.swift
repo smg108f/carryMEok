@@ -964,7 +964,10 @@ struct LogoView: View {
 }
 
 /// The Transcribe button: teal (#23ABA7) in light and dark mode, whether or not the window is in
-/// front. Near-black text reads at about 7:1 on it; white would only manage about 2.8:1.
+/// front. Black text reads at 7.5:1 on it; white would only manage 2.8:1.
+/// Disabled (before a song is chosen), the teal is a faint tint and the text is the window's own
+/// text color at 60%, still over 5:1 in light and dark mode. Fading the whole button instead left
+/// the label at 1.5:1 in dark mode.
 struct TealButtonStyle: ButtonStyle {
     static let teal = Brand.teal
     @Environment(\.isEnabled) private var isEnabled
@@ -972,12 +975,11 @@ struct TealButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.body.weight(.semibold))
-            .foregroundStyle(Color(red: 0.02, green: 0.10, blue: 0.10))
+            .foregroundStyle(isEnabled ? Color.black : Color.primary.opacity(0.6))
             .padding(.vertical, 7)
             .padding(.horizontal, 12)
             .background(RoundedRectangle(cornerRadius: 8, style: .continuous)
-                .fill(Self.teal.opacity(configuration.isPressed ? 0.8 : 1)))
-            .opacity(isEnabled ? 1 : 0.45)
+                .fill(Self.teal.opacity(isEnabled ? (configuration.isPressed ? 0.8 : 1) : 0.25)))
             .contentShape(Rectangle())
     }
 }
