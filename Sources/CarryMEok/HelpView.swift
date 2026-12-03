@@ -115,7 +115,15 @@ struct HelpPage: NSViewRepresentable {
             }
             if url.isFileURL, url.pathExtension == "md" {
                 let name = url.lastPathComponent
-                if HelpModel.pages.contains(where: { $0.file == name }) { open(name) }
+                if HelpModel.pages.contains(where: { $0.file == name }) {
+                    open(name)
+                } else {
+                    // Another Markdown file, like the songbook example: open it in the default editor.
+                    // In the app bundle the repo path doesn't exist, so fall back to Help/examples.
+                    let bundled = HelpModel.folder.appendingPathComponent("examples/\(name)")
+                    let file = FileManager.default.fileExists(atPath: url.path) ? url : bundled
+                    if FileManager.default.fileExists(atPath: file.path) { NSWorkspace.shared.open(file) }
+                }
                 decisionHandler(.cancel)
             } else if url.isFileURL, url.fragment != nil {
                 decisionHandler(.allow)
